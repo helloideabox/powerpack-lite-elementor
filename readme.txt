@@ -279,6 +279,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.1.4 - TBA =
+*	Enhancement: Tested compatibility with Elementor 4.4.0
+
 = 3.1.3 - October 27, 2026 =
 *	Enhancement: Business Hours - Added a Day and Hours Spacing control under Rows Style
 *	Enhancement: PowerPack settings - On the Elements tab, the Used on this site and Not used filters can now be picked while PowerPack is still checking which widgets are in use; the list shows that the check is running, and a Try again button if it fails
