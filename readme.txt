@@ -279,7 +279,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.1.4 - TBA =
+= 3.1.4 - October 30, 2026 =
 *	Enhancement: Tested compatibility with Elementor 4.4.0
 *	Enhancement: Accessibility - All widgets now show the same clearly visible keyboard focus indicator
 *	Enhancement: Accessibility - Improved screen reader support in Icon List, Info Box, Info List, Info Table, Link Effects, Ninja Forms and the carousel widgets
