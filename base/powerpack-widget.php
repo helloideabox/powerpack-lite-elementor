@@ -379,7 +379,7 @@ abstract class Powerpack_Widget extends Widget_Base {
 	 *
 	 * Unescaped: escape it for its context, such as an aria-label or a JS string.
 	 *
-	 * @since x.x.x
+	 * @since 3.1.4
 	 * @access public
 	 *
 	 * @return string The translated text.
@@ -393,7 +393,7 @@ abstract class Powerpack_Widget extends Widget_Base {
 	 *
 	 * Printed unconditionally, for content templates that test is_external in JS.
 	 *
-	 * @since x.x.x
+	 * @since 3.1.4
 	 * @access public
 	 *
 	 * @return string The notice markup.
@@ -408,7 +408,7 @@ abstract class Powerpack_Widget extends Widget_Base {
 	 * Nothing else tells a screen reader user that the tab is about to change, and
 	 * the link text itself is the author's, so the notice rides inside the link.
 	 *
-	 * @since x.x.x
+	 * @since 3.1.4
 	 * @access public
 	 *
 	 * @param array $link The link setting.

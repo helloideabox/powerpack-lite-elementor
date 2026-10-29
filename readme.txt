@@ -4,7 +4,7 @@ Tags: elementor, elementor addons, elementor widgets, elementor templates, form 
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.3
+Stable tag: 3.1.4
 
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -281,6 +281,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 3.1.4 - TBA =
 *	Enhancement: Tested compatibility with Elementor 4.4.0
+*	Enhancement: Accessibility - All widgets now show the same clearly visible keyboard focus indicator
+*	Enhancement: Accessibility - Improved screen reader support in Icon List, Info Box, Info List, Info Table, Link Effects, Ninja Forms and the carousel widgets
+*	Enhancement: Ninja Forms - Added Title HTML Tag option
+*	Enhancement: Pricing Table - Tooltips can now be opened from the keyboard and closed with the Esc key
+*	Fix: Charts, Counter, Dual Heading, Fancy Heading, Link Effects - Removed keyboard tab stops that did nothing
+*	Fix: Info Table - The title and subtitle closing tags were missing from the page output
+*	Fix: Ninja Forms - The submit button style options did not apply to every type of submit button
 
 = 3.1.3 - October 27, 2026 =
 *	Enhancement: Business Hours - Added a Day and Hours Spacing control under Rows Style

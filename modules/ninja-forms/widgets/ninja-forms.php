@@ -68,7 +68,7 @@ class Ninja_Forms extends Powerpack_Widget {
 	 *
 	 * Retrieve the list of script dependencies the widget requires.
 	 *
-	 * @since x.x.x
+	 * @since 3.1.4
 	 * @access public
 	 *
 	 * @return array Widget script dependencies.
@@ -177,7 +177,7 @@ class Ninja_Forms extends Powerpack_Widget {
 		/**
 		 * Heading level for the custom form title.
 		 *
-		 * @since x.x.x
+		 * @since 3.1.4
 		 */
 		$this->add_control(
 			'title_tag',
