@@ -1,4 +1,5 @@
 @import "../mixins/mixins-master";
+@import "../mixins/a11y";
 
 .pp-icon {
 	display: inline-block;
@@ -13,6 +14,11 @@
     height: 1em;
     position: relative;
     display: block;
+}
+
+.pp-list-items a {
+
+	@include pp-focus-ring;
 }
 
 .pp-list-container {

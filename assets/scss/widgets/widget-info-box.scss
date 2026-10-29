@@ -1,4 +1,5 @@
 @import "../mixins/mixins-master";
+@import "../mixins/a11y";
 
 .elementor-widget-pp-info-box-carousel .swiper,
 .elementor-widget-pp-info-box-carousel .swiper-container {
@@ -511,23 +512,35 @@
     // no focus indicator at all. Draw one whenever focus arrives by keyboard, and suppress
     // it for pointer focus so clicking looks exactly as it did. The card link fills the
     // slide, which the carousel clips, so its ring is drawn inside the edge.
-    .pp-info-box > a:focus-visible {
-        outline: 2px solid #1a73e8;
-        outline-offset: -2px;
+    .pp-info-box > a {
+
+        @include pp-focus-ring( -2px );
     }
 
-    a.pp-info-box-title-container:focus-visible,
-    .pp-info-box-icon-wrap a:focus-visible,
-    a.pp-info-box-button:focus-visible {
-        outline: 2px solid #1a73e8;
-        outline-offset: 2px;
+    a.pp-info-box-title-container,
+    .pp-info-box-icon-wrap a,
+    a.pp-info-box-button {
+
+        @include pp-focus-ring;
+    }
+}
+
+.elementor-widget-pp-info-box {
+
+    // A theme that clears the outline leaves the card, title, icon and button links with
+    // no focus indicator at all. Draw one whenever focus arrives by keyboard, and suppress
+    // it for pointer focus so clicking looks exactly as it did. The card link wraps the
+    // box container, so its ring is drawn inside the edge.
+    .pp-info-box-container {
+
+        @include pp-focus-ring( -2px );
     }
 
-    .pp-info-box > a:focus:not(:focus-visible),
-    a.pp-info-box-title-container:focus:not(:focus-visible),
-    .pp-info-box-icon-wrap a:focus:not(:focus-visible),
-    a.pp-info-box-button:focus:not(:focus-visible) {
-        outline: none;
+    .pp-info-box-title-container,
+    .pp-info-box-icon-wrap a,
+    .pp-info-box-button {
+
+        @include pp-focus-ring;
     }
 }
 

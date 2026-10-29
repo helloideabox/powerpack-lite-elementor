@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-circle-wrapper {
 	display: flex;
 	justify-content: center;
@@ -57,10 +59,13 @@
 	animation-play-state: paused;
 }
 
-.pp-circle-wrapper .pp-circle-tab:focus-visible {
-	outline: 2px solid currentcolor;
-	outline-offset: 3px;
-	z-index: 100;
+.pp-circle-wrapper .pp-circle-tab {
+
+	@include pp-focus-ring( 3px );
+
+	&:focus-visible {
+		z-index: 100;
+	}
 }
 
 .pp-circle-wrapper .pp-circle-info {

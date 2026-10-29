@@ -1,0 +1,66 @@
+@use "sass:math";
+
+// Shared accessibility styling for PowerPack widgets.
+
+// This partial outputs nothing on its own. Each widget stylesheet imports it and
+// includes the mixins on its own selectors, so the rules ship inside the widget's
+// CSS and load only where the widget is used, while every widget draws the same ring.
+
+// The ring reads custom properties first, so a site can restyle every widget at once:
+// :root { --pp-focus-color: #c00; --pp-focus-width: 3px; }
+
+$pp-focus-color: #1a73e8 !default;
+$pp-focus-width: 2px !default;
+$pp-focus-offset: 2px !default;
+$pp-focus-halo-color: #fff !default;
+
+// The focus ring declarations alone, for a ring drawn on an element other than the
+// one that holds focus, e.g. `.pp-tab:focus-visible .pp-tab-inner { @include pp-focus-outline; }`.
+
+// $offset: negative to draw the ring inside the edge, for links that wrap a whole card
+//          or sit in a container with overflow: hidden.
+// $halo:   a white band next to the blue ring. Blue shows on light backgrounds, the
+//          band on dark fills and photos, so the ring holds 3:1 wherever the author puts
+//          it. Outside the element it fills the gap the offset leaves; inside it is drawn
+//          inset so a clipping parent cannot cut it off. Turn it off only where the
+//          element already sets a box-shadow the ring must not replace.
+@mixin pp-focus-outline( $offset: $pp-focus-offset, $halo: true ) {
+	outline: var(--pp-focus-width, #{$pp-focus-width}) solid var(--pp-focus-color, #{$pp-focus-color});
+	outline-offset: $offset;
+
+	@if $halo {
+
+		@if $offset > 0 {
+			box-shadow: 0 0 0 max($offset, 2px) $pp-focus-halo-color;
+		} @else {
+			box-shadow: inset 0 0 0 (math.abs($offset) + $pp-focus-width) $pp-focus-halo-color;
+		}
+	}
+
+	// Forced colours drop the box-shadow and repaint the outline in the system colour.
+	@media (forced-colors: active) {
+		outline-color: Highlight;
+	}
+}
+
+// Keyboard focus ring. Pointer focus keeps the look it had before.
+@mixin pp-focus-ring( $offset: $pp-focus-offset, $halo: true ) {
+
+	&:focus:not(:focus-visible) {
+		outline: none;
+	}
+
+	&:focus-visible {
+
+		@include pp-focus-outline( $offset, $halo );
+	}
+}
+
+// Stops the transitions and animations the widget runs, for users who ask for less motion.
+@mixin pp-reduced-motion {
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0ms !important;
+		animation-duration: 0ms !important;
+	}
+}

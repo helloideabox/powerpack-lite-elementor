@@ -1,4 +1,5 @@
 @import "../mixins/mixins-master";
+@import "../mixins/a11y";
 
 .pp-icon {
 	display: inline-block;
@@ -337,10 +338,10 @@ button.pp-pricing-table-tooltip-icon {
 
 // Both tooltip trigger shapes are keyboard reachable, so they need a visible
 // focus indicator (WCAG 2.4.7 / 1.4.11).
-.pp-pricing-table-feature-content:focus-visible,
-button.pp-pricing-table-tooltip-icon:focus-visible {
-	outline: 2px solid currentcolor;
-	outline-offset: 2px;
+.pp-pricing-table-feature-content,
+button.pp-pricing-table-tooltip-icon {
+
+	@include pp-focus-ring;
 }
 
 // <del> carries the "superseded price" semantics; the strike-through still

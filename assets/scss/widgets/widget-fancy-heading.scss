@@ -1,36 +1,12 @@
+@import "../mixins/a11y";
+
 .pp-fancy-heading {
-
-	&:focus,
-	&:focus-visible {
-		outline: 2px solid currentcolor;
-		outline-offset: 2px;
-	}
-
-	@media (forced-colors: active) {
-
-		&:focus,
-		&:focus-visible {
-			outline-color: Highlight;
-		}
-	}
 
 	a {
 		text-decoration: none;
 		color: inherit;
 
-		&:focus,
-		&:focus-visible {
-			outline: 2px solid currentcolor;
-			outline-offset: 2px;
-		}
-
-		@media (forced-colors: active) {
-
-			&:focus,
-			&:focus-visible {
-				outline-color: Highlight;
-			}
-		}
+		@include pp-focus-ring;
 	}
 }
 

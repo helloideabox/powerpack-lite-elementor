@@ -1,4 +1,5 @@
 @import "../mixins/mixins-master";
+@import "../mixins/a11y";
 
 .pp-icon {
 	display: inline-block;
@@ -144,17 +145,11 @@
 // widget's own links, which nothing else covers.
 .elementor-widget-pp-team-member-carousel {
 
-    .pp-tm-name a:focus-visible,
-    .pp-tm-social-links a:focus-visible,
-    .pp-tm-image a:focus-visible {
-        outline: 2px solid #1a73e8;
-        outline-offset: 2px;
-    }
+    .pp-tm-name a,
+    .pp-tm-social-links a,
+    .pp-tm-image a {
 
-    .pp-tm-name a:focus:not(:focus-visible),
-    .pp-tm-social-links a:focus:not(:focus-visible),
-    .pp-tm-image a:focus:not(:focus-visible) {
-        outline: none;
+        @include pp-focus-ring;
     }
 
     // WCAG 2.5.8: the dots default to 8px. Keep whatever size the author chose and

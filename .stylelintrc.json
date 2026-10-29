@@ -12,6 +12,14 @@
 		"scss/at-rule-no-unknown": true,
 		"color-named": null,
 		"scss/operator-no-unspaced": null,
-		"no-duplicate-selectors": [true, { "severity": "warning" }]
+		"no-duplicate-selectors": [true, { "severity": "warning" }],
+		"at-rule-empty-line-before": [
+			"always",
+			{
+				"except": ["blockless-after-blockless"],
+				"ignore": ["after-comment"],
+				"ignoreAtRules": ["else"]
+			}
+		]
 	}
 }

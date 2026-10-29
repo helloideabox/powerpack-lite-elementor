@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-no-trans {
     transition: none;
 }
@@ -83,5 +85,20 @@
 			vertical-align: middle;
 			text-align: center;
 		}
+	}
+}
+
+.elementor-widget-pp-info-table {
+
+	// The box link carries no class of its own; it is the container's only direct child link.
+	.pp-info-table-container > a {
+
+		@include pp-focus-ring( -2px );
+	}
+
+	a.pp-info-table-title-container,
+	a.pp-info-table-button {
+
+		@include pp-focus-ring;
 	}
 }

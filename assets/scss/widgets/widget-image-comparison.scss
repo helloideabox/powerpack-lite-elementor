@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-image-comparison {
     position: relative;
     overflow: hidden;
@@ -96,17 +98,9 @@
 
     // The handle is the widget's only control, and it sits over an arbitrary photo.
     // `outline` is the ring that always shows: the Handle > Box Shadow control writes
-    // box-shadow on this same element, so the dark backing below is an enhancement only.
-    &:focus-visible {
-        outline: 2px solid #FFF;
-        outline-offset: 3px;
-        box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.8);
-    }
-
-    // The click-to-position path focuses the handle; do not ring it for a mouse user.
-    &:focus:not(:focus-visible) {
-        outline: none;
-    }
+    // box-shadow on this same element, so the halo is an enhancement only. The
+    // click-to-position path focuses the handle, so a mouse user gets no ring.
+    @include pp-focus-ring( 3px );
 }
 
 .pp-image-comparison-vertical .pp-after-image img {

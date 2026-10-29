@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 // Open state of the card: pointer hover on devices that can hover (unless Esc dismissed it),
 // or the flipped class that frontend-flipbox.js sets from the trigger, a tap or focus.
 @mixin pp-flipbox-open {
@@ -12,13 +14,6 @@
             @content;
         }
     }
-}
-
-// Two-tone ring: the dark ring shows on light backgrounds, the white halo on dark ones.
-@mixin pp-flipbox-focus-ring {
-    outline: 2px solid #101010;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 4px #fff;
 }
 
 .pp-icon {
@@ -54,17 +49,16 @@
         }
     }
 
-    .pp-flipbox-linked-title:focus-visible,
-    .pp-flipbox-button:focus-visible {
+    .pp-flipbox-linked-title,
+    .pp-flipbox-button {
 
-        @include pp-flipbox-focus-ring;
+        @include pp-focus-ring;
     }
 
     // The box link fills a container with overflow: hidden, so its ring is drawn inside.
-    .pp-flipbox-box-link:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: -6px;
-        box-shadow: inset 0 0 0 4px #101010;
+    .pp-flipbox-box-link {
+
+        @include pp-focus-ring( -6px );
     }
 }
 
@@ -169,7 +163,7 @@
         border: 1px solid #fff;
         border-radius: 3px;
 
-        @include pp-flipbox-focus-ring;
+        @include pp-focus-outline;
     }
 }
 

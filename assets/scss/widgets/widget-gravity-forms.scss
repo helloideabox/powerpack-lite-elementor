@@ -1,4 +1,5 @@
 @import "forms";
+@import "../mixins/a11y";
 
 .pp-gravity-form {
 
@@ -130,16 +131,16 @@
         }
     }
 
-    input:focus-visible,
-    textarea:focus-visible,
-    select:focus-visible,
-    button:focus-visible,
-    input[type="submit"]:focus-visible,
-    button[type="submit"]:focus-visible,
-    .gform_previous_button:focus-visible,
-    .gform_next_button:focus-visible {
-        outline: 2px solid Highlight;
-        outline-offset: 2px;
+    input,
+    textarea,
+    select,
+    button,
+    input[type="submit"],
+    button[type="submit"],
+    .gform_previous_button,
+    .gform_next_button {
+
+        @include pp-focus-ring;
     }
 
     .gform_confirmation_wrapper:focus,
@@ -197,18 +198,6 @@
             width: 100%;
         }
     }
-}
-
-.pp-screen-only {
-    position: absolute !important;
-    top: -10000em !important;
-    width: 1px !important;
-    height: 1px !important;
-    margin: -1px !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
-    border: 0 !important;
 }
 
 .pp-gravity-form-title {

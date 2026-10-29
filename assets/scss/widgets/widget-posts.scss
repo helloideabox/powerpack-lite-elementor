@@ -1,4 +1,5 @@
 @import "../mixins/mixins-master";
+@import "../mixins/a11y";
 
 .pp-image-overlay {
 	position: absolute;
@@ -584,9 +585,8 @@
 		-webkit-appearance: none;
 		-moz-appearance: none;
 
-		&:focus {
-			outline: 0;
-		}
+		// The form clips its children, so the ring is drawn inside.
+		@include pp-focus-ring( -2px );
 	}
 
 	input[type="search"] {
@@ -860,16 +860,16 @@
 
 .pp-posts-container {
 
-	.pp-post-filter:focus-visible,
-	.pp-post-filters-dropdown-button:focus-visible,
-	.pp-posts-button:focus-visible,
-	.pp-post-load-more:focus-visible,
-	.pp-posts-pagination a:focus-visible,
-	.pp-slider-arrow:focus-visible,
-	.swiper-pagination-bullet:focus-visible,
-	.pp-post-title a:focus-visible {
-		outline: 2px solid #1a73e8;
-		outline-offset: 2px;
+	.pp-post-filter,
+	.pp-post-filters-dropdown-button,
+	.pp-posts-button,
+	.pp-post-load-more,
+	.pp-posts-pagination a,
+	.pp-slider-arrow,
+	.swiper-pagination-bullet,
+	.pp-post-title a {
+
+		@include pp-focus-ring;
 	}
 }
 

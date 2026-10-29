@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-icon {
 	display: inline-block;
 	line-height: 1;
@@ -26,10 +28,7 @@
     border-radius: 50%;
     display: block;
 
-    &:focus-visible {
-        outline: 2px solid #000;
-        outline-offset: 2px;
-    }
+    @include pp-focus-ring;
 
     // 24x24 minimum hit area without changing the visual size (WCAG 2.5.8).
     &::after {
@@ -131,8 +130,8 @@
 
 // Always Open: shows focus on the visible clone while its screen-reader copy is focused.
 .pp-tooltip .pp-hotspot-focus-proxy {
-    outline: 2px solid currentcolor;
-    outline-offset: 2px;
+
+    @include pp-focus-outline;
 }
 
 @keyframes pp-glow {

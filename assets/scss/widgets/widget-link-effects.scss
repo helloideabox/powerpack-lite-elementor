@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-link {
     display: inline-block;
 	position: relative;
@@ -768,5 +770,24 @@
     &:focus::after {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+// The widget's name is pa-link-effects, so its wrapper is .elementor-widget-pa-link-effects.
+.elementor-widget-pa-link-effects {
+
+    .pp-link {
+
+        @include pp-focus-ring( 4px );
+    }
+
+    .pp-link,
+    .pp-link::before,
+    .pp-link::after,
+    .pp-link span,
+    .pp-link span::before,
+    .pp-link span::after {
+
+        @include pp-reduced-motion;
     }
 }

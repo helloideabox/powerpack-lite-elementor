@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-icon {
 	display: inline-block;
 	line-height: 1;
@@ -418,5 +420,19 @@
                 top: auto;
             }
         }
+    }
+}
+
+.elementor-widget-pp-info-list {
+
+    .pp-info-list-item > a {
+
+        @include pp-focus-ring( -2px );
+    }
+
+    .pp-info-list-title > a,
+    .pp-info-list-button-wrapper a {
+
+        @include pp-focus-ring;
     }
 }

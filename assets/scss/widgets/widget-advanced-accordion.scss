@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-icon {
 	display: inline-block;
 	line-height: 1;
@@ -37,20 +39,12 @@
         align-items: center;
         cursor: pointer;
 
-        &:focus {
-            outline: 2px solid transparent;
-        }
-
         // Drawn inside the title's own box. A positive outline-offset puts the ring
         // outside the border box, where .pp-accordion-item's overflow:hidden clips it
-        // away entirely — the title fills that clip box exactly. An inset ring also
-        // sits on the title's own background, which is what currentcolor contrasts
-        // against. The author's border-radius is left alone so focus does not reshape
-        // the header; the outline follows that radius on its own.
-        &:focus-visible {
-            outline: 2px solid currentcolor;
-            outline-offset: -2px;
-        }
+        // away entirely, since the title fills that clip box exactly. The author's
+        // border-radius is left alone so focus does not reshape the header; the
+        // outline follows that radius on its own.
+        @include pp-focus-ring(-2px);
     }
 
     &.pp-toggle-icon-align-left {

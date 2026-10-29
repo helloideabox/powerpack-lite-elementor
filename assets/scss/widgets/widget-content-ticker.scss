@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-icon {
 	display: inline-block;
 	line-height: 1;
@@ -214,16 +216,12 @@
 
 .pp-content-ticker-container {
 
-    .pp-slider-arrow:focus,
-    .pp-slider-arrow:focus-visible,
-    .pp-content-ticker-item-title:focus,
-    .pp-content-ticker-item-title:focus-visible,
-    .pp-content-ticker-item-title a:focus,
-    .pp-content-ticker-item-title a:focus-visible,
-    a:focus,
-    a:focus-visible {
-        outline: 2px solid #1a73e8;
-        outline-offset: 2px;
+    .pp-slider-arrow,
+    .pp-content-ticker-item-title,
+    .pp-content-ticker-item-title a,
+    a {
+
+        @include pp-focus-ring;
     }
 }
 

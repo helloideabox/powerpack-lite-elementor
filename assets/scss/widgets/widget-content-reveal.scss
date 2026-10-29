@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-icon {
 	display: inline-block;
 	line-height: 1;
@@ -62,25 +64,7 @@
     min-width: 24px;
     min-height: 24px;
 
-    // Accessibility: a white ring hugging the button inside a black outline. One of the two
-    // always reaches 3:1, whatever the button fill or page background.
-    &:focus-visible {
-        outline: 2px solid #000;
-        outline-offset: 2px;
-        box-shadow: 0 0 0 2px #fff;
-    }
-
-    &:focus:not(:focus-visible) {
-        outline: none;
-    }
-
-    // Forced colours drop box-shadow, so let the outline carry the system highlight.
-    @media (forced-colors: active) {
-
-        &:focus-visible {
-            outline-color: Highlight;
-        }
-    }
+    @include pp-focus-ring;
 }
 
 .pp-content-reveal-button {

@@ -1,3 +1,5 @@
+@import "../mixins/a11y";
+
 .pp-media-content {
 	position: absolute;
 	top: 0;
@@ -32,7 +34,7 @@
 }
 
 // The wrapper clips overflow, so keep the focus ring inside the anchor's own box.
-.pp-random-image-link:focus-visible {
-	outline: 2px solid #4d90fe;
-	outline-offset: -2px;
+.pp-random-image-link {
+
+	@include pp-focus-ring( -2px );
 }
