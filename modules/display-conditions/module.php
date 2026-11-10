@@ -66,6 +66,36 @@ class Module extends Module_Base {
 	const EDD_GROUP         = 'edd';
 	const MISC_GROUP        = 'misc';
 
+	/**
+	 * Option that tracks the plain-text backfill.
+	 *
+	 * Holds the last post ID processed, or 'done'.
+	 *
+	 * @since x.x.x
+	 */
+	const PLAIN_TEXT_BACKFILL_OPTION = 'pp_display_conditions_plain_text_backfill';
+
+	/**
+	 * Posts rewritten per admin request by the plain-text backfill.
+	 *
+	 * @since x.x.x
+	 */
+	const PLAIN_TEXT_BACKFILL_BATCH = 20;
+
+	/**
+	 * Seconds a single plain-text backfill run may spend before it queues the next.
+	 *
+	 * @since x.x.x
+	 */
+	const PLAIN_TEXT_BACKFILL_TIME_LIMIT = 10;
+
+	/**
+	 * WP-Cron hook that runs the plain-text backfill.
+	 *
+	 * @since x.x.x
+	 */
+	const PLAIN_TEXT_BACKFILL_HOOK = 'pp_display_conditions_plain_text_backfill';
+
 	public function get_groups() {
 		return [
 			self::USER_GROUP => [
@@ -105,6 +135,70 @@ class Module extends Module_Base {
 		parent::__construct();
 
 		$this->register_conditions();
+
+		// Registered here, not in add_actions(), because add_actions() only runs
+		// while the extension is enabled.
+		add_action( 'update_option_pp_elementor_extensions', [ $this, 'restart_backfill_on_enable' ], 10, 2 );
+		add_action( 'add_option_pp_elementor_extensions', [ $this, 'restart_backfill_on_add' ], 10, 2 );
+	}
+
+	/**
+	 * Run the plain-text backfill again when the extension is switched back on.
+	 *
+	 * While the extension is off nothing strips gated elements, so posts saved
+	 * in that time get their hidden text written to post_content. That is
+	 * harmless while the conditions are not applied, but turns into a leak the
+	 * moment the extension is enabled again, after the backfill has already
+	 * marked itself done.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed $old_value Previous enabled extensions.
+	 * @param mixed $value     New enabled extensions.
+	 */
+	public function restart_backfill_on_enable( $old_value, $value ) {
+		if ( ! self::is_enabled_in( $old_value ) && self::is_enabled_in( $value ) ) {
+			delete_option( self::PLAIN_TEXT_BACKFILL_OPTION );
+		}
+	}
+
+	/**
+	 * Same as restart_backfill_on_enable(), for the setting being created.
+	 *
+	 * A missing option means no extension is on, so creating it with Display
+	 * Conditions in the list switches the extension on. Deleting the option can
+	 * only switch it off, so that case needs no hook.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param string $option Option name.
+	 * @param mixed  $value  Enabled extensions.
+	 */
+	public function restart_backfill_on_add( $option, $value ) {
+		if ( self::is_enabled_in( $value ) ) {
+			delete_option( self::PLAIN_TEXT_BACKFILL_OPTION );
+		}
+	}
+
+	/**
+	 * Whether a 'pp_elementor_extensions' value has Display Conditions enabled.
+	 *
+	 * Mirrors powerpack_elements_lite_get_enabled_extensions() and
+	 * Extensions_Manager: only a list switches extensions on, and any other
+	 * value, such as 'disabled' or a missing option, means none are on.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed $value Option value.
+	 *
+	 * @return bool
+	 */
+	private static function is_enabled_in( $value ) {
+		if ( ! is_array( $value ) ) {
+			return false;
+		}
+
+		return in_array( 'pp-display-conditions', $value, true ) || isset( $value['pp-display-conditions'] );
 	}
 
 	/**
@@ -291,6 +385,257 @@ class Module extends Module_Base {
 
 		// Keep elements with conditions out of Elementor's element cache
 		add_filter( 'elementor/element/is_dynamic_content', array( $this, 'is_dynamic_content' ), 10, 2 );
+
+		// Keep elements with conditions out of the plain-text copy Elementor saves to post_content
+		add_action( 'elementor/db/before_save', [ $this, 'arm_plain_text_filter' ] );
+
+		// Rewrite the plain-text copy of posts saved before the filter above existed
+		add_action( 'admin_init', [ $this, 'schedule_plain_text_backfill' ] );
+		add_action( self::PLAIN_TEXT_BACKFILL_HOOK, [ $this, 'backfill_plain_text' ] );
+	}
+
+	/**
+	 * Start hiding gated elements from Elementor's plain-text pass.
+	 *
+	 * On every save Elementor renders each widget's plain content, hidden or
+	 * not, and writes the result to post_content. WordPress builds the excerpt
+	 * from that copy, so text behind a display condition reached anonymous
+	 * visitors through the REST excerpt, the feeds and search. Elementor offers
+	 * no filter on that output, and widgets such as Text Editor override
+	 * render_plain_content(), so the element data Elementor reads for the pass
+	 * is filtered instead: Elementor renders once, without the gated elements.
+	 *
+	 * 'elementor/db/before_save' fires right before Elementor\DB::save_plain_text().
+	 * The meta filter only acts while dynamic tags are in the remove mode that
+	 * save_plain_text() sets, and is taken off again as soon as the plain text
+	 * reaches wp_insert_post(), so nothing else ever reads the stripped data and
+	 * no other request pays for it.
+	 *
+	 * @since x.x.x
+	 */
+	public function arm_plain_text_filter() {
+		add_filter( 'get_post_metadata', [ $this, 'filter_plain_text_elements_data' ], 10, 3 );
+		add_filter( 'wp_insert_post_data', [ $this, 'disarm_plain_text_filter' ], 1 );
+	}
+
+	/**
+	 * Stop hiding gated elements once the plain text is about to be written.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param array $data Post data, returned unchanged.
+	 *
+	 * @return array
+	 */
+	public function disarm_plain_text_filter( $data ) {
+		remove_filter( 'get_post_metadata', [ $this, 'filter_plain_text_elements_data' ], 10 );
+		remove_filter( 'wp_insert_post_data', [ $this, 'disarm_plain_text_filter' ], 1 );
+
+		return $data;
+	}
+
+	/**
+	 * Serve Elementor data without gated elements to the plain-text pass.
+	 *
+	 * Gated elements are dropped whatever their conditions are: post_content is
+	 * public and cannot depend on who reads it. Templates embedded in the post
+	 * are read through the same meta, so their gated elements are dropped too.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed  $value     Short-circuit value, null by default.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 *
+	 * @return mixed
+	 */
+	public function filter_plain_text_elements_data( $value, $object_id, $meta_key ) {
+		static $reading = false;
+
+		if ( $reading || null !== $value || '_elementor_data' !== $meta_key || ! $this->is_saving_plain_text() ) {
+			return $value;
+		}
+
+		$reading = true;
+		$raw     = get_post_meta( $object_id, '_elementor_data', true );
+		$reading = false;
+
+		$elements = $this->get_public_elements( $raw );
+
+		// get_metadata() returns the first item for a single value.
+		return null === $elements ? $value : [ $elements ];
+	}
+
+	/**
+	 * Whether Elementor is writing its plain-text copy of a document.
+	 *
+	 * Elementor\DB::save_plain_text() switches dynamic tags to remove mode for
+	 * the duration of that write and nowhere else.
+	 *
+	 * @since x.x.x
+	 *
+	 * @return bool
+	 */
+	private function is_saving_plain_text() {
+		$dynamic_tags = \Elementor\Plugin::$instance->dynamic_tags;
+
+		return $dynamic_tags && \Elementor\Core\DynamicTags\Manager::MODE_REMOVE === $dynamic_tags->get_parsing_mode();
+	}
+
+	/**
+	 * Remove gated elements from stored Elementor data.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param mixed $raw The '_elementor_data' meta value: a JSON string or an array.
+	 *
+	 * @return array|null Elements without gated ones, or null when there were none.
+	 */
+	private function get_public_elements( $raw ) {
+		// Skip the decode for the many documents that use no display conditions.
+		if ( is_string( $raw ) ) {
+			if ( false === strpos( $raw, '"pp_display_conditions_enable":"yes"' ) ) {
+				return null;
+			}
+
+			$raw = json_decode( $raw, true );
+		}
+
+		if ( empty( $raw ) || ! is_array( $raw ) ) {
+			return null;
+		}
+
+		$removed  = false;
+		$elements = $this->remove_gated_elements( $raw, $removed );
+
+		return $removed ? $elements : null;
+	}
+
+	/**
+	 * Remove elements that have display conditions, with their children.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param array $elements Elements data.
+	 * @param bool  $removed  Set to true when anything was removed.
+	 *
+	 * @return array
+	 */
+	private function remove_gated_elements( array $elements, &$removed ) {
+		$kept = [];
+
+		foreach ( $elements as $element ) {
+			if ( ! is_array( $element ) ) {
+				continue;
+			}
+
+			if ( ! empty( $element['settings']['pp_display_conditions_enable'] ) && 'yes' === $element['settings']['pp_display_conditions_enable'] ) {
+				$removed = true;
+				continue;
+			}
+
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$element['elements'] = $this->remove_gated_elements( $element['elements'], $removed );
+			}
+
+			$kept[] = $element;
+		}
+
+		return $kept;
+	}
+
+	/**
+	 * Queue the plain-text backfill until it has finished.
+	 *
+	 * The progress option is autoloaded, so once the backfill is done this check
+	 * costs no query.
+	 *
+	 * @since x.x.x
+	 */
+	public function schedule_plain_text_backfill() {
+		if ( 'done' === get_option( self::PLAIN_TEXT_BACKFILL_OPTION ) || wp_next_scheduled( self::PLAIN_TEXT_BACKFILL_HOOK ) ) {
+			return;
+		}
+
+		wp_schedule_single_event( time(), self::PLAIN_TEXT_BACKFILL_HOOK );
+	}
+
+	/**
+	 * Rewrite post_content for posts saved before gated elements were stripped.
+	 *
+	 * Runs from WP-Cron, so no visitor or admin page waits on it. Rendering a
+	 * post's plain text can take a second or more on a large page, so each run
+	 * stops after PLAIN_TEXT_BACKFILL_TIME_LIMIT seconds and queues the next one.
+	 * post_content is updated directly so the rewrite creates no revision, fires
+	 * no save hooks and leaves the modified date alone.
+	 *
+	 * @since x.x.x
+	 */
+	public function backfill_plain_text() {
+		global $wpdb;
+
+		$last_id = get_option( self::PLAIN_TEXT_BACKFILL_OPTION, 0 );
+
+		if ( 'done' === $last_id ) {
+			return;
+		}
+
+		$started = microtime( true );
+
+		$dynamic_tags = \Elementor\Plugin::$instance->dynamic_tags;
+		$parsing_mode = $dynamic_tags->get_parsing_mode();
+		$dynamic_tags->set_parsing_mode( \Elementor\Core\DynamicTags\Manager::MODE_REMOVE );
+
+		$finished = false;
+
+		while ( true ) {
+			$post_ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT p.ID FROM {$wpdb->posts} p
+					INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID
+					WHERE pm.meta_key = '_elementor_data'
+					AND pm.meta_value LIKE %s
+					AND p.post_type <> 'revision'
+					AND p.ID > %d
+					ORDER BY p.ID ASC
+					LIMIT %d",
+					'%' . $wpdb->esc_like( '"pp_display_conditions_enable":"yes"' ) . '%',
+					(int) $last_id,
+					self::PLAIN_TEXT_BACKFILL_BATCH
+				)
+			);
+
+			foreach ( $post_ids as $post_id ) {
+				$post_id  = (int) $post_id;
+				$elements = $this->get_public_elements( get_post_meta( $post_id, '_elementor_data', true ) );
+
+				if ( null !== $elements ) {
+					$plain_text = \Elementor\Plugin::$instance->db->get_plain_text_from_data( $elements );
+
+					$wpdb->update( $wpdb->posts, [ 'post_content' => $plain_text ], [ 'ID' => $post_id ] );
+					clean_post_cache( $post_id );
+				}
+
+				$last_id = $post_id;
+
+				if ( microtime( true ) - $started > self::PLAIN_TEXT_BACKFILL_TIME_LIMIT ) {
+					break 2;
+				}
+			}
+
+			if ( count( $post_ids ) < self::PLAIN_TEXT_BACKFILL_BATCH ) {
+				$finished = true;
+				break;
+			}
+		}
+
+		$dynamic_tags->set_parsing_mode( $parsing_mode );
+
+		update_option( self::PLAIN_TEXT_BACKFILL_OPTION, $finished ? 'done' : $last_id, true );
+
+		if ( ! $finished ) {
+			wp_schedule_single_event( time() + 30, self::PLAIN_TEXT_BACKFILL_HOOK );
+		}
 	}
 
 	/**

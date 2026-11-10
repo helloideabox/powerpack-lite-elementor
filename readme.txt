@@ -279,6 +279,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.1.5 - TBA =
+*	Security Fix: Display Conditions - Fixed a security issue
+
 = 3.1.4 - October 30, 2026 =
 *	Enhancement: Tested compatibility with Elementor 4.4.0
 *	Enhancement: Accessibility - All widgets now show the same clearly visible keyboard focus indicator
