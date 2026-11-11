@@ -243,7 +243,7 @@ class Instafeed extends Powerpack_Widget {
 
 		if ( ! $this->get_insta_global_access_token() ) {
 			$settings_url = esc_url(
-				admin_url( 'admin.php?page=powerpack-settings&tab=integration' )
+				\PowerpackElementsLite\Classes\PP_Admin_Settings::get_page_url( 'integration' )
 			);
 
 			$this->add_control(

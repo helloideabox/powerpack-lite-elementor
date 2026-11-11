@@ -22,6 +22,12 @@ $pp-divider: #f2f2f2;
  * a tertiary button, a hover. Not the page: see .pp-settings below.
  */
 $pp-bg: #f6f7f8;
+
+/*
+ * Where the panel's sticky bars stop: the 32px admin bar, then a 20px gap.
+ * One value, so the sidebar and the toolbar beside it line up once stuck.
+ */
+$pp-sticky-top: 52px;
 $pp-accent: #2563eb;
 $pp-accent-light: #137fec;
 $pp-heading: #1d2327;
@@ -49,7 +55,14 @@ $pp-muted: #6b7280;
 	margin: 0;
 }
 
-.pp-settings {
+/*
+ * The screen's tokens. Modals are listed too: WordPress renders them in a
+ * portal at the end of the body, outside .pp-settings, where these would
+ * otherwise not resolve and every var() in a modal would fall back.
+ */
+.pp-settings,
+.pp-sb-modal,
+.pp-confirm-modal {
 	/*
 	 * Three steps and a pill, nested largest to smallest: a section contains a
 	 * card contains a control. Before this there were six values for rounded
@@ -67,6 +80,67 @@ $pp-muted: #6b7280;
 	--ppe-border-color: #{$pp-border};
 	--ppe-primary-color-soft: rgb(59 130 246 / 10%);
 
+	/*
+	 * Link text. The accent itself unless the admin colour scheme's is too
+	 * light to read at 4.5:1 on the page background, in which case PHP
+	 * darkens it just enough (PP_Admin_Settings::get_admin_scheme_colors).
+	 * The default accent already passes, at 4.54:1.
+	 */
+	--ppe-link-color: #{$pp-accent};
+	--ppe-link-color-hover: color-mix(in srgb, var(--ppe-link-color), #000 20%);
+
+	/*
+	 * WordPress's components take their accent from these, not from ours:
+	 * the older --wp-admin-theme-color, and the design tokens WordPress 7
+	 * reads first, which core fixes to its own blue. Pointed at ours, every
+	 * button, link, toggle and focus ring on the screen follows the scheme.
+	 */
+	--wp-admin-theme-color: var(--ppe-primary-color);
+	--wp-admin-theme-color-darker-10: color-mix(in srgb, var(--ppe-primary-color), #000 10%);
+	--wp-admin-theme-color-darker-20: color-mix(in srgb, var(--ppe-primary-color), #000 20%);
+	--wpds-color-foreground-interactive-brand: var(--ppe-link-color);
+	--wpds-color-foreground-interactive-brand-active: var(--ppe-link-color-hover);
+	--wpds-color-background-interactive-brand-strong: var(--ppe-primary-color);
+	--wpds-color-background-interactive-brand-strong-active: color-mix(in srgb, var(--ppe-primary-color), #000 10%);
+	--wpds-color-background-interactive-brand-weak-active: var(--ppe-primary-color-soft);
+	--wpds-color-background-thumb-brand: var(--ppe-primary-color);
+	--wpds-color-background-thumb-brand-active: var(--ppe-primary-color);
+	--wpds-color-stroke-interactive-brand: var(--ppe-primary-color);
+	--wpds-color-stroke-interactive-brand-active: color-mix(in srgb, var(--ppe-primary-color), #000 10%);
+	--wpds-color-stroke-surface-brand-strong: var(--ppe-primary-color);
+}
+
+/*
+ * Plain links: core's stylesheet and the colour scheme's each colour them
+ * their own fixed blue. :where() keeps this at a bare a's weight, so any link
+ * this screen styles on purpose, the grey navigation and the Demo and Docs
+ * links, keeps its own colour.
+ */
+:where(.pp-settings, .pp-sb-modal, .pp-confirm-modal) a {
+	color: var(--ppe-link-color);
+
+	&:hover,
+	&:active,
+	&:focus {
+		color: var(--ppe-link-color-hover);
+	}
+}
+
+/*
+ * Buttons that are only text read as links, so they take the link colour:
+ * WordPress draws them in the accent, which on a few schemes is too light to
+ * read on the page background. Destructive ones keep their red.
+ */
+:where(.pp-settings, .pp-sb-modal, .pp-confirm-modal) .components-button:is(.is-link, .is-tertiary):not(.is-destructive) {
+	color: var(--ppe-link-color);
+
+	&:hover:not(:disabled),
+	&:active:not(:disabled) {
+		color: var(--ppe-link-color-hover);
+	}
+}
+
+.pp-settings {
 	margin: 0 0 0 -20px;
 
 	/*
@@ -78,6 +152,11 @@ $pp-muted: #6b7280;
 	 */
 	background: transparent;
 	min-height: calc(100vh - 32px);
+
+	// A column, so the body below the header can take the rest of that height
+	// and the sidebar runs to the bottom of the screen on a short panel.
+	display: flex;
+	flex-direction: column;
 
 	// Room for the save bar, which is fixed and would otherwise cover the last
 	// control. It is only mounted while something is unsaved, so the space is
@@ -285,6 +364,77 @@ $pp-muted: #6b7280;
 	}
 }
 
+/*
+ * The screen links. Each reaches the header's full height, so the active
+ * one's underline sits on the header's lower edge and reads as attached to
+ * the page beneath it, the way a tab does. The weight stays the same in every
+ * state: a bolder active label would re-measure and shift its neighbours.
+ */
+.pp-admin-screens {
+	align-self: stretch;
+	margin-block: -20px;
+	margin-inline: 8px auto;
+
+	ul {
+		display: flex;
+		height: 100%;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		margin: 0;
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		padding: 0 12px;
+		border-bottom: 2px solid transparent;
+		color: var(--ppe-text-color);
+		font-size: 13px;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover {
+			color: var(--ppe-primary-color);
+		}
+
+		// wp-admin draws its own ring on a:focus; this one fits inside the tab.
+		&:focus {
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ppe-primary-color);
+			outline-offset: -6px;
+		}
+
+		&.is-active {
+			color: var(--ppe-primary-color);
+			border-bottom-color: var(--ppe-primary-color);
+		}
+	}
+
+	// A row of its own under the title, scrolling sideways rather than wrapping.
+	@media (max-width: 782px) {
+		order: 3;
+		flex: 0 0 calc(100% + 40px);
+		margin: 0 -20px -20px;
+		overflow-x: auto;
+		border-top: 1px solid $pp-divider;
+
+		ul {
+			height: 48px;
+			padding: 0 8px;
+		}
+	}
+}
+
 .pp-admin-settings-topbar-nav {
 	display: flex;
 	align-items: center;
@@ -322,6 +472,18 @@ $pp-muted: #6b7280;
 		width: 16px;
 		height: 16px;
 	}
+
+	// Icons alone on a narrow header; the label stays for screen readers.
+	@media (max-width: 782px) {
+		.pp-topbar-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+	}
 }
 
 /* ---------------------------------------------------------------------------
@@ -337,6 +499,12 @@ $pp-muted: #6b7280;
 	align-items: stretch;
 	background: transparent;
 	color: var(--ppe-text-color);
+
+	// Fills .pp-settings below the header, so the sidebar column (stretched to
+	// this row) reaches the bottom of the screen however short the panel is.
+	@media (min-width: 783px) {
+		flex: 1 0 auto;
+	}
 
 	@media (max-width: 782px) {
 		flex-direction: column;
@@ -542,7 +710,16 @@ $pp-muted: #6b7280;
 	background: transparent;
 }
 
+/*
+ * As tall as a button, so a panel with an action beside its title (Site
+ * Builder's Add New Template) lines up with one without. The head centres
+ * its row, and a taller button used to push that title down and the body
+ * with it, and only once the button had loaded.
+ */
 .pp-panel-title {
+	display: flex;
+	align-items: center;
+	min-height: 36px;
 	font-size: 1.375rem;
 	font-weight: 650;
 	letter-spacing: -0.02em;
@@ -618,7 +795,7 @@ $pp-muted: #6b7280;
 	border: 1px solid var(--ppe-border-color);
 	border-radius: var(--pp-radius);
 	position: sticky;
-	top: 52px;
+	top: $pp-sticky-top;
 
 	@media (max-width: 960px) {
 		position: static;
@@ -754,6 +931,66 @@ $pp-muted: #6b7280;
 	}
 
 	/*
+	 * Site Builder. Each bone is the height of the line or control it stands
+	 * in for, margins included, so the rows come out the height of real ones.
+	 */
+	// A shade darker: it sits on the page's grey, where the usual bone all but vanishes.
+	&--head-button {
+		width: 144px;
+		height: 36px;
+		border-radius: var(--pp-radius-sm);
+		background-image: linear-gradient(90deg, #dcdfe5 25%, #e8ebf0 37%, #dcdfe5 63%);
+	}
+
+	/*
+	 * The name's line is 18.2px, 14px text at 1.3. What is under the bone
+	 * collapses with the actions' 6px top margin, so it is the rest of that
+	 * line plus the 6px.
+	 */
+	&--name {
+		height: 14px;
+		margin: 2px 0 8.2px;
+	}
+
+	&--action {
+		height: 12px;
+		margin-block: 6px;
+
+		&:nth-child(1) {
+			width: 104px;
+		}
+
+		&:nth-child(2) {
+			width: 66px;
+		}
+
+		&:nth-child(3) {
+			width: 52px;
+		}
+	}
+
+	&--pill {
+		width: 56px;
+		height: 22px;
+		border-radius: var(--pp-radius-pill);
+	}
+
+	&--line {
+		height: 12px;
+		margin-block: 3px;
+	}
+
+	&--digit {
+		width: 16px;
+	}
+
+	&--toggle {
+		width: 32px;
+		height: 16px;
+		border-radius: var(--pp-radius-pill);
+	}
+
+	/*
 	 * These two stand in for the search field and the usage filter, so they
 	 * follow them across the breakpoint: full width, and off the flex basis
 	 * that becomes a height once the toolbar stacks.
@@ -800,6 +1037,52 @@ $pp-muted: #6b7280;
 	.pp-skeleton {
 		animation: none;
 		background: #e8ecf1;
+	}
+
+	.pp-skeleton--head-button {
+		background: #dcdfe5;
+	}
+}
+
+.pp-is-loading .pp-sb-nav {
+	// The real rows are buttons, which do not inherit the admin's line height.
+	.pp-category-nav-item {
+		line-height: normal;
+	}
+
+	// Bare 11px digits at the end of the row, not the Elements pills.
+	.pp-skeleton--count {
+		width: 7px;
+		height: 11px;
+		margin: 1px 0 1px auto;
+	}
+}
+
+/*
+ * The empty state's heading (an 18.2px line), two lines of text at 19.5px
+ * and its button. A column, so the margins add up rather than collapse.
+ */
+.pp-site-builder-empty--loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	.pp-skeleton--empty-title {
+		width: 180px;
+		height: 14px;
+		margin: 2.1px 0 10.1px;
+	}
+
+	.pp-skeleton--empty-line {
+		width: 340px;
+		max-width: 100%;
+		height: 12px;
+		margin-block: 3.75px;
+
+		+ .pp-skeleton--empty-line {
+			width: 260px;
+			margin-bottom: 19.75px;
+		}
 	}
 }
 
@@ -2861,4 +3144,526 @@ input.pp-search-input {
 		color: #422006;
 		box-shadow: 0 2px 6px rgb(180 83 9 / 40%);
 	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Site Builder
+ * ------------------------------------------------------------------------ */
+
+/*
+ * The Elements sidebar, with each group heading over its types. The heading
+ * is an item in its own right, as it filters to the whole group.
+ */
+.pp-sb-nav {
+	.is-group {
+		margin-top: 8px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.is-child {
+		padding-left: 20px;
+	}
+
+	// Muted beside the name, then the item's own colour once it is hovered or picked.
+	.pp-sb-nav-icon {
+		flex-shrink: 0;
+		fill: $pp-muted;
+		transition: fill 0.12s ease;
+	}
+
+	.pp-category-nav-item:hover,
+	.pp-category-nav-item:focus,
+	.pp-category-nav-item.is-active {
+		.pp-sb-nav-icon {
+			fill: currentColor;
+		}
+	}
+
+	// Wrapped into a row, the indent and spacing no longer line anything up.
+	@media (max-width: 960px) {
+		.is-group {
+			margin-top: 0;
+		}
+
+		.is-child {
+			padding-left: 10px;
+		}
+	}
+}
+
+// The trash notice's Undo, set as a link in the sentence like View trash beside it.
+.pp-sb-undo.components-button.is-link {
+	font-size: inherit;
+	vertical-align: baseline;
+}
+
+.pp-sb-notice-sep {
+	margin: 0 6px;
+}
+
+// Body colour, not muted: it sits on the page background, where the muted grey falls short of 4.5:1.
+.pp-site-builder-foot {
+	margin: 0;
+	font-size: 12px;
+	color: $pp-text;
+}
+
+.pp-site-builder-empty {
+	padding: 48px 24px;
+	text-align: center;
+	background: #fff;
+	border: 1px dashed $pp-border;
+	border-radius: var(--pp-radius-lg);
+
+	// The same picture as the type's card in the dialog the button opens.
+	.pp-sb-empty-icon {
+		display: block;
+		margin: 0 auto 12px;
+		fill: $pp-muted;
+	}
+
+	h3 {
+		margin: 0 0 8px;
+		font-size: 16px;
+		color: $pp-heading;
+	}
+
+	p {
+		margin: 0 auto 16px;
+		max-width: 46ch;
+		color: $pp-text;
+	}
+}
+
+// Scrolls sideways on a narrow screen rather than crushing the columns.
+.pp-site-builder-table-wrap {
+	overflow-x: auto;
+	background: #fff;
+	border: 1px solid $pp-border;
+	border-radius: var(--pp-radius-lg);
+}
+
+.pp-site-builder-table {
+	width: 100%;
+	min-width: 760px;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 14px 16px;
+		text-align: start;
+		vertical-align: top;
+		border-bottom: 1px solid $pp-divider;
+		color: $pp-text;
+	}
+
+	th {
+		padding-top: 10px;
+		padding-bottom: 10px;
+		background: #f9fafb;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: $pp-muted;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr:hover {
+		background: #f9fafb;
+	}
+
+	tr.is-busy {
+		opacity: 0.6;
+	}
+}
+
+.pp-sb-title {
+	width: 34%;
+}
+
+.pp-sb-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ppe-primary-color);
+	text-decoration: none;
+
+	&:hover,
+	&:focus {
+		text-decoration: underline;
+	}
+}
+
+/*
+ * Beside the name without making its line taller, which would grow the row.
+ * Still a 24px target (WCAG 2.5.8).
+ */
+.pp-sb-rename.components-button {
+	width: 24px;
+	min-width: 24px;
+	height: 24px;
+	margin: -6px 0 -4px 2px;
+	padding: 0;
+	vertical-align: middle;
+	color: $pp-muted;
+
+	&:hover:not(:disabled),
+	&:focus:not(:disabled) {
+		color: var(--ppe-primary-color);
+	}
+}
+
+/*
+ * Over the name's own line: the negative margins keep the row its height and
+ * the text where it was, so only the field's edge appears around it.
+ */
+.pp-sb-name-field {
+	position: relative;
+	width: 100%;
+	margin: -5px 0 -4.8px -7px;
+}
+
+input.pp-sb-name-input[type="text"] {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 28px;
+	height: 28px;
+	margin: 0;
+
+	// Room on the right, so a long name stops short of the tick.
+	padding: 0 30px 0 6px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: $pp-heading;
+}
+
+// Inside the field's right edge. Still a 24px target (WCAG 2.5.8).
+.pp-sb-name-save.components-button {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 24px;
+	min-width: 24px;
+	height: 24px;
+	padding: 0;
+	color: var(--ppe-primary-color);
+}
+
+.pp-sb-behaviour {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: $pp-muted;
+}
+
+.pp-sb-warning {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #b32d2e;
+}
+
+.pp-sb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	margin-top: 6px;
+	font-size: 12px;
+
+	// Inline text links, but each still a 24px target (WCAG 2.5.8).
+	a,
+	.components-button.is-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 24px;
+		font-size: 12px;
+	}
+}
+
+.pp-sb-type {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: var(--pp-radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+	background: $pp-bg;
+	color: $pp-text;
+}
+
+.pp-sb-rules {
+	span {
+		display: block;
+		color: $pp-heading;
+	}
+
+	.pp-sb-except {
+		margin-top: 2px;
+		font-size: 12px;
+		color: #b32d2e;
+	}
+
+	.pp-sb-nowhere {
+		font-style: italic;
+		color: $pp-muted;
+	}
+
+	.components-button.is-link {
+		font-size: 12px;
+	}
+}
+
+.pp-sb-status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	.is-active {
+		color: #007017;
+		font-weight: 500;
+	}
+}
+
+/* Modals ------------------------------------------------------------------ */
+
+.pp-sb-modal {
+	form {
+		display: grid;
+		gap: 20px;
+	}
+}
+
+.pp-sb-modal-note,
+.pp-sb-rule-help {
+	margin: 0;
+	color: $pp-text;
+}
+
+.pp-sb-rule-help {
+	font-size: 12px;
+	color: $pp-muted;
+}
+
+/*
+ * Pinned to the bottom of the dialog, so Create and Save stay in reach when
+ * the content scrolls on a short screen. It runs edge to edge over the
+ * modal's own 24px side and bottom padding, which content would otherwise
+ * show through as it scrolls under.
+ */
+.pp-sb-modal-actions {
+	position: sticky;
+	bottom: -24px;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 0 -24px -24px;
+	padding: 16px 24px 24px;
+	background: #fff;
+	border-top: 1px solid $pp-divider;
+}
+
+.pp-sb-types {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		padding: 0;
+		font-weight: 600;
+		color: $pp-heading;
+	}
+}
+
+.pp-sb-type-group-title {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: $pp-muted;
+}
+
+.pp-sb-type-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	gap: 10px;
+}
+
+/*
+ * A row, icon beside the name: eight types stacked as tall tiles left the
+ * dialog's own buttons below a laptop screen. Long names, in translation
+ * especially, wrap beside the icon rather than widening the card.
+ */
+.pp-sb-type-card {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 6px 12px;
+	border: 1px solid $pp-border;
+	border-radius: var(--pp-radius);
+	background: #fff;
+	font-weight: 500;
+	line-height: 1.3;
+	color: $pp-heading;
+	cursor: pointer;
+
+	// The radio stays in the accessibility tree and takes focus; the card shows it.
+	input {
+		position: absolute;
+		opacity: 0;
+		inset: 0;
+		margin: 0;
+		cursor: pointer;
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--ppe-primary-color);
+		outline-offset: 2px;
+	}
+
+	// The label stays dark: accent text on the accent tint falls short of 4.5:1.
+	&.is-selected {
+		border-color: var(--ppe-primary-color);
+		background: var(--ppe-primary-color-soft);
+	}
+}
+
+// Muted until chosen, so the selected card is the one that stands out.
+.pp-sb-type-icon {
+	fill: $pp-muted;
+
+	.is-selected & {
+		fill: var(--ppe-primary-color);
+	}
+}
+
+.pp-sb-rule-group {
+	display: grid;
+	gap: 10px;
+	padding: 16px;
+	border: 1px solid $pp-border;
+	border-radius: var(--pp-radius);
+	background: #f9fafb;
+
+	h3 {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 600;
+		color: $pp-heading;
+	}
+
+	> .components-button.is-link {
+		justify-self: start;
+	}
+}
+
+.pp-sb-rule {
+	display: flex;
+
+	// Top-aligned so a picker's help line hangs below the row instead of pushing the select off centre.
+	align-items: flex-start;
+	gap: 8px;
+
+	// The option list and the item picker share the row; the remove button keeps its size.
+	> :not(.components-button) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	// Centred against the 40px fields beside it.
+	> .components-button {
+		margin-top: 4px;
+	}
+
+	@media (max-width: 600px) {
+		flex-wrap: wrap;
+	}
+}
+
+/* Locked: what PowerPack Pro adds ------------------------------------------ */
+
+/*
+ * The Pro mark beside a locked type, rule or group. The amber of the widget
+ * library's Pro link, at the size of the counts it stands in for. A label,
+ * not a control: the upgrade links sit with the explanations.
+ */
+.pp-sb-pro {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	padding: 1px 6px;
+	border-radius: var(--pp-radius-pill);
+	background: rgb(245 158 11 / 12%);
+	color: #a16207;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.6;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.pp-sb-nav .pp-sb-pro {
+	margin-left: auto;
+}
+
+// Muted like the widget library's Pro cards, until picked.
+.pp-category-nav-item.is-locked:not(.is-active) {
+	.pp-sb-nav-icon,
+	.pp-category-nav-name {
+		opacity: 0.7;
+	}
+}
+
+.pp-sb-locked {
+	.pp-locked-offer-button {
+		display: inline-block;
+	}
+}
+
+// In the rules dialog, centred against the 40px select like the remove button.
+.pp-sb-rule > .pp-sb-pro {
+	flex: 0 0 auto;
+	margin-top: 11px;
+}
+
+.pp-sb-rules-pro {
+	margin: 0;
+	color: $pp-text;
+	font-size: 13px;
+}
+
+// The store types in the Add New dialog: a preview, not a choice.
+.pp-sb-type-group.is-locked {
+	margin-top: 16px;
+
+	.pp-sb-type-cards {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.pp-sb-modal-note {
+		margin-top: 8px;
+	}
+}
+
+.pp-sb-type-card.is-locked {
+	margin: 0;
+	border-style: dashed;
+	background: #fafbfc;
+	color: $pp-text;
+	cursor: default;
 }

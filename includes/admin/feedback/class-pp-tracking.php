@@ -179,7 +179,7 @@ class UsageTracking {
 			exit;
 		}
 
-		if ( isset( $_GET['page'] ) && 'powerpack-settings' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+		if ( \PowerpackElementsLite\Classes\PP_Admin_Settings::get_current_page() ) {
 			remove_all_actions( 'admin_notices' );
 		}
 

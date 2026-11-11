@@ -52,18 +52,8 @@ final class PP_Admin_Settings {
 
 		add_action( 'admin_menu', __CLASS__ . '::menu', 601 );
 
-		if ( current_user_can( 'manage_options' ) ) {
-
-			$page = '';
-
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			if ( isset( $_GET['page'] ) ) {
-				$page = sanitize_text_field( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			}
-
-			if ( 'powerpack-settings' === $page ) {
-				add_action( 'admin_enqueue_scripts', __CLASS__ . '::styles_scripts' );
-			}
+		if ( current_user_can( 'manage_options' ) && self::get_current_page() ) {
+			add_action( 'admin_enqueue_scripts', __CLASS__ . '::styles_scripts' );
 		}
 
 		add_action( 'admin_init', __CLASS__ . '::refresh_instagram_access_token' );
@@ -141,7 +131,7 @@ final class PP_Admin_Settings {
 	 * @return void
 	 */
 	public static function remove_all_notices() {
-		if ( ! isset( $_REQUEST['page'] ) || 'powerpack-settings' !== $_REQUEST['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! self::get_current_page() ) {
 			return;
 		}
 
@@ -221,6 +211,19 @@ final class PP_Admin_Settings {
 	 * @return void
 	 */
 	public static function styles_scripts() {
+		/*
+		 * Idempotent. The hook fires once in a real request, but running twice
+		 * appended a second preload block: two JSON objects where the client
+		 * expects one.
+		 */
+		static $done = false;
+
+		if ( $done ) {
+			return;
+		}
+
+		$done = true;
+
 		$settings   = self::get_settings();
 		$asset_path = POWERPACK_ELEMENTS_LITE_PATH . 'assets/build/settings/index.asset.php';
 
@@ -249,9 +252,10 @@ final class PP_Admin_Settings {
 
 		/*
 		 * Follow the colour scheme the user picked on their profile. The
-		 * override is scoped to the screen and also covers
-		 * '--wp-admin-theme-color', so the block components rendered inside it
-		 * — switches, buttons — pick up the same accent as our own chrome.
+		 * override is scoped to the screen and its modals, and the stylesheet
+		 * points WordPress's own accent variables at these, so the block
+		 * components rendered inside it (switches, buttons) pick up the same
+		 * accent as our own chrome.
 		 */
 		$scheme_colors = self::get_admin_scheme_colors();
 
@@ -261,9 +265,11 @@ final class PP_Admin_Settings {
 			wp_add_inline_style(
 				'pp-settings-app',
 				sprintf(
-					'.pp-settings{--ppe-primary-color:%1$s;--ppe-primary-color-light:%2$s;--wp-admin-theme-color:%1$s;%3$s}',
+					'.pp-settings,.pp-sb-modal,.pp-confirm-modal{--ppe-primary-color:%1$s;--ppe-primary-color-light:%2$s;--ppe-link-color:%3$s;--ppe-link-color-hover:%4$s;%5$s}',
 					esc_attr( $scheme_colors['primary'] ),
 					esc_attr( $scheme_colors['light'] ),
+					esc_attr( $scheme_colors['link'] ),
+					esc_attr( $scheme_colors['link_hover'] ),
 					$soft
 				)
 			);
@@ -329,6 +335,21 @@ final class PP_Admin_Settings {
 				 * cannot quietly stop being true the next time a widget ships.
 				 */
 				'proWidgets'   => self::count_pro_widgets(),
+
+				// Ticks the Welcome checklist's header step without a request for the template list.
+				'hasSiteTemplates' => PP_Site_Builder::has_templates( array_keys( PP_Site_Builder::get_types() ) ),
+
+				// The Site Builder sidebar's shape, so its loading placeholder has the rows the screen will.
+				'siteBuilderTypes' => self::get_site_builder_skeleton_types(),
+
+				/*
+				 * The menu's screens and the panels each shows, so moving to a
+				 * panel on another screen can update the address bar and the
+				 * highlighted menu item without a page load.
+				 */
+				'pages'        => self::get_bootstrap_pages(),
+				'currentPage'  => self::get_current_page(),
+				'legacyTabs'   => self::LEGACY_TABS,
 			) ) . ';',
 			'before'
 		);
@@ -339,6 +360,14 @@ final class PP_Admin_Settings {
 		 */
 		$preload = rest_preload_api_request( array(), '/powerpack/v1/settings' );
 		$preload = rest_preload_api_request( $preload, '/powerpack/v1/modules' );
+
+		/*
+		 * The template list only on its own screen. Reached from another
+		 * screen without a page load, it is fetched then, behind a skeleton.
+		 */
+		if ( 'site_builder' === self::get_current_page() ) {
+			$preload = rest_preload_api_request( $preload, '/powerpack/v1/site-builder' );
+		}
 
 		wp_add_inline_script(
 			'wp-api-fetch',
@@ -358,16 +387,51 @@ final class PP_Admin_Settings {
 	}
 
 	/**
+	 * Each core scheme's highlight, the $highlight-color its stylesheet is
+	 * built from.
+	 *
+	 * Core does not expose the scheme through a CSS custom property, and the
+	 * registered palettes do not say which swatch is the highlight. It is the
+	 * second to last in most of them, but Light and Midnight list it last, so
+	 * reading the position gave Light its orange notification colour and
+	 * Midnight its teal one.
+	 *
+	 * @since x.x.x
+	 */
+	const SCHEME_HIGHLIGHTS = [
+		'fresh'     => '#2271b1',
+		'modern'    => '#3858e9',
+		'light'     => '#007cba',
+		'blue'      => '#437aa8',
+		'midnight'  => '#cf4339',
+		'sunrise'   => '#ad631e',
+		'ectoplasm' => '#646c3e',
+		'ocean'     => '#567958',
+		'coffee'    => '#916745',
+	];
+
+	/**
+	 * The surface links sit on that is hardest to read against: wp-admin's
+	 * page background. Cards are white, which only reads more easily.
+	 *
+	 * @since x.x.x
+	 */
+	const LINK_BACKGROUND = '#f0f0f1';
+
+	/**
 	 * Accent colours from the current user's admin colour scheme.
 	 *
-	 * Core does not expose the scheme through a CSS custom property — the
-	 * scheme stylesheets only consume '--wp-admin-theme-color', which is set
-	 * once to the default. The registered palettes do carry it though, and the
-	 * highlight is consistently the second to last swatch across every scheme
-	 * core ships, whether the palette has three entries or four.
+	 * A scheme registered by another plugin is not in SCHEME_HIGHLIGHTS, so
+	 * its highlight falls back to the second to last swatch, the position it
+	 * has in most of core's.
+	 *
+	 * The accent marks things; links are text, which has to be readable. The
+	 * link colour is the accent, darkened only as far as it takes to reach
+	 * 4.5:1 (WCAG 1.4.3) on the page background. Most schemes keep their
+	 * accent as it is; Midnight's, at 2.65:1, needs the most.
 	 *
 	 * @since 3.0.0
-	 * @return array Empty when the scheme is unknown, otherwise 'primary' and 'light'.
+	 * @return array Empty when the scheme is unknown, otherwise 'primary', 'light', 'soft', 'link' and 'link_hover'.
 	 */
 	private static function get_admin_scheme_colors() {
 		global $_wp_admin_css_colors;
@@ -375,21 +439,130 @@ final class PP_Admin_Settings {
 		$scheme = get_user_option( 'admin_color' );
 
 		if ( empty( $scheme ) || empty( $_wp_admin_css_colors[ $scheme ]->colors ) ) {
-			return array();
+			return [];
 		}
 
 		$colors = array_values( (array) $_wp_admin_css_colors[ $scheme ]->colors );
 		$count  = count( $colors );
 
 		if ( $count < 2 ) {
-			return array();
+			return [];
 		}
 
-		return array(
-			'primary' => $colors[ $count - 2 ],
-			'light'   => $colors[ $count - 1 ],
-			'soft'    => self::hex_to_rgba( $colors[ $count - 2 ], 0.1 ),
+		$primary = isset( self::SCHEME_HIGHLIGHTS[ $scheme ] ) ? self::SCHEME_HIGHLIGHTS[ $scheme ] : $colors[ $count - 2 ];
+		$light   = $colors[ $count - 1 ];
+
+		// Where the highlight is the last swatch, the one before is no lighter version of it.
+		if ( strtolower( $light ) === strtolower( $primary ) ) {
+			$light = $colors[ $count - 2 ];
+		}
+
+		$link = self::readable_color( $primary, self::LINK_BACKGROUND );
+
+		return [
+			'primary'    => $primary,
+			'light'      => $light,
+			'soft'       => self::hex_to_rgba( $primary, 0.1 ),
+			'link'       => $link,
+			'link_hover' => self::darken( $link, 0.2 ),
+		];
+	}
+
+	/**
+	 * A colour as close to the given one as reads at 4.5:1 on a background.
+	 *
+	 * Darkened in small steps toward black, so the hue stays recognisably the
+	 * scheme's and a colour that already passes is returned untouched.
+	 *
+	 * @since x.x.x
+	 * @param string $hex        Colour, #rrggbb.
+	 * @param string $background Background, #rrggbb.
+	 * @param float  $ratio      Contrast to reach.
+	 * @return string Colour, #rrggbb.
+	 */
+	public static function readable_color( $hex, $background, $ratio = 4.5 ) {
+		$color = $hex;
+
+		for ( $step = 1; $step <= 20 && self::contrast( $color, $background ) < $ratio; $step++ ) {
+			$color = self::darken( $hex, $step * 0.05 );
+		}
+
+		return $color;
+	}
+
+	/**
+	 * Contrast ratio between two colours, as WCAG defines it.
+	 *
+	 * @since x.x.x
+	 * @param string $a Colour, #rrggbb.
+	 * @param string $b Colour, #rrggbb.
+	 * @return float From 1 to 21.
+	 */
+	public static function contrast( $a, $b ) {
+		$la = self::luminance( $a );
+		$lb = self::luminance( $b );
+
+		return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
+	}
+
+	/**
+	 * Relative luminance of a colour.
+	 *
+	 * @since x.x.x
+	 * @param string $hex Colour, #rrggbb or #rgb.
+	 * @return float From 0 to 1.
+	 */
+	private static function luminance( $hex ) {
+		$channels = array_map(
+			function ( $value ) {
+				$value /= 255;
+
+				return $value <= 0.03928 ? $value / 12.92 : pow( ( $value + 0.055 ) / 1.055, 2.4 );
+			},
+			self::hex_to_rgb( $hex )
 		);
+
+		return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+	}
+
+	/**
+	 * A colour mixed toward black.
+	 *
+	 * @since x.x.x
+	 * @param string $hex    Colour, #rrggbb or #rgb.
+	 * @param float  $amount Share of black, 0 to 1.
+	 * @return string Colour, #rrggbb.
+	 */
+	private static function darken( $hex, $amount ) {
+		$rgb = self::hex_to_rgb( $hex );
+
+		return sprintf(
+			'#%02x%02x%02x',
+			round( $rgb[0] * ( 1 - $amount ) ),
+			round( $rgb[1] * ( 1 - $amount ) ),
+			round( $rgb[2] * ( 1 - $amount ) )
+		);
+	}
+
+	/**
+	 * A hex colour's channels.
+	 *
+	 * @since x.x.x
+	 * @param string $hex Colour, #rrggbb or #rgb.
+	 * @return int[] Red, green, blue; black when it cannot be parsed.
+	 */
+	private static function hex_to_rgb( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+
+		if ( ! preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
+			return [ 0, 0, 0 ];
+		}
+
+		return [ hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) ];
 	}
 
 	/**
@@ -523,13 +696,7 @@ final class PP_Admin_Settings {
 	 * @return bool
 	 */
 	private static function is_settings_screen() {
-		if ( ! function_exists( 'get_current_screen' ) ) {
-			return false;
-		}
-
-		$screen = get_current_screen();
-
-		return $screen && false !== strpos( $screen->id, 'powerpack-settings' );
+		return '' !== self::get_current_page();
 	}
 
 	/**
@@ -573,58 +740,294 @@ final class PP_Admin_Settings {
 		return 'PowerPack';
 	}
 
-
+	/**
+	 * Slug of the top-level menu and its first screen.
+	 *
+	 * Unchanged from when the screen lived under Elementor's menu, so links
+	 * saved before the move still arrive.
+	 *
+	 * @since x.x.x
+	 */
+	const MENU_SLUG = 'powerpack-settings';
 
 	/**
-	 * Renders the admin settings menu.
+	 * Where Elementor's menu sat until Elementor 4 moved it up beside the
+	 * Dashboard, and where most Elementor add-ons still put theirs. The same
+	 * place PowerPack Pro uses, so upgrading does not move it.
+	 *
+	 * @since x.x.x
+	 */
+	const MENU_POSITION = 58.6;
+
+	/**
+	 * Tab names from links written before the panels had keys of their own,
+	 * mapped to the panel they meant. Shared with the settings app so a link
+	 * maps the same way whichever side reads it.
+	 *
+	 * @since x.x.x
+	 */
+	const LEGACY_TABS = [ 'modules' => 'elements' ];
+
+	/**
+	 * The screens in the PowerPack menu, in menu order.
+	 *
+	 * Every screen mounts the same settings app; this decides which panels it
+	 * shows and which it opens on. The slugs are PowerPack Pro's, so links and
+	 * bookmarks carry over an upgrade. License and White Label preview what
+	 * Pro adds and sit with the settings rather than as screens of their own.
+	 *
+	 * No translated strings here: links are built from this while the plugin
+	 * loads, before translations are ready. Titles live in get_page_titles().
+	 *
+	 * @since x.x.x
+	 * @return array Map of page key to slug and panels.
+	 */
+	public static function get_pages() {
+		return [
+			'home'         => [
+				'slug'   => self::MENU_SLUG,
+				'panels' => [ 'welcome' ],
+			],
+			'elements'     => [
+				'slug'   => 'powerpack-elements',
+				'panels' => [ 'elements' ],
+			],
+			'site_builder' => [
+				'slug'   => 'powerpack-site-builder',
+				'panels' => [ 'header_footer' ],
+			],
+			'settings'     => [
+				'slug'   => 'powerpack-options',
+				'panels' => [ 'extensions', 'integration', 'advanced', 'license', 'white_label' ],
+			],
+		];
+	}
+
+	/**
+	 * Each Site Builder template type, its sidebar name and group, in
+	 * sidebar order, the locked Pro types included. Only what the loading
+	 * placeholder needs to draw the sidebar as it will be.
+	 *
+	 * @since x.x.x
+	 * @return array[] List of [ 'value' => slug, 'plural' => name, 'group' => group ].
+	 */
+	private static function get_site_builder_skeleton_types() {
+		$types = [];
+
+		foreach ( PP_Site_Builder::get_type_definitions() as $value => $definition ) {
+			$types[] = [
+				'value'  => $value,
+				'plural' => $definition['plural'],
+				'group'  => empty( $definition['group'] ) ? 'site' : $definition['group'],
+			];
+		}
+
+		foreach ( PP_Site_Builder::get_pro_types() as $type ) {
+			$types[] = [
+				'value'  => $type['value'],
+				'plural' => $type['plural'],
+				'group'  => $type['group'],
+			];
+		}
+
+		return $types;
+	}
+
+	/**
+	 * Whether a screen is in the menu.
+	 *
+	 * Lite has no white label switches to take one out, so every screen
+	 * there is. Kept for the callers PowerPack Pro shares with it.
+	 *
+	 * @since x.x.x
+	 * @param string $key Page key, as get_pages().
+	 * @return bool
+	 */
+	public static function is_page_available( $key ) {
+		return array_key_exists( $key, self::get_pages() );
+	}
+
+	/**
+	 * Translated names of the screens, keyed as get_pages().
+	 *
+	 * @since x.x.x
+	 * @return array
+	 */
+	private static function get_page_titles() {
+		return [
+			'home'         => __( 'Home', 'powerpack-lite-for-elementor' ),
+			'elements'     => __( 'Elements', 'powerpack-lite-for-elementor' ),
+			'site_builder' => __( 'Site Builder', 'powerpack-lite-for-elementor' ),
+			'settings'     => __( 'Settings', 'powerpack-lite-for-elementor' ),
+		];
+	}
+
+	/**
+	 * A screen's admin page title, as registered with WordPress.
+	 *
+	 * @since x.x.x
+	 * @param string $name  Screen name.
+	 * @param string $label The plugin's name.
+	 * @return string
+	 */
+	private static function get_page_title( $name, $label ) {
+		/* translators: 1: screen name, e.g. "Site Builder", 2: the plugin's name */
+		return sprintf( __( '%1$s ‹ %2$s', 'powerpack-lite-for-elementor' ), $name, $label );
+	}
+
+	/**
+	 * The menu's screens as the settings app reads them.
+	 *
+	 * Each carries the whole browser tab title, built the way wp-admin builds
+	 * it, because switching screens in place has to set it by hand.
+	 *
+	 * @since x.x.x
+	 * @return array Map of page key to slug, URL, panels, title and tab title.
+	 */
+	private static function get_bootstrap_pages() {
+		$titles = self::get_page_titles();
+		$label  = self::get_admin_label();
+		$pages  = [];
+
+		foreach ( self::get_pages() as $key => $page ) {
+			// Core's own format string and filter, so the tab reads exactly as after a load.
+			$page_title     = self::get_page_title( $titles[ $key ], $label );
+			$document_title = sprintf( __( '%1$s &lsaquo; %2$s &#8212; WordPress' ), $page_title, get_bloginfo( 'name' ) ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain
+			$document_title = apply_filters( 'admin_title', $document_title, $page_title ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+
+			$pages[ $key ] = [
+				'slug'          => $page['slug'],
+				'url'           => admin_url( 'admin.php?page=' . $page['slug'] ),
+				'panels'        => $page['panels'],
+				'title'         => $titles[ $key ],
+				'documentTitle' => html_entity_decode( $document_title, ENT_QUOTES, 'UTF-8' ),
+			];
+		}
+
+		return $pages;
+	}
+
+	/**
+	 * The admin URL that opens a settings panel.
+	 *
+	 * @since x.x.x
+	 * @param string $panel Panel key, e.g. 'integration'. Empty for Home.
+	 * @return string
+	 */
+	public static function get_page_url( $panel = '' ) {
+		return admin_url( 'admin.php?page=' . self::get_panel_slug( $panel ) ) . ( $panel ? '#' . $panel : '' );
+	}
+
+	/**
+	 * The slug of the screen a panel is on, Home's when no screen has it.
+	 *
+	 * @since x.x.x
+	 * @param string $panel Panel key.
+	 * @return string
+	 */
+	private static function get_panel_slug( $panel ) {
+		foreach ( self::get_pages() as $page ) {
+			if ( in_array( $panel, $page['panels'], true ) ) {
+				return $page['slug'];
+			}
+		}
+
+		return self::MENU_SLUG;
+	}
+
+	/**
+	 * The page key for the screen being requested, or '' when it is not ours.
+	 *
+	 * Read from the request rather than the screen ID: a submenu's screen ID
+	 * starts with the menu title, which is translated.
+	 *
+	 * @since x.x.x
+	 * @return string
+	 */
+	public static function get_current_page() {
+		$requested = isset( $_REQUEST['page'] ) ? sanitize_key( wp_unslash( $_REQUEST['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		foreach ( self::get_pages() as $key => $page ) {
+			if ( $page['slug'] === $requested ) {
+				return $key;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Renders the admin menu: a top-level PowerPack menu with a screen per area.
 	 *
 	 * @since 1.0.0
 	 * @return void
 	 */
 	public static function menu() {
-		$admin_label = self::get_admin_label();
-		$title       = $admin_label;
-		$cap         = 'manage_options';
-		$slug        = 'powerpack-settings';
-		$func        = __CLASS__ . '::render';
+		$cap = 'manage_options';
 
-		if ( current_user_can( 'manage_options' ) ) {
-			if ( defined( '\ELEMENTOR_VERSION' ) && version_compare( \ELEMENTOR_VERSION, '3.35.0', '>=' ) ) {
-				add_submenu_page( 'elementor-home', $title, $title, $cap, $slug, $func );
-			} else {
-				add_submenu_page( 'elementor', $title, $title, $cap, $slug, $func );
-			}
+		if ( ! current_user_can( $cap ) ) {
+			return;
 		}
+
+		$label  = self::get_admin_label();
+		$render = __CLASS__ . '::render';
+		$titles = self::get_page_titles();
+
+		add_menu_page( $label, $label, $cap, self::MENU_SLUG, $render, self::get_menu_icon(), self::MENU_POSITION );
+
+		foreach ( self::get_pages() as $key => $page ) {
+			add_submenu_page( self::MENU_SLUG, self::get_page_title( $titles[ $key ], $label ), $titles[ $key ], $cap, $page['slug'], $render );
+		}
+
+		/*
+		 * The screen used to live under Elementor's menu. A link stays there
+		 * for a couple of releases so people who look for it where it was
+		 * find their way to the new menu.
+		 */
+		$parent = defined( '\ELEMENTOR_VERSION' ) && version_compare( \ELEMENTOR_VERSION, '3.35.0', '>=' ) ? 'elementor-home' : 'elementor';
+
+		add_submenu_page( $parent, $label, $label, $cap, 'admin.php?page=' . self::MENU_SLUG );
 	}
 
+	/**
+	 * The top-level menu icon: our mark as an SVG, drawn in the grey
+	 * WordPress's own icons start from, so its painter recolours it to the
+	 * admin colour scheme.
+	 *
+	 * @since x.x.x
+	 * @return string
+	 */
+	private static function get_menu_icon() {
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47.6 50.7"><g fill="#a7aaad" transform="translate(-1.342 51.863)">'
+			. '<path d="M12.6-46.9c-6.8,4-9.1,5.9-10.2,8.5C0.8-34.6,1.3-22.8,2-16.5C2.8-13.1,6.1-9.1,8.3-9C8.7-9,9-14.1,9-20.4c0-10.1,0.2-11.7,2.3-14.7C13.7-38.8,21-43,25-43s11.3,4.2,13.7,7.9c3.2,4.7,3.2,12.5,0,17.2c-3.2,4.9-10.1,8.2-15.4,7.5L19-11v4.5c0,4.2,0.1,4.4,3.4,5c4.5,0.9,6.5,0.2,16-5.4S49-14.5,48.9-26.2c0-12.9-0.9-14.3-11.4-20.5C26-53.5,24.2-53.6,12.6-46.9z"/>'
+			. '<path d="M21.4-31.5c-1.6,1.2-2.5,3.3-2.2,5.3c0.7,6.8,10.6,7,11.6,0.3C31.4-31.9,25.6-34,21.4-31.5z"/>'
+			. '</g></svg>';
 
-
-
+		return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+	}
 
 	/**
-	 * Renders the action for a form.
+	 * Escaped URL of a settings screen, for callers written before it was
+	 * split into several screens.
+	 *
+	 * Those pass '&tab=integration' and the like, which no screen reads: the
+	 * tab is mapped to its panel and screen. Anything else in the query stays,
+	 * such as the Elements filter in '&tab=modules&show=notused'.
 	 *
 	 * @since 1.0.0
-	 * @param string $type The type of form being rendered.
-	 * @return void
+	 * @param string $type Query string to add, e.g. '&tab=integration'.
+	 * @return string
 	 */
 	public static function get_form_action( $type = '' ) {
 		$panel = '';
 
 		if ( preg_match( '/&tab=([a-z_-]+)/', $type, $matches ) ) {
-			$map   = [
-				'modules'     => 'elements',
-				'extensions'  => 'extensions',
-				'integration' => 'integration',
-			];
-			$slug  = $matches[1];
-			$panel = isset( $map[ $slug ] ) ? $map[ $slug ] : $slug;
+			$panel = array_key_exists( $matches[1], self::LEGACY_TABS ) ? self::LEGACY_TABS[ $matches[1] ] : $matches[1];
 			$type  = str_replace( $matches[0], '', $type );
 		}
 
-		$url = is_network_admin()
-			? network_admin_url( '/admin.php?page=powerpack-settings' . $type )
-			: admin_url( '/admin.php?page=powerpack-settings' . $type );
+		$path = '/admin.php?page=' . self::get_panel_slug( $panel ) . $type;
+		$url  = is_network_admin() ? network_admin_url( $path ) : admin_url( $path );
 
 		return esc_url( $url ) . ( $panel ? '#' . $panel : '' );
 	}

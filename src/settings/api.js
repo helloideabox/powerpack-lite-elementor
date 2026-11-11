@@ -82,3 +82,52 @@ export const fetchWelcome = ( posts = true ) =>
  */
 export const dismissSetup = () =>
 	apiFetch( { path: `${ NS }/welcome/dismiss-setup`, method: 'POST' } );
+
+/*
+ * Site Builder. Every write answers with the template as it now stands, so
+ * the screen replaces its copy rather than patching it locally.
+ */
+const SB = `${ NS }/site-builder`;
+
+export const fetchSiteTemplates = () => apiFetch( { path: SB } );
+
+/**
+ * Create a template.
+ *
+ * @param {string}      type  Template type.
+ * @param {string}      title Title; the type's name when empty.
+ * @param {Object|null} rules Display rules to start with, or null for none.
+ * @return {Promise<Object>} The new template.
+ */
+export const createSiteTemplate = ( type, title, rules = null ) =>
+	apiFetch( { path: SB, method: 'POST', data: rules ? { type, title, rules } : { type, title } } );
+
+/**
+ * Change part of a template.
+ *
+ * @param {number} id      Template ID.
+ * @param {Object} changes Any of title, rules, active.
+ * @return {Promise<Object>} The updated template.
+ */
+export const updateSiteTemplate = ( id, changes ) =>
+	apiFetch( { path: `${ SB }/${ id }`, method: 'POST', data: changes } );
+
+export const trashSiteTemplate = ( id ) => apiFetch( { path: `${ SB }/${ id }`, method: 'DELETE' } );
+
+export const restoreSiteTemplate = ( id ) =>
+	apiFetch( { path: `${ SB }/${ id }/restore`, method: 'POST' } );
+
+export const duplicateSiteTemplate = ( id ) =>
+	apiFetch( { path: `${ SB }/${ id }/duplicate`, method: 'POST' } );
+
+/**
+ * The display rules a template type can take.
+ *
+ * @param {string} type Template type, e.g. 'header'.
+ * @return {Promise<Object>} Grouped rule options.
+ */
+export const fetchRuleOptions = ( type ) =>
+	apiFetch( { path: `${ SB }/rule-options?type=${ encodeURIComponent( type ) }` } );
+
+export const dismissSiteNotice = ( notice ) =>
+	apiFetch( { path: `${ SB }/notices/${ notice }`, method: 'DELETE' } );

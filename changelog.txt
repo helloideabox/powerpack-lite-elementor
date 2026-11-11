@@ -1,3 +1,15 @@
+== 3.2.0 ==
+Release date: TBA
+* New: Site Builder - Build headers and footers with Elementor and choose where each one shows, from the new Site Builder screen in the PowerPack menu
+* New: Site Builder - Display rules: show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions
+* New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
+* New: Site Builder - Headers and footers work with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes
+* New: Site Builder - Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo
+* Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
+* Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
+* Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme
+* Fix: PowerPack settings - The Light and Midnight admin colour schemes used the wrong accent colour
+
 == 3.1.5 ==
 Release date: TBA
 * Security Fix: Display Conditions - Fixed a security issue

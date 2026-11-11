@@ -263,6 +263,15 @@ export default function WelcomePanel( { settings, changes, groups, onNavigate } 
 		} );
 	}
 
+	steps.push( {
+		key: 'header_footer',
+		done: !! boot.hasSiteTemplates,
+		title: __( 'Build a header or footer', 'powerpack-lite-for-elementor' ),
+		text: __( 'Use an Elementor template in place of the theme’s.', 'powerpack-lite-for-elementor' ),
+		action: __( 'Build one', 'powerpack-lite-for-elementor' ),
+		panel: 'header_footer',
+	} );
+
 	if ( groups.includes( 'extensions' ) ) {
 		steps.push( {
 			key: 'extensions',

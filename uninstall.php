@@ -40,6 +40,10 @@ function powerpack_elements_lite_uninstall_option_keys() {
 		// Integration credentials.
 		'pp_instagram_access_token',
 
+		// Site Builder. The templates are content and stay.
+		'pp_site_builder_index',
+		'pp_site_builder_dismissed_notices',
+
 		// Internal state.
 		'pp_override_ms',
 		'pp_delete_data_on_uninstall',

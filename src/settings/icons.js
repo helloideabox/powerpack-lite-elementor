@@ -23,6 +23,11 @@ import {
 	brush,
 	external,
 	page,
+	header,
+	footer,
+	postFeaturedImage,
+	payment,
+	commentAuthorAvatar,
 } from '@wordpress/icons';
 
 /**
@@ -58,6 +63,24 @@ export const PANEL_ICONS = {
 	license: key,
 	advanced: tool,
 	white_label: brush,
+};
+
+/**
+ * Icons for the Site Builder template types, keyed by type, the store
+ * types PowerPack Pro adds included.
+ *
+ * A type with none here, such as one a filter adds, falls back to the plain
+ * layout icon in the picker.
+ */
+export const TEMPLATE_TYPE_ICONS = {
+	header,
+	footer,
+	single_product: postFeaturedImage,
+	product_archive: grid,
+	// No cart in the icon set this build uses; the shop front stands in.
+	cart: store,
+	checkout: payment,
+	my_account: commentAuthorAvatar,
 };
 
 /*

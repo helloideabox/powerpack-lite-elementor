@@ -68,6 +68,15 @@ require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-settings-registry.
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-settings-rest-controller.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-rollback.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-widgets-notice.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rules.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rest.php';
+
+if ( is_admin() ) {
+	require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-admin.php';
+}
+
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-header-footer.php';
 
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'plugin.php';
 if ( did_action( 'elementor/loaded' ) ) {
@@ -226,7 +235,7 @@ function powerpack_elements_lite_init() {
  */
 function powerpack_elements_lite_add_plugin_page_settings_link( $links ) {
 
-	$settings_url = admin_url( 'admin.php?page=powerpack-settings' );
+	$settings_url = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_page_url( 'extensions' );
 
 	$links[] = sprintf(
 		'<a href="%1$s">%2$s</a>',

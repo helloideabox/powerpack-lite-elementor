@@ -392,3 +392,28 @@ function powerpack_elements_lite_get_enabled_extensions() {
 function powerpack_elements_lite_get_elementor() {
 	return \Elementor\Plugin::$instance;
 }
+
+/**
+ * Whether a Site Builder header renders on the current request.
+ *
+ * @since x.x.x
+ * @return bool
+ */
+function powerpack_elements_lite_header_enabled() {
+	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$header );
+
+	// The same filter as PowerPack Pro, so code that hooks it keeps working either way.
+	return apply_filters( pp_header_enabled, $status );
+}
+
+/**
+ * Whether a Site Builder footer renders on the current request.
+ *
+ * @since x.x.x
+ * @return bool
+ */
+function powerpack_elements_lite_footer_enabled() {
+	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$footer );
+
+	return apply_filters( pp_footer_enabled, $status );
+}

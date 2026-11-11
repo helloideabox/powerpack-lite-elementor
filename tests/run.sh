@@ -36,6 +36,7 @@ run() {
 echo "Unit (no WordPress required)"
 run "catalogue" unit-catalogue.php
 run "coexistence" unit-coexistence.php
+run "site builder rules" unit-site-builder-rules.php
 
 echo
 if [ "$failed" -eq 0 ]; then
