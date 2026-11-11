@@ -21,6 +21,29 @@
   display: flex;
   overflow: hidden;
 }
+.pp-content-ticker-container .pp-slider-arrow:focus:not(:focus-visible),
+.pp-content-ticker-container .pp-content-ticker-item-title:focus:not(:focus-visible),
+.pp-content-ticker-container .pp-content-ticker-item-title a:focus:not(:focus-visible),
+.pp-content-ticker-container a:focus:not(:focus-visible) {
+  outline: none;
+}
+.pp-content-ticker-container .pp-slider-arrow:focus-visible,
+.pp-content-ticker-container .pp-content-ticker-item-title:focus-visible,
+.pp-content-ticker-container .pp-content-ticker-item-title a:focus-visible,
+.pp-content-ticker-container a:focus-visible {
+  outline: var(--pp-focus-width, 2px) solid var(--pp-focus-color, #1a73e8);
+  outline-offset: 2px;
+  -webkit-box-shadow: 0 0 0 2px #fff;
+          box-shadow: 0 0 0 2px #fff;
+}
+@media (forced-colors: active) {
+  .pp-content-ticker-container .pp-slider-arrow:focus-visible,
+  .pp-content-ticker-container .pp-content-ticker-item-title:focus-visible,
+  .pp-content-ticker-container .pp-content-ticker-item-title a:focus-visible,
+  .pp-content-ticker-container a:focus-visible {
+    outline-color: Highlight;
+  }
+}
 
 .pp-content-ticker-heading-left .pp-content-ticker-heading {
   -webkit-box-pack: start;
@@ -233,30 +256,6 @@
             justify-content: center;
   }
 }
-.pp-content-ticker-container .pp-slider-arrow:focus:not(:focus-visible),
-.pp-content-ticker-container .pp-content-ticker-item-title:focus:not(:focus-visible),
-.pp-content-ticker-container .pp-content-ticker-item-title a:focus:not(:focus-visible),
-.pp-content-ticker-container a:focus:not(:focus-visible) {
-  outline: none;
-}
-.pp-content-ticker-container .pp-slider-arrow:focus-visible,
-.pp-content-ticker-container .pp-content-ticker-item-title:focus-visible,
-.pp-content-ticker-container .pp-content-ticker-item-title a:focus-visible,
-.pp-content-ticker-container a:focus-visible {
-  outline: var(--pp-focus-width, 2px) solid var(--pp-focus-color, #1a73e8);
-  outline-offset: 2px;
-  -webkit-box-shadow: 0 0 0 2px #fff;
-          box-shadow: 0 0 0 2px #fff;
-}
-@media (forced-colors: active) {
-  .pp-content-ticker-container .pp-slider-arrow:focus-visible,
-  .pp-content-ticker-container .pp-content-ticker-item-title:focus-visible,
-  .pp-content-ticker-container .pp-content-ticker-item-title a:focus-visible,
-  .pp-content-ticker-container a:focus-visible {
-    outline-color: Highlight;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pp-content-ticker-container,
   .pp-content-ticker-container .swiper-wrapper,

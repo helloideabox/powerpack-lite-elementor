@@ -1,5 +1,5 @@
-@import "../mixins/mixins-master";
-@import "../mixins/a11y";
+@use "../mixins/mixins-master" as *;
+@use "../mixins/a11y" as *;
 
 .pp-image-overlay {
 	position: absolute;
@@ -144,6 +144,9 @@
 		top: 0;
 		inset-inline-end: 0;
 		bottom: 0;
+		display: flex;
+    	flex-direction: column;
+		justify-content: flex-end;
 	}
 
 	.pp-post-thumbnail {
@@ -170,30 +173,10 @@
 		}
 	}
 
-	.pp-post-thumb-content-wrap {
-		display: flex;
-    	flex-direction: column;
-		justify-content: flex-end;
-	}
-
 	&[data-layout="masonry"] {
 
 		.pp-post-thumbnail {
 			position: static;
-		}
-	}
-}
-
-.pp-equal-height-yes {
-
-	.pp-posts-skin-portfolio {
-
-		.pp-post-thumbnail {
-			position: absolute;
-			inset-inline-start: 0;
-			top: 0;
-			inset-inline-end: 0;
-			bottom: 0;
 		}
 	}
 }
@@ -536,6 +519,17 @@
 
 		.pp-post-meta-wrap {
 			margin-top: auto;
+		}
+	}
+
+	.pp-posts-skin-portfolio {
+
+		.pp-post-thumbnail {
+			position: absolute;
+			inset-inline-start: 0;
+			top: 0;
+			inset-inline-end: 0;
+			bottom: 0;
 		}
 	}
 }

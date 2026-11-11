@@ -19,10 +19,6 @@
 	margin-top: var(--pp-label-spacing, 10px);
 }
 
-.pp-progress-bar-vertical .pp-progress-bar-wrapper {
-	gap: var(--pp-label-spacing, 10px);
-}
-
 .pp-progress-label {
     font-size: 16px;
     font-weight: 700;
@@ -189,6 +185,7 @@
 	.pp-progress-bar-wrapper {
 		display: flex;
 		flex-direction: column;
+		gap: var(--pp-label-spacing, 10px);
 	}
 
 	.pp-vertical-bar {

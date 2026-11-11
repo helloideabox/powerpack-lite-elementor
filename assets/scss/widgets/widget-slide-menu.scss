@@ -1,5 +1,5 @@
 @use "sass:map";
-@import "../mixins/a11y";
+@use "../mixins/a11y" as *;
 
 /* Where each sub-menu panel rests outside the menu, and the transform that
    slides it into view. Both effects animate along the same axis, so the whole
@@ -128,6 +128,8 @@ $pp-slide-menu-directions: (
 .pp-slide-menu .pp-slide-menu-item-link {
     padding: 10px 12px;
     transition: all .3s linear;
+
+    @include pp-focus-ring( -2px );
 }
 
 .pp-slide-menu .pp-slide-menu-arrow {
@@ -152,12 +154,6 @@ $pp-slide-menu-directions: (
     font: inherit;
     text-align: inherit;
     cursor: pointer;
-}
-
-.pp-slide-menu .pp-slide-menu-arrow,
-.pp-slide-menu .pp-slide-menu-item-link {
-
-    @include pp-focus-ring( -2px );
 }
 
 .pp-slide-menu .pp-slide-menu-item.pp-slide-menu-item-has-children > .pp-slide-menu-arrow {

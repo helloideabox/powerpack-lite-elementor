@@ -1,4 +1,4 @@
-@import "../mixins/a11y";
+@use "../mixins/a11y" as *;
 
 .pp-dual-heading {
 	display: flex;

@@ -1,4 +1,4 @@
-@import "../mixins/a11y";
+@use "../mixins/a11y" as *;
 
 // Open state of the card: pointer hover on devices that can hover (unless Esc dismissed it),
 // or the flipped class that frontend-flipbox.js sets from the trigger, a tap or focus.
@@ -36,6 +36,7 @@
     position: relative;
     height: 300px;
     width: 100%;
+    perspective: 1000px;
 
     @include pp-flipbox-open {
 
@@ -105,6 +106,12 @@
     inset-inline-start: 0;
     width: 100%;
     height: 100%;
+    transition-duration: 500ms;
+	transition-property: all;
+    transition-timing-function: ease;
+	backface-visibility: hidden;
+    transform: rotateX(0deg);
+    transform: rotateY(0deg);
 }
 
 .pp-flipbox-front {
@@ -180,29 +187,11 @@
 }
 
 /*--- CSS3 Transitions ---*/
-.pp-flipbox-container {
-    perspective: 1000px;
-}
-
-.pp-flipbox-front,
-.pp-flipbox-back {
-    transition-duration: 500ms;
-	transition-property: all;
-    transition-timing-function: ease;
-}
-
 .pp-flipbox-flip-card {
 	width: 100%;
 	height: 100%;
 	transform-style: preserve-3d;
 	transition: all 500ms ease;
-}
-
-.pp-flipbox-back,
-.pp-flipbox-front {
-	backface-visibility: hidden;
-    transform: rotateX(0deg);
-    transform: rotateY(0deg);
 }
 
 /*--- Flip ---*/

@@ -51,7 +51,43 @@
     outline-color: Highlight;
   }
 }
+.pp-buttons-valign-top .pp-buttons-group {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+}
+.pp-buttons-valign-middle .pp-buttons-group {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.pp-buttons-valign-bottom .pp-buttons-group {
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+}
+.pp-buttons-valign-stretch .pp-buttons-group {
+  -webkit-box-align: stretch;
+      -ms-flex-align: stretch;
+          align-items: stretch;
+}
+.pp-buttons-valign-stretch .pp-buttons-group .pp-button-content-wrapper {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
 
+.pp-button-content-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
 .pp-button-content-wrapper .pp-button-content-inner {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -109,44 +145,6 @@
             transform: none;
   }
 }
-.pp-button-content-wrapper {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-flex: 1;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-}
-
-.pp-buttons-valign-top .pp-buttons-group {
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
-}
-.pp-buttons-valign-middle .pp-buttons-group {
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-.pp-buttons-valign-bottom .pp-buttons-group {
-  -webkit-box-align: end;
-      -ms-flex-align: end;
-          align-items: flex-end;
-}
-.pp-buttons-valign-stretch .pp-buttons-group {
-  -webkit-box-align: stretch;
-      -ms-flex-align: stretch;
-          align-items: stretch;
-}
-.pp-buttons-valign-stretch .pp-buttons-group .pp-button-content-wrapper {
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-
 .pp-buttons-halign-left .pp-buttons-group {
   -webkit-box-pack: start;
       -ms-flex-pack: start;

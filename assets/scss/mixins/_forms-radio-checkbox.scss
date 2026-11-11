@@ -1,4 +1,4 @@
-@import "mixins-master";
+@use "mixins-master" as *;
 
 // Custom radio/checkbox styles for the form widgets, shared by _forms.scss and
 // the widgets that only need these rules.

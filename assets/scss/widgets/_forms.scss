@@ -1,5 +1,5 @@
-@import "../mixins/mixins-master";
-@import "../mixins/forms-radio-checkbox";
+@use "../mixins/mixins-master" as *;
+@use "../mixins/forms-radio-checkbox" as *;
 
 .pp-contact-form {
 
@@ -34,6 +34,8 @@
         @include transition($target: all, $time: 0.25s, $timing-function: linear);
     }
 
+    // Each vendor placeholder selector needs a rule of its own: a browser drops a
+    // whole selector list when it does not recognise one of the prefixes in it.
     &.placeholder-hide {
 
         input,
@@ -43,37 +45,16 @@
                 opacity: 0;
                 visibility: hidden;
             }
-        }
-    }
-
-    &.placeholder-hide {
-
-        input,
-        textarea {
 
             &::-moz-placeholder {
                 opacity: 0;
                 visibility: hidden;
             }
-        }
-    }
-
-    &.placeholder-hide {
-
-        input,
-        textarea {
 
             &:-ms-input-placeholder {
                 opacity: 0;
                 visibility: hidden;
             }
-        }
-    }
-
-    &.placeholder-hide {
-
-        input,
-        textarea {
 
             &:-moz-placeholder {
                 opacity: 0;

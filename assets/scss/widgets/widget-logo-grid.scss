@@ -1,4 +1,4 @@
-@import "../mixins/mixins-master";
+@use "../mixins/mixins-master" as *;
 
 .pp-logo-grid {
     position: relative;

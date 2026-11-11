@@ -1,4 +1,4 @@
-@import "../mixins/a11y";
+@use "../mixins/a11y" as *;
 
 .pp-icon {
 	display: inline-block;
@@ -19,6 +19,14 @@
     background: #f4f4f4;
     display: flex;
     overflow: hidden;
+
+    .pp-slider-arrow,
+    .pp-content-ticker-item-title,
+    .pp-content-ticker-item-title a,
+    a {
+
+        @include pp-focus-ring;
+    }
 }
 
 .pp-content-ticker-heading-left {
@@ -212,17 +220,6 @@
 	.pp-content-ticker-navigation {
 		justify-content: center;
 	}
-}
-
-.pp-content-ticker-container {
-
-    .pp-slider-arrow,
-    .pp-content-ticker-item-title,
-    .pp-content-ticker-item-title a,
-    a {
-
-        @include pp-focus-ring;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -162,6 +162,7 @@
 .pp-circle-skin-3.pp-circle-animation-rotate .pp-circle-tab {
 	animation: pp-skin-3-rotate 2s forwards;
 	transform-origin: center center;
+	transform: translate(-50%, -50%) rotate(360deg);
 }
 
 @keyframes pp-3-anim-2-circle-animation {
@@ -198,10 +199,6 @@
 
 .pp-circle-skin-3.pp-circle-animation-rotate .pp-circle-tab-content {
 	animation: pp-3-anim-2-circle-content-animation 2s;
-}
-
-.pp-circle-skin-3.pp-circle-animation-rotate .pp-circle-tab {
-	transform: translate(-50%, -50%) rotate(360deg);
 }
 
 .pp-circle-skin-3.pp-circle-animation-rotate .pp-circle-tab .pp-shape-1 {
@@ -316,6 +313,7 @@
 .pp-circle-skin-4.pp-circle-animation-spin .pp-circle-tab {
 	animation: pp-skin-4-spin 2s forwards;
 	transform-origin: center center;
+	transform: translate(-50%, -50%) rotate(360deg);
 }
 
 .pp-circle-skin-4.pp-circle-animation-spin .pp-circle-info {
@@ -334,10 +332,6 @@
 	0% {
 		transform: rotate(360deg);
 	}
-}
-
-.pp-circle-skin-4.pp-circle-animation-spin .pp-circle-tab {
-	transform: translate(-50%, -50%) rotate(360deg);
 }
 
 @media only screen and (max-width: 600px) {

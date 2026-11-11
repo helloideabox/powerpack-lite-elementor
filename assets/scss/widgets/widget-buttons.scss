@@ -1,4 +1,4 @@
-@import "../mixins/a11y";
+@use "../mixins/a11y" as *;
 
 .pp-icon {
 	display: inline-block;
@@ -32,9 +32,32 @@
 
 		@include pp-focus-ring;
 	}
+
+    .pp-buttons-valign-top & {
+        align-items: flex-start;
+    }
+
+    .pp-buttons-valign-middle & {
+        align-items: center;
+    }
+
+    .pp-buttons-valign-bottom & {
+        align-items: flex-end;
+    }
+
+    .pp-buttons-valign-stretch & {
+        align-items: stretch;
+
+        .pp-button-content-wrapper {
+            align-items: center;
+        }
+    }
 }
 
 .pp-button-content-wrapper {
+    display: flex;
+    flex-grow: 1;
+	justify-content: center;
 
 	.pp-button-content-inner {
 		display: flex;
@@ -81,35 +104,6 @@
 		animation: none;
 		transform: none;
 	}
-}
-
-.pp-button-content-wrapper {
-    display: flex;
-    flex-grow: 1;
-	justify-content: center;
-}
-
-.pp-buttons-group {
-
-    .pp-buttons-valign-top & {
-        align-items: flex-start;
-    }
-
-    .pp-buttons-valign-middle & {
-        align-items: center;
-    }
-
-    .pp-buttons-valign-bottom & {
-        align-items: flex-end;
-    }
-
-    .pp-buttons-valign-stretch & {
-        align-items: stretch;
-
-        .pp-button-content-wrapper {
-            align-items: center;
-        }
-    }
 }
 
 .pp-buttons-halign-left {

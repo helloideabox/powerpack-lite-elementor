@@ -12,13 +12,13 @@
 
 .pp-site-header.is-sticky {
 	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0px);
+	top: var(--wp-admin--admin-bar--height, 0);
 }
 
 // Where an ancestor's overflow would stop sticky from sticking.
 .pp-site-header.is-fixed {
 	position: fixed;
-	top: var(--wp-admin--admin-bar--height, 0px);
+	top: var(--wp-admin--admin-bar--height, 0);
 	inset-inline: 0;
 }
 

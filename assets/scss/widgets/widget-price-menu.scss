@@ -52,6 +52,14 @@
         .pp-restaurant-menu-price {
             float: inline-end;
         }
+
+        .pp-price-title-connector {
+            border-bottom: 1px dashed #000;
+            height: 1px;
+            flex-grow: 1;
+            align-self: center;
+            margin: 0 20px;
+        }
     }
 
     &-style-3 {
@@ -70,18 +78,6 @@
 
         .pp-restaurant-menu-image {
             display: inline-block
-        }
-    }
-
-    &-style-1,
-    &-style-5 {
-
-        .pp-price-title-connector {
-            border-bottom: 1px dashed #000;
-            height: 1px;
-            flex-grow: 1;
-            align-self: center;
-            margin: 0 20px;
         }
     }
 

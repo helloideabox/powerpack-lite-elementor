@@ -1,5 +1,5 @@
-@import "../mixins/mixins-master";
-@import "../mixins/a11y";
+@use "../mixins/mixins-master" as *;
+@use "../mixins/a11y" as *;
 
 .elementor-widget-pp-info-box-carousel .swiper,
 .elementor-widget-pp-info-box-carousel .swiper-container {
