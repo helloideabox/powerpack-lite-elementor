@@ -32,14 +32,9 @@ module.exports = function( grunt ) {
 		},
 
 		// Sass linting with Stylelint.
-		// The two exclusions are dead partials: nothing imports them and no
-		// stylesheet is built from them, so they are left as-is rather than
-		// reformatted to satisfy the linter.
 		stylelint: {
 			all: [
-				'<%= dirs.scss %>/**/*.scss',
-				'!<%= dirs.scss %>/lib/_animate.scss',
-				'!<%= dirs.scss %>/variables/_magnific-popup.scss'
+				'<%= dirs.scss %>/**/*.scss'
 			]
 		},
 
