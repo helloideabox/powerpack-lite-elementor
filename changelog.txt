@@ -1,25 +1,20 @@
 == 3.2.0 ==
-Release date: TBA
+Release date: November 12, 2026
 * New: Site Builder - Build headers and footers with Elementor and choose where each one shows, from the new Site Builder screen in the PowerPack menu
 * New: Site Builder - Display rules: show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions
 * New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
 * New: Site Builder - Headers and footers work with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes
 * New: Site Builder - Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo
 * New: Countdown Timer widget - Count down to a fixed date and time, then hide the timer, show a message or redirect to a URL. Evergreen timers and ACF or WooCommerce sale dates remain in PowerPack Pro
-* Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
 * Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
-* Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme
-* Enhancement: Elements - The Activate and Deactivate buttons now name the widgets they act on (Used, Unused or Shown), and the WooCommerce categories are listed last
 * Enhancement: Image Comparison - Holding Shift with the arrow keys now moves the divider in steps of 10%
-* Enhancement: Info Box Carousel - Added Offset Sides and Offset Width options, so the neighbouring items can peek in at either edge of the carousel, as in Elementor's carousels
+* Enhancement: Info Box Carousel - Added Offset Sides and Offset Width options, so the neighbouring items can peek in at either edge of the carousel
 * Enhancement: Instagram Feed - Images below the first row are now lazy loaded and decoded asynchronously, so a large feed no longer downloads every image before the page settles
 * Enhancement: Instagram Feed - Caption vertical alignment, horizontal alignment and text alignment can now be set separately for each device
 * Enhancement: Instagram Feed - When the feed cannot be loaded, the editor now shows the reason Instagram gave, such as an expired access token, instead of only a generic message
 * Enhancement: Posts - Added Pause on Interaction option for the carousel
 * Enhancement: Progress Bar - The bar and percentage now render at their real values on the server, so they stay correct without JavaScript, in print and in reader modes
 * Enhancement: Updated bundled libraries: FullCalendar to v6.1.22 and Chart.js to v4.6.1
-* Fix: PowerPack settings - The Light and Midnight admin colour schemes used the wrong accent colour
-* Fix: Elements - Clicking a category in the sidebar highlighted the category above it
 * Fix: Image Comparison - On RTL sites the divider was placed on the wrong side and moved in the opposite direction of the pointer and the arrow keys
 * Fix: Instagram Feed - An expired or invalid access token made every uncached page view wait on a blocking request to Instagram that could take up to a minute. Failed lookups are now remembered for five minutes and the request times out after ten seconds
 * Fix: Instagram Feed - Two widgets using different access tokens shared a single cache entry, so both showed photos from whichever account was loaded first

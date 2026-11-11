@@ -284,7 +284,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.2.0 - TBA =
+= 3.2.0 - November 12, 2026 =
 *	New: Site Builder - Build headers and footers with Elementor and choose where each one shows, from the new Site Builder screen in the PowerPack menu
 *	New: Site Builder - Display rules: show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions
 *	New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
@@ -321,8 +321,6 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 *	Security Fix: Instagram Feed - Image URLs, links and captions received from Instagram are now escaped before they are output
 *	Security Fix: Posts - Protected meta keys can no longer be read by the post date Custom Meta Key option
 *	Security Fix: Progress Bar - Improved code security in the gradient colors
-
-= 3.1.5 - TBA =
 *	Security Fix: Display Conditions - Fixed a security issue
 
 = 3.1.4 - October 30, 2026 =
