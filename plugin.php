@@ -536,6 +536,27 @@ class PowerpackLitePlugin {
 		);
 
 		wp_register_script(
+			'pp-countdown-plugin',
+			POWERPACK_ELEMENTS_LITE_URL . 'assets/lib/countdown/jquery.countdown' . $suffix . '.js',
+			[
+				'jquery',
+				'pp-jquery-plugin',
+			],
+			'2.1.0',
+			true
+		);
+
+		wp_register_script(
+			'pp-countdown',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-countdown' . $suffix . '.js',
+			[
+				'jquery',
+			],
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_register_script(
 			'twitter-widgets',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'twitter-widgets' . $suffix . '.js',
 			[

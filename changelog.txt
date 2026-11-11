@@ -5,6 +5,7 @@ Release date: TBA
 * New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
 * New: Site Builder - Headers and footers work with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes
 * New: Site Builder - Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo
+* New: Countdown Timer widget - Count down to a fixed date and time, then hide the timer, show a message or redirect to a URL. Evergreen timers and ACF or WooCommerce sale dates remain in PowerPack Pro
 * Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
 * Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
 * Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme

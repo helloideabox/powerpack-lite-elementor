@@ -596,7 +596,7 @@ class PP_Config {
 						'keywords' => [ 'powerpack', 'countdown', 'timer' ],
 						'icon'     => 'ppicon-countdown power-pack-admin-icon',
 						'demo'     => 'https://powerpackelements.com/elementor-widgets/countdown/',
-						'is_pro'   => true,
+						'docs'     => 'https://powerpackelements.com/doc-category/countdown-timer/',
 					],
 				],
 				'Social Media Elements'        => [

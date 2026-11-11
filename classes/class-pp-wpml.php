@@ -138,6 +138,81 @@ class PP_Elements_WPML {
 			],
 			'integration-class' => 'WPML_PP_Content_Ticker',
 		];
+		$widgets['pp-countdown'] = [
+			'conditions' => [ 'widgetType' => 'pp-countdown' ],
+			'fields'     => [
+				[
+					'field'       => 'fixed_expire_message',
+					'type'        => esc_html__( 'Countdown - Fixed Expiry Message', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				'fixed_redirect_link' => [
+					'field'       => 'url',
+					'type'        => esc_html__( 'Countdown - Fixed Redirect Link', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_years_plural',
+					'type'        => esc_html__( 'Countdown - Years in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_years_singular',
+					'type'        => esc_html__( 'Countdown - Years in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_months_plural',
+					'type'        => esc_html__( 'Countdown - Months in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_months_singular',
+					'type'        => esc_html__( 'Countdown - Months in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_days_plural',
+					'type'        => esc_html__( 'Countdown - Days in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_days_singular',
+					'type'        => esc_html__( 'Countdown - Days in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_hours_plural',
+					'type'        => esc_html__( 'Countdown - Hours in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_hours_singular',
+					'type'        => esc_html__( 'Countdown - Hours in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_minutes_plural',
+					'type'        => esc_html__( 'Countdown - Minutes in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_minutes_singular',
+					'type'        => esc_html__( 'Countdown - Minutes in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_seconds_plural',
+					'type'        => esc_html__( 'Countdown - Seconds in Plural', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'label_seconds_singular',
+					'type'        => esc_html__( 'Countdown - Seconds in Singular', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+			],
+		];
 		$widgets['pp-content-reveal']       = [
 			'conditions' => [ 'widgetType' => 'pp-content-reveal' ],
 			'fields'     => [

@@ -20,6 +20,7 @@ class Modules_Manager {
 			'contact-form-seven',
 			'content-reveal',
 			'content-ticker',
+			'countdown',
 			'flipbox',
 			'formidable-forms',
 			'fluent-forms',

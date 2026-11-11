@@ -89,6 +89,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 41. [**Marquee**](https://powerpackelements.com/elementor-widgets/marquee/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create eye-catching scrolling marquees with text, images, or icons. Customize speed, direction, gap, and pause-on-hover behavior to highlight announcements, logos, or featured content.
 42. [**Slide Menu**](https://powerpackelements.com/elementor-widgets/slide-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Turn any WordPress menu into a multi-level navigation where sub-menus slide in as panels or expand as an accordion. Ideal for mobile and off-canvas navigation.
 43. [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display your events in a month calendar. Add each event with its own time, speaker, location, image and description, and show the details in a popup on click.
+44. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create urgency for a sale, launch or event with a timer that counts down to a fixed date. When it ends, hide it, show a message or redirect visitors.
 
 ## CREATIVE EXTENSIONS - FREE
 
@@ -112,7 +113,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 
 **PowerPack Pro includes all the above-mentioned Elementor widgets and the following premium addons for elementor...**
 
-1. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Create urgency on your site or set up a “Coming Soon” page
+1. [**Evergreen Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Give each visitor their own countdown that can restart, or count down to an ACF date field or a WooCommerce sale
 2. [**Popup Box**](https://powerpackelements.com/elementor-widgets/popup-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Show custom content, image, video, form, saved template in popup box with various trigger options – auto-load, on-click and exit intent
 3. [**Page Navigation**](https://powerpackelements.com/elementor-widgets/one-page-navigation/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – With this you can  create impressive one-page websites
 4. [**Image Gallery**](https://powerpackelements.com/elementor-widgets/image-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) – Create spectacular galleries on your website with filters and various options
@@ -285,6 +286,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 *	New: Site Builder - Header options in the Elementor editor: a sticky header and a Skip to content link for keyboard users
 *	New: Site Builder - Headers and footers work with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes
 *	New: Site Builder - Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo
+*	New: Countdown Timer widget - Count down to a fixed date and time, then hide the timer, show a message or redirect to a URL. Evergreen timers and ACF or WooCommerce sale dates remain in PowerPack Pro
 *	Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
 *	Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
 *	Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme
