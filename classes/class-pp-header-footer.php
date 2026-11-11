@@ -9,7 +9,7 @@ namespace PowerpackElementsLite\Classes;
  * prints its header and footer, and renders the template there.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,7 +25,7 @@ final class PP_Header_Footer {
 	 * Elementor plugin instance.
 	 *
 	 * @var \Elementor\Plugin
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	private static $elementor_instance;
 
@@ -33,7 +33,7 @@ final class PP_Header_Footer {
 	 * Post whose content renders as the header on this request, or 0.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public static $header = 0;
 
@@ -41,7 +41,7 @@ final class PP_Header_Footer {
 	 * Post whose content renders as the footer on this request, or 0.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public static $footer = 0;
 
@@ -51,14 +51,14 @@ final class PP_Header_Footer {
 	 * from its old settings, which renders the page it was built on.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public static $header_template = 0;
 
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -74,7 +74,7 @@ final class PP_Header_Footer {
 	/**
 	 * Add a CSS class to the body tag.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $classes Body classes.
 	 * @return array
 	 */
@@ -87,7 +87,7 @@ final class PP_Header_Footer {
 	/**
 	 * The theme support to load for the active theme.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_theme_support_slug() {
@@ -121,7 +121,7 @@ final class PP_Header_Footer {
 	 * Which template applies is only known once the main query has run, so
 	 * here we only check that one could.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function load() {
@@ -139,7 +139,7 @@ final class PP_Header_Footer {
 	/**
 	 * Pick the header and footer for the current request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function resolve() {
@@ -156,7 +156,7 @@ final class PP_Header_Footer {
 	 * Enqueue each template's Elementor CSS in the head, and the header's
 	 * own stylesheet and sticky script.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function enqueue_scripts() {
@@ -209,7 +209,7 @@ final class PP_Header_Footer {
 	 *
 	 * The data attributes hand the behaviour to site-header.js.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string|null $tag HTML tag for the header.
 	 * @param string      $id  Element ID for the header.
 	 * @return void
@@ -273,7 +273,7 @@ final class PP_Header_Footer {
 	/**
 	 * Widest mobile and tablet widths, in px, from Elementor's breakpoints.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return int[] Mobile max, tablet max.
 	 */
 	private static function get_device_breakpoints() {
@@ -293,7 +293,7 @@ final class PP_Header_Footer {
 	/**
 	 * Render the footer for the current page. Used by the theme supports.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string|null $tag HTML tag for the footer.
 	 * @return void
 	 */

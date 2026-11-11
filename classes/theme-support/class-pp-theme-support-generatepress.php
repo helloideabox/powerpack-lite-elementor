@@ -12,13 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Support for the GeneratePress theme.
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 final class PP_Header_Footer_Generate_Press {
 	/**
 	 * Setup support for the theme.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	static public function init()
@@ -29,7 +29,7 @@ final class PP_Header_Footer_Generate_Press {
 	/**
 	 * Setup headers and footers.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	static public function setup_headers_and_footers()
@@ -49,7 +49,7 @@ final class PP_Header_Footer_Generate_Press {
 	/**
 	 * Renders the header for the current page.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	static public function render_header()
@@ -60,7 +60,7 @@ final class PP_Header_Footer_Generate_Press {
 	/**
 	 * Renders the footer for the current page.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	static public function render_footer()

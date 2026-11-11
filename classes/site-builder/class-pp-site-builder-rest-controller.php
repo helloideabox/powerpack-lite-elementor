@@ -9,7 +9,7 @@ namespace PowerpackElementsLite\Classes;
  * REST. Reading needs the same capability as editing.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,7 +24,7 @@ class PP_Site_Builder_REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Only people who can edit templates may list them.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return true|\WP_Error
 	 */
@@ -35,7 +35,7 @@ class PP_Site_Builder_REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Only people who can edit templates may read one.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return true|\WP_Error
 	 */
@@ -46,7 +46,7 @@ class PP_Site_Builder_REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Whether the current user can edit templates.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return bool
 	 */
 	private function can_read() {
@@ -56,7 +56,7 @@ class PP_Site_Builder_REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * The error for a user who cannot read templates.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return \WP_Error
 	 */
 	private function forbidden() {

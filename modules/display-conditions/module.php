@@ -71,28 +71,28 @@ class Module extends Module_Base {
 	 *
 	 * Holds the last post ID processed, or 'done'.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const PLAIN_TEXT_BACKFILL_OPTION = 'pp_display_conditions_plain_text_backfill';
 
 	/**
 	 * Posts rewritten per admin request by the plain-text backfill.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const PLAIN_TEXT_BACKFILL_BATCH = 20;
 
 	/**
 	 * Seconds a single plain-text backfill run may spend before it queues the next.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const PLAIN_TEXT_BACKFILL_TIME_LIMIT = 10;
 
 	/**
 	 * WP-Cron hook that runs the plain-text backfill.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const PLAIN_TEXT_BACKFILL_HOOK = 'pp_display_conditions_plain_text_backfill';
 
@@ -151,7 +151,7 @@ class Module extends Module_Base {
 	 * moment the extension is enabled again, after the backfill has already
 	 * marked itself done.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param mixed $old_value Previous enabled extensions.
 	 * @param mixed $value     New enabled extensions.
@@ -169,7 +169,7 @@ class Module extends Module_Base {
 	 * Conditions in the list switches the extension on. Deleting the option can
 	 * only switch it off, so that case needs no hook.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param string $option Option name.
 	 * @param mixed  $value  Enabled extensions.
@@ -187,7 +187,7 @@ class Module extends Module_Base {
 	 * Extensions_Manager: only a list switches extensions on, and any other
 	 * value, such as 'disabled' or a missing option, means none are on.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param mixed $value Option value.
 	 *
@@ -411,7 +411,7 @@ class Module extends Module_Base {
 	 * reaches wp_insert_post(), so nothing else ever reads the stripped data and
 	 * no other request pays for it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public function arm_plain_text_filter() {
 		add_filter( 'get_post_metadata', [ $this, 'filter_plain_text_elements_data' ], 10, 3 );
@@ -421,7 +421,7 @@ class Module extends Module_Base {
 	/**
 	 * Stop hiding gated elements once the plain text is about to be written.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param array $data Post data, returned unchanged.
 	 *
@@ -441,7 +441,7 @@ class Module extends Module_Base {
 	 * public and cannot depend on who reads it. Templates embedded in the post
 	 * are read through the same meta, so their gated elements are dropped too.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param mixed  $value     Short-circuit value, null by default.
 	 * @param int    $object_id Post ID.
@@ -472,7 +472,7 @@ class Module extends Module_Base {
 	 * Elementor\DB::save_plain_text() switches dynamic tags to remove mode for
 	 * the duration of that write and nowhere else.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @return bool
 	 */
@@ -485,7 +485,7 @@ class Module extends Module_Base {
 	/**
 	 * Remove gated elements from stored Elementor data.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param mixed $raw The '_elementor_data' meta value: a JSON string or an array.
 	 *
@@ -514,7 +514,7 @@ class Module extends Module_Base {
 	/**
 	 * Remove elements that have display conditions, with their children.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @param array $elements Elements data.
 	 * @param bool  $removed  Set to true when anything was removed.
@@ -550,7 +550,7 @@ class Module extends Module_Base {
 	 * The progress option is autoloaded, so once the backfill is done this check
 	 * costs no query.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public function schedule_plain_text_backfill() {
 		if ( 'done' === get_option( self::PLAIN_TEXT_BACKFILL_OPTION ) || wp_next_scheduled( self::PLAIN_TEXT_BACKFILL_HOOK ) ) {
@@ -569,7 +569,7 @@ class Module extends Module_Base {
 	 * post_content is updated directly so the rewrite creates no revision, fires
 	 * no save hooks and leaves the modified date alone.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	public function backfill_plain_text() {
 		global $wpdb;

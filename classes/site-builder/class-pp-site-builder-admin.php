@@ -11,7 +11,7 @@ namespace PowerpackElementsLite\Classes;
  * the Site Builder screen links to.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,7 +26,7 @@ final class PP_Site_Builder_Admin {
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -50,7 +50,7 @@ final class PP_Site_Builder_Admin {
 	 * The view is read by the screen once: a template type, 'new' for the Add
 	 * New dialog, or 'template-{id}' for one template.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $view View to open on.
 	 * @return string
 	 */
@@ -71,7 +71,7 @@ final class PP_Site_Builder_Admin {
 	 * Also for the page or library template a migrated template renders,
 	 * which is what its Edit with Elementor opens.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string                        $url      Exit URL.
 	 * @param \Elementor\Core\Base\Document $document Document being edited.
 	 * @return string
@@ -87,7 +87,7 @@ final class PP_Site_Builder_Admin {
 	 * Elementor's Exit with "Exit to: All Posts", for a template: the Site
 	 * Builder screen, opened on that template's type.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string                        $url      All posts URL.
 	 * @param \Elementor\Core\Base\Document $document Document being edited.
 	 * @return string
@@ -107,7 +107,7 @@ final class PP_Site_Builder_Admin {
 	 * template's edit screen, which has nothing to edit, to that template.
 	 * The trash list stays, as does every other action post.php handles.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $screen 'edit.php', 'post.php' or 'post-new.php'.
 	 * @param array  $query  The request's query vars.
 	 * @return string
@@ -135,7 +135,7 @@ final class PP_Site_Builder_Admin {
 	/**
 	 * Send a request for WordPress's own template screens to the Site Builder.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function redirect_screen() {
@@ -153,7 +153,7 @@ final class PP_Site_Builder_Admin {
 	/**
 	 * Add the Site Builder columns after the title.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $columns Columns.
 	 * @return array
 	 */
@@ -172,7 +172,7 @@ final class PP_Site_Builder_Admin {
 	/**
 	 * Render a Site Builder column.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $column  Column key.
 	 * @param int    $post_id Post ID.
 	 * @return void
@@ -213,7 +213,7 @@ final class PP_Site_Builder_Admin {
 	 * Elementor's own "Edit with Elementor" action would open the template
 	 * post, which has no content of its own.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array    $actions Row actions.
 	 * @param \WP_Post $post    Post.
 	 * @return array

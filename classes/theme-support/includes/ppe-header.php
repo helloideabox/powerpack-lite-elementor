@@ -5,7 +5,7 @@
  * The following file overrides the default header file to load the Header in a similar way
  * Elementor does.
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 
 ?><!DOCTYPE html>

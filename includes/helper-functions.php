@@ -396,7 +396,7 @@ function powerpack_elements_lite_get_elementor() {
 /**
  * Whether a Site Builder header renders on the current request.
  *
- * @since x.x.x
+ * @since 3.2.0
  * @return bool
  */
 function powerpack_elements_lite_header_enabled() {
@@ -408,7 +408,7 @@ function powerpack_elements_lite_header_enabled() {
 /**
  * Whether a Site Builder footer renders on the current request.
  *
- * @since x.x.x
+ * @since 3.2.0
  * @return bool
  */
 function powerpack_elements_lite_footer_enabled() {

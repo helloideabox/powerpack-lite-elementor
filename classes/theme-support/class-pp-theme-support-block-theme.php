@@ -17,7 +17,7 @@
  *
  * @package powerpack-lite-for-elementor
  * @subpackage header-footer
- * @since x.x.x
+ * @since 3.2.0
  */
 
 namespace PowerpackElementsLite\Classes\ThemeSupport;
@@ -32,13 +32,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Support for block themes.
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 final class PP_Header_Footer_Block_Theme {
 	/**
 	 * Areas already given a Site Builder template on this request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @var bool[]
 	 */
 	private static $rendered = [];
@@ -46,7 +46,7 @@ final class PP_Header_Footer_Block_Theme {
 	/**
 	 * Setup support for the theme.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -56,7 +56,7 @@ final class PP_Header_Footer_Block_Theme {
 	/**
 	 * Swap the template parts only when a template applies to this request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function setup_headers_and_footers() {
@@ -72,7 +72,7 @@ final class PP_Header_Footer_Block_Theme {
 	 * header, gets the template once, at the first: both parts are the
 	 * theme's header, and printing ours twice would repeat it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string|null $content Content to render instead of the block, or null.
 	 * @param array       $block   The block being rendered.
 	 * @return string|null
@@ -117,7 +117,7 @@ final class PP_Header_Footer_Block_Theme {
 	 * The area of a template part block, as core works it out when rendering
 	 * it: the saved part first, then the theme's file.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $attributes Template part block attributes.
 	 * @return string Area, or '' when the part is not found.
 	 */

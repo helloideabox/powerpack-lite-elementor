@@ -13,7 +13,7 @@ namespace PowerpackElementsLite\Classes;
  * that goes back to Lite keeps showing the same header on the same pages.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,7 +38,7 @@ final class PP_Site_Builder {
 	 * Setting one is a Pro feature, but a template that comes back from Pro
 	 * with a priority keeps it, so the same template wins the same pages.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const DEFAULT_PRIORITY = 10;
 
@@ -46,7 +46,7 @@ final class PP_Site_Builder {
 	 * Template resolved for each type on this request.
 	 *
 	 * @var array
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	private static $resolved = [];
 
@@ -54,14 +54,14 @@ final class PP_Site_Builder {
 	 * Whether an index rebuild is queued for shutdown.
 	 *
 	 * @var bool
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	private static $rebuild_queued = false;
 
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -90,7 +90,7 @@ final class PP_Site_Builder {
 	/**
 	 * Template types and their labels.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	public static function get_types() {
@@ -109,7 +109,7 @@ final class PP_Site_Builder {
 	 * - group: 'site' or 'woocommerce', for sorting types on screen.
 	 * - default_rule: the rule the Add New dialog suggests for a new template.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array Map of type slug to definition.
 	 */
 	public static function get_type_definitions() {
@@ -139,7 +139,7 @@ final class PP_Site_Builder {
 		/**
 		 * Filter the Site Builder template types.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param array $types Map of type slug to definition; see get_type_definitions().
 		 */
 		return apply_filters( 'pp_site_builder/types', $types );
@@ -148,7 +148,7 @@ final class PP_Site_Builder {
 	/**
 	 * One type's definition, or null.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @return array|null
 	 */
@@ -165,7 +165,7 @@ final class PP_Site_Builder {
 	 * Only the store types, and only while WooCommerce is active: on a site
 	 * without a store they would be offering nothing.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array[] List of [ 'value', 'label', 'plural', 'group', 'description' ].
 	 */
 	public static function get_pro_types() {
@@ -219,7 +219,7 @@ final class PP_Site_Builder {
 	/**
 	 * Whether a template type takes a display rule.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @param string $rule Rule path.
 	 * @return bool
@@ -236,7 +236,7 @@ final class PP_Site_Builder {
 	 * site that leaves Pro keeps the header it had on those pages. It only
 	 * declines to add new ones.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $rule Rule path.
 	 * @return bool
 	 */
@@ -250,7 +250,7 @@ final class PP_Site_Builder {
 	 * Publicly queryable so Elementor can load the editor preview, but
 	 * protect_single() keeps the single view to people who can edit it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function register_post_type() {
@@ -289,7 +289,7 @@ final class PP_Site_Builder {
 	 * editor has. The meta capabilities (edit_post and so on) still map onto
 	 * these through map_meta_cap.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	private static function capabilities() {
@@ -316,7 +316,7 @@ final class PP_Site_Builder {
 	 * Priority is registered read-only over REST: Lite cannot set one, but
 	 * keeps whatever a template brought with it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function register_meta() {
@@ -378,7 +378,7 @@ final class PP_Site_Builder {
 	/**
 	 * Register the Elementor document type for each template type.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \Elementor\Core\Documents_Manager $documents_manager Documents manager.
 	 * @return void
 	 */
@@ -397,7 +397,7 @@ final class PP_Site_Builder {
 	/**
 	 * Elementor document type for a template type.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @return string
 	 */
@@ -410,7 +410,7 @@ final class PP_Site_Builder {
 	/**
 	 * Keep template URLs from being browsed by anyone who cannot edit them.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function protect_single() {
@@ -427,7 +427,7 @@ final class PP_Site_Builder {
 	 * Render a template on its own, without the theme around it, so the
 	 * editor preview shows only what is being built.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $template Template file.
 	 * @return string
 	 */
@@ -451,7 +451,7 @@ final class PP_Site_Builder {
 	 * Saving a template fires save_post and several meta writes, and REST
 	 * writes meta after save_post. Rebuilding once at shutdown sees them all.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function queue_rebuild() {
@@ -466,7 +466,7 @@ final class PP_Site_Builder {
 	/**
 	 * Queue a rebuild when a template post changes state.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $post_id Post ID.
 	 * @return void
 	 */
@@ -479,7 +479,7 @@ final class PP_Site_Builder {
 	/**
 	 * Queue a rebuild when template meta changes.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int|array $meta_ids  Meta ID(s).
 	 * @param int       $object_id Post ID.
 	 * @param string    $meta_key  Meta key.
@@ -498,7 +498,7 @@ final class PP_Site_Builder {
 	 * The index is shared with Pro, which reads it as soon as a site
 	 * upgrades: leaving those out would hide them until Pro next saved.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array The new index.
 	 */
 	public static function rebuild_index() {
@@ -540,7 +540,7 @@ final class PP_Site_Builder {
 	/**
 	 * The index, rebuilt if it has never been written.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array Map of type to index entries.
 	 */
 	public static function get_index() {
@@ -552,7 +552,7 @@ final class PP_Site_Builder {
 	/**
 	 * Whether any published template of the given types exists.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $types Template types.
 	 * @return bool
 	 */
@@ -576,7 +576,7 @@ final class PP_Site_Builder {
 	/**
 	 * The template that applies to the current request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @return int Template post ID, or 0.
 	 */
@@ -605,7 +605,7 @@ final class PP_Site_Builder {
 		/**
 		 * Filter the template resolved for the current request.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param int    $id   Template post ID, or 0 for none.
 		 * @param string $type Template type.
 		 */
@@ -617,7 +617,7 @@ final class PP_Site_Builder {
 	/**
 	 * Forget what was resolved, for code that switches the main query.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function reset() {
@@ -630,7 +630,7 @@ final class PP_Site_Builder {
 	 * Two headers on one page is never what anyone wants, and a site that set
 	 * up Elementor Pro conditions chose those deliberately.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @return bool
 	 */
@@ -650,7 +650,7 @@ final class PP_Site_Builder {
 		/**
 		 * Filter whether PowerPack steps aside for Elementor Pro's Theme Builder.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param bool   $defer Whether Elementor Pro has a template for this location.
 		 * @param string $type  Template type.
 		 */
@@ -668,7 +668,7 @@ final class PP_Site_Builder {
 	 * template that points at the page it was built on. Such a template can
 	 * come back here with a downgrade, and keeps rendering that page.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $template_id Template post ID.
 	 * @return int Content post ID, or 0 when the source is gone.
 	 */
@@ -689,7 +689,7 @@ final class PP_Site_Builder {
 	/**
 	 * The template a post is the content of, the reverse of get_content_id().
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $post_id Post being edited.
 	 * @return int Template ID, or 0 when the post is neither.
 	 */
@@ -721,7 +721,7 @@ final class PP_Site_Builder {
 	/**
 	 * A template's priority.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $template_id Template post ID.
 	 * @return int
 	 */
@@ -739,7 +739,7 @@ final class PP_Site_Builder {
 	 * that comes back from Pro keeps the devices it was set to, and one made
 	 * here is sticky on all of them.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $template_id Template post ID.
 	 * @return array
 	 */
@@ -769,7 +769,7 @@ final class PP_Site_Builder {
 	/**
 	 * Keep a template type to the registered ones.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param mixed $type Raw type.
 	 * @return string
 	 */

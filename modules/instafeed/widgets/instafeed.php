@@ -30,7 +30,7 @@ class Instafeed extends Powerpack_Widget {
 	 * Long enough that a dead token cannot hammer the API on every page view,
 	 * short enough that a corrected token recovers without manual cache clearing.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @var   int
 	 */
 	const ERROR_CACHE_DURATION = 300;
@@ -2742,7 +2742,7 @@ class Instafeed extends Powerpack_Widget {
 	 * needs. Feed items are remote data, so the markup stays filtered rather than
 	 * being printed unchecked to get `decoding` and `aria-haspopup` through.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @return array
@@ -2764,7 +2764,7 @@ class Instafeed extends Powerpack_Widget {
 	 *
 	 * Lazy-loading an above-the-fold image costs LCP, so the first row opts out.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $settings Widget settings.

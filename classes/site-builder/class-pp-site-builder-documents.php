@@ -12,7 +12,7 @@ use Elementor\Core\Base\Document;
  * uses, so a header keeps its settings across an upgrade.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,14 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * PP_Site_Builder_Document
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 abstract class PP_Site_Builder_Document extends Document {
 
 	/**
 	 * Document properties.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	public static function get_properties() {
@@ -48,7 +48,7 @@ abstract class PP_Site_Builder_Document extends Document {
 	 * What {{WRAPPER}} becomes in this document's settings CSS: the
 	 * template's own wrapper, so its rules stay inside the template.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public function get_css_wrapper_selector() {
@@ -59,14 +59,14 @@ abstract class PP_Site_Builder_Document extends Document {
 /**
  * PP_Site_Builder_Header_Document
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 
 	/**
 	 * Document type.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_type() {
@@ -76,7 +76,7 @@ class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document title.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_title() {
@@ -86,7 +86,7 @@ class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document plural title.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_plural_title() {
@@ -96,7 +96,7 @@ class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 	/**
 	 * Header behaviour and accessibility, first in the document's Settings tab.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -150,7 +150,7 @@ class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 	/**
 	 * What PowerPack Pro adds to a header, with the upgrade link.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	private static function get_pro_features_html() {
@@ -178,14 +178,14 @@ class PP_Site_Builder_Header_Document extends PP_Site_Builder_Document {
 /**
  * PP_Site_Builder_Footer_Document
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 class PP_Site_Builder_Footer_Document extends PP_Site_Builder_Document {
 
 	/**
 	 * Document type.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_type() {
@@ -195,7 +195,7 @@ class PP_Site_Builder_Footer_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document title.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_title() {
@@ -205,7 +205,7 @@ class PP_Site_Builder_Footer_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document plural title.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_plural_title() {

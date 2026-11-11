@@ -202,7 +202,7 @@ class Countdown extends Powerpack_Widget {
 	 *
 	 * Adds different input fields to allow the user to change and customize the widget settings.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 */
 	protected function register_controls() {

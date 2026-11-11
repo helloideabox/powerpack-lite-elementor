@@ -1217,7 +1217,7 @@ class Progress_Bar extends Powerpack_Widget {
 	/**
 	 * Bar types the widget knows how to render.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const BAR_TYPES = [ 'line', 'vertical', 'circle', 'circle_half' ];
 
@@ -1228,7 +1228,7 @@ class Progress_Bar extends Powerpack_Widget {
 	 * carry it, so anything outside self::BAR_TYPES degrades to a line bar
 	 * rather than rendering no bar at all.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $settings Widget settings.
@@ -1390,7 +1390,7 @@ class Progress_Bar extends Powerpack_Widget {
 	 * Both types differ only in the class they carry and the dimension the fill
 	 * grows along, so they share one method.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array  $args      Render arguments, see render_progress_bar().
@@ -1414,7 +1414,7 @@ class Progress_Bar extends Powerpack_Widget {
 	 * point the right one is revealed and the clip lifted so the rotation can
 	 * carry on round.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $args Render arguments, see render_progress_bar().
@@ -1443,7 +1443,7 @@ class Progress_Bar extends Powerpack_Widget {
 	/**
 	 * Render the half circle track and its prefix/suffix labels.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $args Render arguments, see render_progress_bar().
@@ -1485,7 +1485,7 @@ class Progress_Bar extends Powerpack_Widget {
 	 * The id is what role="progressbar" points its aria-labelledby at, so the
 	 * label has to carry one even though nothing else references it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $args Render arguments, see render_progress_bar().
@@ -1514,7 +1514,7 @@ class Progress_Bar extends Powerpack_Widget {
 	 * Hidden from assistive tech: the track carries aria-valuenow, so the same
 	 * percentage would otherwise be announced twice.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @access protected
 	 *
 	 * @param array $args Render arguments, see render_progress_bar().

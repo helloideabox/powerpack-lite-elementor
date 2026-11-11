@@ -5,7 +5,7 @@
  * The following file overrides the default footer file to load the Footer in a similar way
  * Elementor does.
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 
 ?>

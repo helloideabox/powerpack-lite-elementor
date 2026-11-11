@@ -21,7 +21,7 @@ namespace PowerpackElementsLite\Classes;
  * install.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,14 +36,14 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * Score given to a rule set that does not match.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const NO_MATCH = -1;
 
 	/**
 	 * Normalise a stored rule set to include/exclude lists of valid paths.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param mixed $rules Raw rules, as stored or as sent by the client.
 	 * @return array
 	 */
@@ -82,7 +82,7 @@ final class PP_Site_Builder_Rules {
 	 * for the front page beats one for the entire site without either needing
 	 * a priority.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $rules   Rule set.
 	 * @param array $context Request context from current_context().
 	 * @return int Specificity, or NO_MATCH.
@@ -110,7 +110,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * Whether a rule set applies to a request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $rules   Rule set.
 	 * @param array $context Request context.
 	 * @return bool
@@ -125,7 +125,7 @@ final class PP_Site_Builder_Rules {
 	 * Order: priority, then rule specificity, then the most recently modified
 	 * template, then the highest ID so the result never depends on index order.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $candidates Index entries with id, rules, priority, modified.
 	 * @param array $context    Request context.
 	 * @return int Winning template ID, or 0.
@@ -153,7 +153,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * How narrowly a rule targets requests. Higher is narrower.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $rule Rule path.
 	 * @return int
 	 */
@@ -183,7 +183,7 @@ final class PP_Site_Builder_Rules {
 		/**
 		 * Specificity of a rule the built-in types do not know.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param int    $specificity Default 10, the same as a bare singular or archive.
 		 * @param string $rule        Rule path.
 		 */
@@ -193,7 +193,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * Whether a single rule matches a request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $rule    Rule path.
 	 * @param array  $context Request context.
 	 * @return bool
@@ -224,7 +224,7 @@ final class PP_Site_Builder_Rules {
 		/**
 		 * Match a rule the built-in types do not know.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param bool   $matches Whether the rule matches. Default false.
 		 * @param string $rule    Rule path.
 		 * @param array  $context Request context.
@@ -235,7 +235,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * Match singular/{post_type}/{post_id}.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $parts   Rule segments.
 	 * @param array $context Request context.
 	 * @return bool
@@ -264,7 +264,7 @@ final class PP_Site_Builder_Rules {
 	 * The context lists each term's ancestors too, so "in Clothing" also
 	 * reaches a product filed only under Clothing › Shirts.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $parts   Rule segments.
 	 * @param array $context Request context.
 	 * @return bool
@@ -285,7 +285,7 @@ final class PP_Site_Builder_Rules {
 	 * archive/{post_type} also covers that post type's taxonomy archives, so a
 	 * Shop rule reaches product categories too.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $parts   Rule segments.
 	 * @param array $context Request context.
 	 * @return bool
@@ -329,7 +329,7 @@ final class PP_Site_Builder_Rules {
 	 *
 	 * Only meaningful once the main query has run, i.e. from 'wp' onwards.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	public static function current_context() {
@@ -357,7 +357,7 @@ final class PP_Site_Builder_Rules {
 		/**
 		 * Filter the request context used to match display rules.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param array $context Request context.
 		 */
 		return apply_filters( 'pp_site_builder/context', $context );
@@ -368,7 +368,7 @@ final class PP_Site_Builder_Rules {
 	 *
 	 * The main query has already primed the term cache, so this reads memory.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_Post $post Post.
 	 * @return array Map of taxonomy to term IDs.
 	 */
@@ -398,7 +398,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * Describe the current archive.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param mixed $object Queried object.
 	 * @return array
 	 */
@@ -440,7 +440,7 @@ final class PP_Site_Builder_Rules {
 	 *
 	 * Reads post type, taxonomy, post and term names, so it needs WordPress.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $rule Rule path.
 	 * @return string
 	 */
@@ -499,7 +499,7 @@ final class PP_Site_Builder_Rules {
 		/**
 		 * Describe a rule the built-in types do not know.
 		 *
-		 * @since x.x.x
+		 * @since 3.2.0
 		 * @param string $label Description. Default the rule path itself.
 		 * @param string $rule  Rule path.
 		 */
@@ -509,7 +509,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * A taxonomy's plural label, then a term in it when one is named.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string   $taxonomy Taxonomy.
 	 * @param int|null $term_id  Term ID.
 	 * @return string
@@ -529,7 +529,7 @@ final class PP_Site_Builder_Rules {
 	/**
 	 * A post type's plural label, or its slug when it is not registered.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $post_type Post type.
 	 * @return string
 	 */

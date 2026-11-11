@@ -396,7 +396,7 @@ final class PP_Admin_Settings {
 	 * reading the position gave Light its orange notification colour and
 	 * Midnight its teal one.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const SCHEME_HIGHLIGHTS = [
 		'fresh'     => '#2271b1',
@@ -414,7 +414,7 @@ final class PP_Admin_Settings {
 	 * The surface links sit on that is hardest to read against: wp-admin's
 	 * page background. Cards are white, which only reads more easily.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const LINK_BACKGROUND = '#f0f0f1';
 
@@ -474,7 +474,7 @@ final class PP_Admin_Settings {
 	 * Darkened in small steps toward black, so the hue stays recognisably the
 	 * scheme's and a colour that already passes is returned untouched.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $hex        Colour, #rrggbb.
 	 * @param string $background Background, #rrggbb.
 	 * @param float  $ratio      Contrast to reach.
@@ -493,7 +493,7 @@ final class PP_Admin_Settings {
 	/**
 	 * Contrast ratio between two colours, as WCAG defines it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $a Colour, #rrggbb.
 	 * @param string $b Colour, #rrggbb.
 	 * @return float From 1 to 21.
@@ -508,7 +508,7 @@ final class PP_Admin_Settings {
 	/**
 	 * Relative luminance of a colour.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $hex Colour, #rrggbb or #rgb.
 	 * @return float From 0 to 1.
 	 */
@@ -528,7 +528,7 @@ final class PP_Admin_Settings {
 	/**
 	 * A colour mixed toward black.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $hex    Colour, #rrggbb or #rgb.
 	 * @param float  $amount Share of black, 0 to 1.
 	 * @return string Colour, #rrggbb.
@@ -547,7 +547,7 @@ final class PP_Admin_Settings {
 	/**
 	 * A hex colour's channels.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $hex Colour, #rrggbb or #rgb.
 	 * @return int[] Red, green, blue; black when it cannot be parsed.
 	 */
@@ -746,7 +746,7 @@ final class PP_Admin_Settings {
 	 * Unchanged from when the screen lived under Elementor's menu, so links
 	 * saved before the move still arrive.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const MENU_SLUG = 'powerpack-settings';
 
@@ -755,7 +755,7 @@ final class PP_Admin_Settings {
 	 * Dashboard, and where most Elementor add-ons still put theirs. The same
 	 * place PowerPack Pro uses, so upgrading does not move it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const MENU_POSITION = 58.6;
 
@@ -764,7 +764,7 @@ final class PP_Admin_Settings {
 	 * mapped to the panel they meant. Shared with the settings app so a link
 	 * maps the same way whichever side reads it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const LEGACY_TABS = [ 'modules' => 'elements' ];
 
@@ -779,7 +779,7 @@ final class PP_Admin_Settings {
 	 * No translated strings here: links are built from this while the plugin
 	 * loads, before translations are ready. Titles live in get_page_titles().
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array Map of page key to slug and panels.
 	 */
 	public static function get_pages() {
@@ -808,7 +808,7 @@ final class PP_Admin_Settings {
 	 * sidebar order, the locked Pro types included. Only what the loading
 	 * placeholder needs to draw the sidebar as it will be.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array[] List of [ 'value' => slug, 'plural' => name, 'group' => group ].
 	 */
 	private static function get_site_builder_skeleton_types() {
@@ -839,7 +839,7 @@ final class PP_Admin_Settings {
 	 * Lite has no white label switches to take one out, so every screen
 	 * there is. Kept for the callers PowerPack Pro shares with it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $key Page key, as get_pages().
 	 * @return bool
 	 */
@@ -850,7 +850,7 @@ final class PP_Admin_Settings {
 	/**
 	 * Translated names of the screens, keyed as get_pages().
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	private static function get_page_titles() {
@@ -865,7 +865,7 @@ final class PP_Admin_Settings {
 	/**
 	 * A screen's admin page title, as registered with WordPress.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $name  Screen name.
 	 * @param string $label The plugin's name.
 	 * @return string
@@ -881,7 +881,7 @@ final class PP_Admin_Settings {
 	 * Each carries the whole browser tab title, built the way wp-admin builds
 	 * it, because switching screens in place has to set it by hand.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array Map of page key to slug, URL, panels, title and tab title.
 	 */
 	private static function get_bootstrap_pages() {
@@ -910,7 +910,7 @@ final class PP_Admin_Settings {
 	/**
 	 * The admin URL that opens a settings panel.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $panel Panel key, e.g. 'integration'. Empty for Home.
 	 * @return string
 	 */
@@ -921,7 +921,7 @@ final class PP_Admin_Settings {
 	/**
 	 * The slug of the screen a panel is on, Home's when no screen has it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $panel Panel key.
 	 * @return string
 	 */
@@ -941,7 +941,7 @@ final class PP_Admin_Settings {
 	 * Read from the request rather than the screen ID: a submenu's screen ID
 	 * starts with the menu title, which is translated.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	public static function get_current_page() {
@@ -994,7 +994,7 @@ final class PP_Admin_Settings {
 	 * WordPress's own icons start from, so its painter recolours it to the
 	 * admin colour scheme.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string
 	 */
 	private static function get_menu_icon() {

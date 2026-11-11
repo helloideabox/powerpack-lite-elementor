@@ -13,7 +13,7 @@ namespace PowerpackElementsLite\Classes;
  * term or author.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.2.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,21 +28,21 @@ final class PP_Site_Builder_REST {
 	/**
 	 * REST namespace, shared with the settings routes.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const REST_NAMESPACE = 'powerpack/v1';
 
 	/**
 	 * Option holding the notices this site has dismissed.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 */
 	const DISMISSED_OPTION = 'pp_site_builder_dismissed_notices';
 
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -52,7 +52,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Register the routes.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function register_routes() {
@@ -159,7 +159,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Whether the current user can work on templates at all.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return true|\WP_Error
 	 */
 	public static function can_manage() {
@@ -171,7 +171,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Whether the current user can edit the template in the URL.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return true|\WP_Error
 	 */
@@ -188,7 +188,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Whether the current user can trash the template in the URL.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return true|\WP_Error
 	 */
@@ -207,7 +207,7 @@ final class PP_Site_Builder_REST {
 	 *
 	 * Core asks the same of untrashing as of trashing.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return true|\WP_Error
 	 */
@@ -224,7 +224,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * The error for a refused request.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return \WP_Error
 	 */
 	private static function forbidden() {
@@ -241,7 +241,7 @@ final class PP_Site_Builder_REST {
 	 * A store template made in Pro is left alone: Lite cannot render it, and
 	 * changing it here could only break it for when the site goes back to Pro.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int  $id      Post ID.
 	 * @param bool $trashed True for a template in the trash, the only kind that can be restored.
 	 * @return \WP_Post|\WP_Error
@@ -268,7 +268,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Every template, plus what the screen needs around them.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return \WP_REST_Response
 	 */
 	public static function get_templates() {
@@ -321,7 +321,7 @@ final class PP_Site_Builder_REST {
 	 * Entire site would swap the live header for a blank one the moment the
 	 * editor opened. Publishing it in Elementor turns it on.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
@@ -370,7 +370,7 @@ final class PP_Site_Builder_REST {
 	 * Inactive is a draft: the index only reads published templates, and the
 	 * content stays where it is for switching back on.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
@@ -429,7 +429,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Put a post's stored modified date back on the data about to be saved.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param array $data    Post data about to be saved.
 	 * @param array $postarr Post data as passed in.
 	 * @return array
@@ -455,7 +455,7 @@ final class PP_Site_Builder_REST {
 	 * Checked before anything is written, so a refused change leaves the
 	 * template as it was rather than half updated.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param string $type   Template type.
 	 * @param mixed  $rules  Rules as sent.
 	 * @param array  $stored Rules the template has now.
@@ -506,7 +506,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Move a template to the trash, from where WordPress can restore it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
@@ -540,7 +540,7 @@ final class PP_Site_Builder_REST {
 	 * It comes back as it went: active if it was, with its modified date.
 	 * Core would bring it back as a draft.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
@@ -568,7 +568,7 @@ final class PP_Site_Builder_REST {
 	 * The copy starts inactive. Active, it would be the newest match for every
 	 * page the original covers and would take them over at once.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
 	 */
@@ -614,7 +614,7 @@ final class PP_Site_Builder_REST {
 	 *
 	 * Per-post caches are rebuilt from the content, so they are not copied.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int        $from Post to copy from.
 	 * @param int        $to   Post to copy to.
 	 * @param array|null $only Keys to copy; all of them when null.
@@ -637,7 +637,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * A template as the screen uses it.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_Post $post Template post.
 	 * @return array
 	 */
@@ -683,7 +683,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * A header's behaviour as short phrases for the template list.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param int $template_id Template post ID.
 	 * @return string[]
 	 */
@@ -704,7 +704,7 @@ final class PP_Site_Builder_REST {
 	 * screen shows them locked: "In Categories" only means something with a
 	 * category picked, and picking one is a Pro feature.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response
 	 */
@@ -784,7 +784,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Post types a rule can target, keyed by name.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return \WP_Post_Type[]
 	 */
 	private static function get_post_types() {
@@ -802,7 +802,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Which notices the screen should show.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return array
 	 */
 	private static function get_notices() {
@@ -819,7 +819,7 @@ final class PP_Site_Builder_REST {
 	 * Read from the templates rather than from Elementor Pro's conditions
 	 * API, which only answers for the request being served.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return string[] Template types, e.g. [ 'header' ].
 	 */
 	private static function elementor_pro_types() {
@@ -861,7 +861,7 @@ final class PP_Site_Builder_REST {
 	/**
 	 * Stop showing a notice on this site.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response
 	 */

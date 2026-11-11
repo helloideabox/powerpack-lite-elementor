@@ -9,7 +9,7 @@
  *
  * @package powerpack-lite-for-elementor
  * @subpackage header-footer
- * @since x.x.x
+ * @since 3.2.0
  */
 
 namespace PowerpackElementsLite\Classes\ThemeSupport;
@@ -24,13 +24,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Support for the theme.
  *
- * @since x.x.x
+ * @since 3.2.0
  */
 final class PP_Header_Footer_Universal {
 	/**
 	 * Setup support for the theme.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function init() {
@@ -40,7 +40,7 @@ final class PP_Header_Footer_Universal {
 	/**
 	 * Setup headers and footers.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function setup_headers_and_footers() {
@@ -57,7 +57,7 @@ final class PP_Header_Footer_Universal {
 	/**
 	 * Renders the header for the current page.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function render_header() {
@@ -67,7 +67,7 @@ final class PP_Header_Footer_Universal {
 	/**
 	 * Renders the footer for the current page.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 * @return void
 	 */
 	public static function render_footer() {
@@ -77,7 +77,7 @@ final class PP_Header_Footer_Universal {
 	/**
 	 * Function for overriding the header in the elmentor way.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @return void
 	 */
@@ -95,7 +95,7 @@ final class PP_Header_Footer_Universal {
 	/**
 	 * Function for overriding the footer in the elmentor way.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.0
 	 *
 	 * @return void
 	 */
