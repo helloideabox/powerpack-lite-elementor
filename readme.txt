@@ -22,6 +22,9 @@ Head over to [PowerPack Addons](https://powerpackelements.com/?utm_medium=powerp
 - **UNIQUE ELEMENTOR WIDGETS**
 PowerPack includes a range of advanced elementor widgets that open a whole new way of designing possibilities.
 
+- **[SITE BUILDER](https://powerpackelements.com/elementor-widgets/site-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link)**
+Build custom headers and footers with Elementor, even with the free version of Elementor, and choose where each one shows with display rules. PowerPack Pro adds WooCommerce Single Product and Shop templates.
+
 - **READY FOR ELEMENTOR 4**
 Tested with Elementor 4 (V4) and its Atomic editor, with Dynamic Tags support for dynamic content.
 
@@ -148,7 +151,17 @@ PowerPack template library includes 150+ ready-to-use section blocks. All block 
 
 https://www.youtube.com/watch?v=IoSvG1-0f4M&t=1s
 
-### WOOCOMMERCE WIDGETS - PRO 
+### SITE BUILDER FOR ELEMENTOR - FREE & PRO
+**Design your site's headers, footers and WooCommerce pages with Elementor, even with the free version of Elementor.**
+
+Build templates with Elementor and choose exactly where each one shows from the [Site Builder](https://powerpackelements.com/elementor-widgets/site-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) screen in the PowerPack menu. Display rules let you show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions.
+
+- **Header & Footer Builder - FREE** - Create custom headers and footers, with a sticky header option and a Skip to content link for keyboard users. Works with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes.
+- **[WooCommerce Builder](https://powerpackelements.com/woocommerce-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - PRO** - Design WooCommerce Single Product and Product Archive (Shop) templates with PowerPack's Woo widgets.
+
+Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo. Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers.
+
+### WOOCOMMERCE WIDGETS - PRO
 **Get special WooCommerce widgets for Elementor with premium version of PowerPack**
 
 1. [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Multiple layout and styling options to create WooCommerce Product Grid and Carousel layouts for your e-commerce websites 
@@ -177,18 +190,9 @@ With PowerPack Display Conditions, you can control how your Elementor content ap
 
 https://www.youtube.com/watch?v=blCGxZujnJg
 
-- **HEADER FOOTER BUILDER**
-PowerPack addon includes a unique Header & Footer extension that allows you to create a custom Header and Footer layout. If you are using the free version of Elementor, the PowerPack Header Footer extension could be a great fit for your website.
-[Watch Demo](https://powerpackelements.com/elementor-widgets/header-footer-builder-elementor/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)
-
 - **[MAGIC WAND FEATURE](https://powerpackelements.com/elementor-widgets/cross-domain-copy-paste/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)** Cross-Domain Copy Paste for Elementor: Get rid of all the repetitive & time-consuming processes requires in website design. With PowerPack's magical cross-domain copy-paste feature, you can copy content from one website to another in just four simple steps.
 
 https://www.youtube.com/watch?v=0vy63aKyH68
-
-- **[WOOCOMMERCE BUILDER FOR ELEMENTOR](https://powerpackelements.com/woocommerce-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)**
-The most flexible and easiest way to build an online store is with WooCommerce and Elementor. PowerPack WooCommerce builder includes a wide range of Woo Widgets that lets you design WooCommerce Single Product and Archive Page Templates. Easily!
-
-https://www.youtube.com/watch?v=-VPXg2L1sew&feature=youtu.be
 
 - **[BACKGROUND EFFECTS](https://powerpackelements.com/elementor-widgets/background-effects/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link)** 
 Add stylish & animated backgrounds to your website.
