@@ -459,11 +459,6 @@ class PP_Elements_WPML {
 					'type'        => esc_html__( 'Instagram Feed - Instagram Profile URL', 'powerpack-lite-for-elementor' ),
 					'editor_type' => 'LINE',
 				],
-				[
-					'field'       => 'load_more_button_text',
-					'type'        => esc_html__( 'Instagram Feed - Load More Button Text', 'powerpack-lite-for-elementor' ),
-					'editor_type' => 'LINE',
-				],
 			],
 		];
 		$widgets[ 'pa-link-effects' ]         = [

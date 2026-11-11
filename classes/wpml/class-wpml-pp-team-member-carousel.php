@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 class WPML_PP_Team_Member_Carousel extends WPML_Elementor_Module_With_Items {
 
 	/**
@@ -10,31 +14,31 @@ class WPML_PP_Team_Member_Carousel extends WPML_Elementor_Module_With_Items {
 	}
 
 	public function get_fields() {
-		return array(
+		return [
 			'team_member_name',
 			'team_member_position',
 			'team_member_description',
-			'link' => array( 'url' ),
+			'link' => [ 'url' ],
 			'facebook_url',
 			'twitter_url',
-        	'instagram_url',
-        	'linkedin_url',
-        	'youtube_url',
-        	'pinterest_url',
-        	'dribbble_url',
-        	'flickr_url',
-        	'tumblr_url',
-        	'tiktok_url',
-        	'github_url',
-        	'vimeo_url',
-        	'xing_url',
-        	'email',
-        	'phone',
-	 );
+			'instagram_url',
+			'linkedin_url',
+			'youtube_url',
+			'pinterest_url',
+			'dribbble_url',
+			'flickr_url',
+			'tumblr_url',
+			'tiktok_url',
+			'github_url',
+			'vimeo_url',
+			'xing_url',
+			'email',
+			'phone',
+		];
 	}
 
 	protected function get_title( $field ) {
-		switch( $field ) {
+		switch ( $field ) {
 			case 'team_member_name':
 				return esc_html__( 'Team Member Carousel - Name', 'powerpack-lite-for-elementor' );
 			case 'team_member_position':
@@ -79,7 +83,7 @@ class WPML_PP_Team_Member_Carousel extends WPML_Elementor_Module_With_Items {
 	}
 
 	protected function get_editor_type( $field ) {
-		switch( $field ) {
+		switch ( $field ) {
 			case 'team_member_name':
 				return 'LINE';
 			case 'team_member_position':
@@ -91,7 +95,6 @@ class WPML_PP_Team_Member_Carousel extends WPML_Elementor_Module_With_Items {
 			case 'facebook_url':
 				return 'LINE';
 			case 'twitter_url':
-				return 'LINE';
 				return 'LINE';
 			case 'instagram_url':
 				return 'LINE';

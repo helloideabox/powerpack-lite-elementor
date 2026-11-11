@@ -1,37 +1,32 @@
 (function ($) {
 	$( window ).on( 'elementor/frontend/init', () => {
-		class PostsWidget extends elementorModules.frontend.handlers.Base {
+		/*
+		 * The carousel layout is PPCarouselBase (frontend-carousel-base.js): Swiper options,
+		 * reduced motion, autoplay pauses, slide visibility and the position announcement.
+		 * This handler adds the grid's filters, search, pagination and masonry, and the
+		 * coupon codes.
+		 */
+		class PostsWidget extends window.PPCarouselBase {
 			getDefaultSettings() {
-				return {
-					selectors: {
-						swiperContainer: '.pp-swiper-slider',
-						swiperSlide: '.swiper-slide',
-						postsContainer: '.pp-posts-container',
-						posts: '.pp-posts',
-						couponsContainer: '.pp-coupons',
-						couponsGrid: '.pp-coupons-grid-wrapper',
-						coupon: '.pp-coupon',
-						filters: '.pp-post-filters',
-						filtersDropdown: '.pp-post-filters-dropdown',
-					},
-					slidesPerView: {
-						widescreen: 3,
-						desktop: 3,
-						laptop: 3,
-						tablet_extra: 3,
-						tablet: 2,
-						mobile_extra: 2,
-						mobile: 1
-					},
-					effect: 'slide',
-				};
+				const settings = super.getDefaultSettings();
+
+				settings.selectors = Object.assign( {}, settings.selectors, {
+					postsContainer: '.pp-posts-container',
+					posts: '.pp-posts',
+					couponsContainer: '.pp-coupons',
+					couponsGrid: '.pp-coupons-grid-wrapper',
+					coupon: '.pp-coupon',
+					filters: '.pp-post-filters',
+					filtersDropdown: '.pp-post-filters-dropdown',
+				} );
+
+				return settings;
 			}
 
 			getDefaultElements() {
 				const selectors = this.getSettings( 'selectors' );
-				return {
-					$swiperContainer: this.$element.find( selectors.swiperContainer ),
-					$swiperSlide: this.$element.find( selectors.swiperSlide ),
+
+				return Object.assign( super.getDefaultElements(), {
 					$postsContainer: this.$element.find( selectors.postsContainer ),
 					$posts: this.$element.find( selectors.posts ),
 					$couponsContainer: this.$element.find( selectors.couponsContainer ),
@@ -39,25 +34,77 @@
 					$coupon: this.$element.find( selectors.coupon ),
 					$filters: this.$element.find( selectors.filters ),
 					$filtersDropdown: this.$element.find( selectors.filtersDropdown ),
-				};
+				} );
 			}
 
-			getSliderSettings(prop) {
-				const sliderSettings = ( this.elements.$swiperContainer && this.elements.$swiperContainer.length && undefined !== this.elements.$swiperContainer.data('slider-settings') ) ? this.elements.$swiperContainer.data('slider-settings') : '';
+			getSwiperOptions() {
+				const swiperOptions = super.getSwiperOptions();
 
-				if ( 'undefined' !== typeof prop && 'undefined' !== sliderSettings[prop] ) {
-					return sliderSettings[prop];
+				// Cards differ in height, so the slider follows the active one.
+				swiperOptions.autoHeight = true;
+
+				// The travel is removed under reduced motion too, not only the autoplay.
+				if ( this.isMotionReduced() ) {
+					swiperOptions.speed = 0;
 				}
 
-				return sliderSettings;
+				return swiperOptions;
 			}
 
-			getSlidesCount() {
-				return this.elements.$swiperSlide.length;
+			// The dots always carry the id-scoped class, editor included.
+			getNavigationSelectors() {
+				const selectors = super.getNavigationSelectors();
+
+				selectors.paginationEl = '.swiper-pagination-' + this.getID();
+
+				return selectors;
 			}
 
-			getEffect() {
-				return ( this.getSliderSettings('effect') || this.getSettings('effect') );
+			// The status sits after the dots and arrows, outside the Swiper container.
+			getStatusElement() {
+				return this.$element.find( '.pp-post-carousel-status, .pp-coupons-carousel-status' ).first();
+			}
+
+			// Posts and coupons are named, so the announcement says which one is showing.
+			getSlideLabel() {
+				const $title = this.elements.$swiperContainer
+					.find( '.swiper-slide-active' )
+					.find( '.pp-post-title, .pp-coupon-title' )
+					.first();
+
+				return $title.length ? $title.text().trim() : '';
+			}
+
+			// The Posts skins send Pause on Hover in the slider settings; Coupons has the control frontend_available.
+			shouldPauseOnHover() {
+				return this.isOn( this.getSliderSettings( 'pause_on_hover' ) ) || super.shouldPauseOnHover();
+			}
+
+			/*
+			 * Also called from onElementChange() when the columns or the layout change in the
+			 * editor, after which the slides have been re-rendered, so the old Swiper (and its
+			 * loop clones) is removed before the slides are read again.
+			 */
+			async initSlider() {
+				this.destroySlider();
+
+				const selectors = this.getSettings( 'selectors' );
+
+				this.elements.$swiperContainer = this.$element.find( selectors.swiperContainer );
+
+				if ( ! this.elements.$swiperContainer.length ) {
+					return;
+				}
+
+				this.elements.$swiperSlide = this.elements.$swiperContainer.find( selectors.swiperSlide );
+
+				await super.initSlider();
+			}
+
+			afterSliderInit() {
+				if ( 'yes' === this.$element.find( '.pp-posts' ).data( 'equal-height' ) ) {
+					this.setEqualHeight();
+				}
 			}
 
 			getLayout() {
@@ -107,100 +154,6 @@
 			getDeviceSlidesToScroll(device) {
 				const slidesToScrollKey = 'slides_to_scroll' + ('desktop' === device ? '' : '_' + device);
 				return Math.min(this.getSlidesCount(), +this.getSliderSettings(slidesToScrollKey) || 1);
-			}
-
-			getSlidesToScroll(device) {
-				if ('slide' === this.getEffect()) {
-					return this.getDeviceSlidesToScroll(device);
-				}
-				return 1;
-			}
-
-			getSpaceBetween(device) {
-				let propertyName = 'space_between';
-				if (device && 'desktop' !== device) {
-					propertyName += '_' + device;
-				}
-				// Swiper adds this to slide positions with +, so a size saved as the string "10"
-				// concatenated into a nonsense grid and left the arrows unable to move.
-				return parseFloat( elementorFrontend.utils.controls.getResponsiveControlValue(this.getSliderSettings(), 'space_between', 'size', device) ) || 0;
-			}
-
-			getSwiperOptions() {
-				const sliderSettings = this.getSliderSettings();
-				const reduceMotion = this.prefersReducedMotion();
-
-				const swiperOptions = {
-					slidesPerView:              this.getSlidesPerView('desktop'),
-					slidesPerGroup:             this.getSlidesToScroll('desktop'),
-					spaceBetween:               this.getSpaceBetween(),
-					loop:                       sliderSettings.loop,
-					centeredSlides:             'yes' === sliderSettings.centered_slides,
-					speed:                      reduceMotion ? 0 : sliderSettings.speed,
-					autoHeight:                 true,
-					effect:                     this.getEffect(),
-					watchSlidesVisibility:      true,
-					watchSlidesProgress:        true,
-					preventClicksPropagation:   false,
-					slideToClickedSlide:        true,
-					handleElementorBreakpoints: true,
-					keyboard: {
-						enabled: true,
-						onlyInViewport: true,
-					},
-					a11y: {
-						enabled: true,
-						...( typeof ppPostsScript !== 'undefined' && ppPostsScript.i18n ? ppPostsScript.i18n : {} ),
-					}
-				};
-
-				if ( 'fade' === this.getEffect() ) {
-					swiperOptions.fadeEffect = {
-						crossFade: true,
-					};
-				}
-
-				if ( sliderSettings.show_arrows ) {
-					swiperOptions.navigation = {
-						prevEl: ( this.isEdit ) ? '.elementor-swiper-button-prev' : `.swiper-button-prev-${this.getID()}`,
-						nextEl: ( this.isEdit ) ? '.elementor-swiper-button-next' : `.swiper-button-next-${this.getID()}`,
-					};
-				}
-
-				if ( sliderSettings.pagination ) {
-					swiperOptions.pagination = {
-						el: ( this.isEdit ) ? '.swiper-pagination' : `.swiper-pagination-${this.getID()}`,
-						type: sliderSettings.pagination,
-						clickable: true
-					};
-				}
-
-				if ('cube' !== this.getEffect()) {
-					const breakpointsSettings = {},
-					breakpoints = elementorFrontend.config.responsive.activeBreakpoints;
-
-					Object.keys(breakpoints).forEach(breakpointName => {
-						breakpointsSettings[breakpoints[breakpointName].value] = {
-							slidesPerView: this.getSlidesPerView(breakpointName),
-							slidesPerGroup: this.getSlidesToScroll(breakpointName),
-						};
-
-						if ( this.getSpaceBetween(breakpointName) ) {
-							breakpointsSettings[breakpoints[breakpointName].value].spaceBetween = this.getSpaceBetween(breakpointName);
-						}
-					});
-
-					swiperOptions.breakpoints = breakpointsSettings;
-				}
-
-				if ( !this.isEdit && sliderSettings.autoplay && ! reduceMotion ) {
-					swiperOptions.autoplay = {
-						delay: sliderSettings.autoplay_speed,
-						disableOnInteraction: !!sliderSettings.pause_on_interaction
-					};
-				}
-
-				return swiperOptions;
 			}
 
 			bindEvents() {
@@ -302,18 +255,12 @@
 			}
 
 			onDestroy() {
-				if ( this.swiper ) {
-					this.swiper.destroy( true, true );
-					this.swiper = null;
-				}
-
 				if ( this.masonry ) {
 					this.masonry.destroy();
 				}
 
-				if ( super.onDestroy ) {
-					super.onDestroy();
-				}
+				// Takes down the Swiper and the carousel's handlers.
+				super.onDestroy();
 			}
 
 			initFilters() {
@@ -629,7 +576,7 @@
 					}
 				} );
 
-				$(document).on( 'click', '.pp-post-load-more', function(e) {
+				self.$element.on( 'click', '.pp-post-load-more', function(e) {
 					const $posts_scope = $(this).closest( '.elementor-widget-pp-posts' ),
 						$coupon_scope  = $(this).closest( '.elementor-widget-pp-coupons' );
 
@@ -902,13 +849,6 @@
 			}
 
 			/**
-			 * @since x.x.x
-			 */
-			prefersReducedMotion() {
-				return !! ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
-			}
-
-			/**
 			 * Write a message to a live region. Clearing it first makes a repeat of the same message speak again.
 			 *
 			 * @since x.x.x
@@ -1116,217 +1056,6 @@
 				};
 
 				this.copyCouponText( code ).then( () => finish( true ), () => finish( false ) );
-			}
-
-			async initSlider() {
-				if ( this.swiper ) {
-					this.swiper.destroy( true, true );
-					this.swiper = null;
-				}
-
-				const selectors = this.getSettings( 'selectors' );
-				const $swiperContainer = this.$element.find( selectors.swiperContainer );
-
-				if ( ! $swiperContainer.length ) {
-					return;
-				}
-
-				this.elements.$swiperContainer = $swiperContainer;
-				this.elements.$swiperSlide = this.$element.find( selectors.swiperSlide );
-
-				const sliderSettings    = this.getSliderSettings(),
-					carouselEqualHeight = this.$element.find( '.pp-posts' ).data( 'equal-height' );
-
-				const Swiper = elementorFrontend.utils.swiper;
-				this.swiper = await new Swiper(this.elements.$swiperContainer, this.getSwiperOptions());
-
-				if ( ! this.swiper ) {
-					return;
-				}
-
-				// Arrows and dots sit outside the slider, so pausing listens on the wrap that holds all of them.
-				const $carouselWrap = this.elements.$swiperContainer.closest( '.swiper-container-wrap' );
-				this.$carouselWrap = $carouselWrap.length ? $carouselWrap : this.elements.$swiperContainer;
-
-				// Autoplay can be off by setting or by the reduced-motion preference; only then is there anything to pause.
-				const autoplayOn = !! ( this.swiper.params.autoplay && this.swiper.params.autoplay.enabled );
-				// Coupons does not put pause_on_hover in data-slider-settings; the control is frontend_available.
-				const pauseOnHover = sliderSettings.pause_on_hover || this.getElementSettings( 'pause_on_hover' );
-
-				if ( autoplayOn && 'yes' === pauseOnHover ) {
-					this.togglePauseOnHover(true);
-				}
-
-				if ( autoplayOn && !this.isEdit ) {
-					this.togglePauseOnFocus(true);
-				}
-
-				this.updateSlideA11y();
-				this.swiper.on('slideChangeTransitionEnd resize breakpoint', () => {
-					this.updateSlideA11y();
-				});
-
-				this.syncCarouselLive();
-				this.swiper.on('autoplayStart autoplayStop', () => {
-					this.syncCarouselLive();
-				});
-
-				const updateCarouselStatus = () => {
-					if ( ! this.swiper ) {
-						return;
-					}
-
-					const activeIndex = ( this.swiper.realIndex !== undefined ? this.swiper.realIndex : this.swiper.activeIndex ) + 1;
-					const totalSlides = this.elements.$swiperSlide.filter(':not(.swiper-slide-duplicate)').length || this.getSlidesCount();
-					const postsI18n = ( typeof ppPostsScript !== 'undefined' && ppPostsScript.i18n ) ? ppPostsScript.i18n : {};
-					const statusTemplate = postsI18n.slideStatus || 'Showing Slide %1$s of %2$s';
-					let statusText = statusTemplate.replace( '%1$s', activeIndex ).replace( '%2$s', totalSlides );
-
-					let postTitle = '';
-					let $activeSlide = null;
-
-					if ( this.swiper.slides && this.swiper.slides[ this.swiper.activeIndex ] ) {
-						$activeSlide = $( this.swiper.slides[ this.swiper.activeIndex ] );
-					}
-					if ( ( ! $activeSlide || ! $activeSlide.length ) && this.elements.$swiperContainer ) {
-						$activeSlide = this.elements.$swiperContainer.find( '.swiper-slide-active' );
-					}
-					if ( $activeSlide && $activeSlide.length ) {
-						const $titleEl = $activeSlide.find( '.pp-post-title, .pp-coupon-title' ).first();
-						if ( $titleEl.length ) {
-							postTitle = $titleEl.text().trim();
-						}
-					}
-
-					if ( postTitle ) {
-						statusText += ': ' + postTitle;
-					}
-
-					const $statusEl = this.$element.find( '.pp-post-carousel-status, .pp-coupons-carousel-status' );
-					$statusEl.text( statusText );
-				};
-
-				this.swiper.on( 'slideChange', updateCarouselStatus );
-				this.swiper.on( 'slideChangeTransitionEnd', updateCarouselStatus );
-
-				this.elements.$swiperContainer.on( 'click', '.pp-slider-arrow, .elementor-swiper-button-prev, .elementor-swiper-button-next', () => {
-					setTimeout( () => {
-						updateCarouselStatus();
-					}, 50 );
-				} );
-
-				if ( 'yes' === carouselEqualHeight ) {
-					this.setEqualHeight();
-				}
-			}
-
-			togglePauseOnHover(toggleOn) {
-				const $wrap = this.$carouselWrap || this.elements.$swiperContainer;
-
-				$wrap.off( '.ppHover' );
-
-				if ( ! toggleOn ) {
-					return;
-				}
-
-				$wrap.on( {
-					'mouseenter.ppHover': () => {
-						this.isHovered = true;
-						this.swiper.autoplay.stop();
-					},
-					'mouseleave.ppHover': () => {
-						this.isHovered = false;
-
-						// Keyboard focus still inside keeps it paused.
-						if ( ! this.hasFocusWithin ) {
-							this.swiper.autoplay.start();
-						}
-					},
-				} );
-			}
-
-			togglePauseOnFocus(toggleOn) {
-				const $wrap = this.$carouselWrap || this.elements.$swiperContainer;
-
-				$wrap.off( '.ppFocus' );
-
-				if ( ! toggleOn ) {
-					return;
-				}
-
-				$wrap.on( {
-					'focusin.ppFocus': () => {
-						this.hasFocusWithin = true;
-
-						if ( this.swiper && this.swiper.autoplay && this.swiper.autoplay.running ) {
-							this.swiper.autoplay.stop();
-						}
-					},
-					'focusout.ppFocus': ( e ) => {
-						// Moving between a slide, an arrow and a dot stays inside.
-						if ( e.relatedTarget && $wrap[0].contains( e.relatedTarget ) ) {
-							return;
-						}
-
-						this.hasFocusWithin = false;
-
-						if ( ! this.isHovered && this.swiper && this.swiper.autoplay && ! this.swiper.autoplay.running ) {
-							this.swiper.autoplay.start();
-						}
-					},
-				} );
-			}
-
-			/**
-			 * Silence the slide status while slides move by themselves; announce the moves a user makes.
-			 *
-			 * @since x.x.x
-			 */
-			syncCarouselLive() {
-				const running = !! ( this.swiper && this.swiper.autoplay && this.swiper.autoplay.running );
-
-				this.$element.find( '.pp-post-carousel-status, .pp-coupons-carousel-status' ).attr( 'aria-live', running ? 'off' : 'polite' );
-			}
-
-			updateSlideA11y() {
-				if ( ! this.swiper || ! this.swiper.slides ) {
-					return;
-				}
-
-				// Read the slides from Swiper, so loop clones created after init are included.
-				$( Array.prototype.slice.call( this.swiper.slides ) ).each( function() {
-					const $slide = $(this);
-					const isShown = ! $slide.hasClass( 'swiper-slide-duplicate' ) &&
-						( $slide.hasClass( 'swiper-slide-visible' ) || $slide.hasClass( 'swiper-slide-active' ) );
-
-					if ( isShown ) {
-						$slide.removeAttr( 'aria-hidden' );
-					} else {
-						$slide.attr( 'aria-hidden', 'true' );
-					}
-
-					$slide.find( 'a[href], button, input, select, textarea, [tabindex]' ).each( function() {
-						const $el = $(this);
-
-						// Remember the original tabindex once, so showing a slide restores it rather than forcing 0.
-						if ( undefined === $el.attr( 'data-pp-tabindex' ) ) {
-							$el.attr( 'data-pp-tabindex', $el.attr( 'tabindex' ) || '' );
-						}
-
-						if ( ! isShown ) {
-							$el.attr( 'tabindex', '-1' );
-							return;
-						}
-
-						const original = $el.attr( 'data-pp-tabindex' );
-
-						if ( '' === original ) {
-							$el.removeAttr( 'tabindex' );
-						} else {
-							$el.attr( 'tabindex', original );
-						}
-					} );
-				} );
 			}
 
 			setEqualHeight() {

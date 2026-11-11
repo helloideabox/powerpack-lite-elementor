@@ -84,9 +84,9 @@
 .swiper-button-next,
 .swiper-button-prev {
 
-	&:focus {
-		outline: 0;
-	}
+	// Suppress the ring for pointer interaction only; keyboard users still need
+	// to see where focus is.
+	@include pp-focus-ring;
 }
 
 .swiper-container-wrap {
@@ -163,4 +163,18 @@
             opacity: 0.3;
         }
     }
+}
+// Offset Sides: padding inside the clipped slider leaves room for the neighbouring
+// slides to peek in. Logical properties, so the sides follow the reading direction.
+.pp-swiper-slider.pp-swiper-offset-left {
+    padding-inline-start: var(--pp-swiper-offset-size, 0);
+}
+
+.pp-swiper-slider.pp-swiper-offset-right {
+    padding-inline-end: var(--pp-swiper-offset-size, 0);
+}
+
+.pp-swiper-slider.pp-swiper-offset-both {
+    padding-inline-start: var(--pp-swiper-offset-size, 0);
+    padding-inline-end: var(--pp-swiper-offset-size, 0);
 }

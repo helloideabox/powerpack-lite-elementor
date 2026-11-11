@@ -1,12 +1,18 @@
 @use "../mixins/a11y" as *;
 
 .pp-image-comparison {
+    // Divider offset from the inline start (horizontal) or the top (vertical).
+    // Set server-side on the element and updated by the frontend handler.
+    --pp-ic-position: 50%;
+
     position: relative;
     overflow: hidden;
+}
 
-    * {
-        user-select: none;
-    }
+.pp-before-image,
+.pp-after-image,
+.pp-comparison-handle {
+    user-select: none;
 }
 
 .pp-image-comparison-overlay {
@@ -38,12 +44,12 @@
 }
 
 .pp-after-image {
-	position: absolute;
-	top: 0;
-	inset-inline-start: 0;
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 
     img {
         position: absolute;
@@ -51,37 +57,26 @@
     }
 }
 
-.pp-image-comparison-horizontal .pp-comparison-handle {
-    margin-inline-start: -21px;
-    margin-top: -21px;
-}
-
-.pp-image-comparison-vertical .pp-comparison-divider {
-    margin-top: calc(-20px - 1px);
-    top: 50%;
-    inset-inline-start: auto;
-    width: 100%;
-    height: auto;
-}
-
 .pp-comparison-handle {
     position: absolute;
     top: 50%;
     inset-inline-start: 50%;
-    cursor: pointer;
-    touch-action: none;
-    z-index: 40;
+    margin-top: -21px;
+    margin-inline-start: -21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
     border: 2px solid #FFF;
     border-radius: 100%;
     box-shadow: 0 0 12px rgba(51, 51, 51, 0.5);
     color: #FFF;
     fill: #FFF;
-    display: flex;
-    width: 42px;
-    height: 42px;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
+    cursor: pointer;
+    touch-action: none;
+    z-index: 40;
 
     svg {
         fill: currentcolor;
@@ -96,11 +91,29 @@
     @include pp-focus-ring( 3px );
 }
 
+.pp-image-comparison-horizontal .pp-after-image {
+    inset-inline-start: var(--pp-ic-position);
+}
+
+.pp-image-comparison-horizontal .pp-after-image img {
+    inset-inline-end: var(--pp-ic-position);
+}
+
+.pp-image-comparison-horizontal .pp-comparison-handle {
+    inset-inline-start: var(--pp-ic-position);
+}
+
+.pp-image-comparison-vertical .pp-after-image {
+    top: var(--pp-ic-position);
+}
+
 .pp-image-comparison-vertical .pp-after-image img {
     top: auto;
+    bottom: var(--pp-ic-position);
 }
 
 .pp-image-comparison-vertical .pp-comparison-handle {
+    top: var(--pp-ic-position);
     flex-direction: column;
 }
 

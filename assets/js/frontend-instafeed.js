@@ -73,10 +73,6 @@
 			}
 
 			getSpaceBetween(device) {
-				let propertyName = 'space_between';
-				if (device && 'desktop' !== device) {
-					propertyName += '_' + device;
-				}
 				// Swiper adds this to slide positions with +, so a size saved as the string "10"
 				// concatenated into a nonsense grid and left the arrows unable to move.
 				return parseFloat( elementorFrontend.utils.controls.getResponsiveControlValue(this.getSliderSettings(), 'space_between', 'size', device) ) || 0;
@@ -109,21 +105,19 @@
 					};
 				}
 
+				// Always scope by widget ID. The generic `.elementor-swiper-button-*` /
+				// `.swiper-pagination` selectors resolve against the document, so two
+				// instances on one page both bind to whichever renders first.
 				if ( sliderSettings.show_arrows ) {
-					var prevEle = ( this.isEdit ) ? '.elementor-swiper-button-prev' : '.swiper-button-prev-' + this.getID();
-					var nextEle = ( this.isEdit ) ? '.elementor-swiper-button-next' : '.swiper-button-next-' + this.getID();
-
 					swiperOptions.navigation = {
-						prevEl: prevEle,
-						nextEl: nextEle,
+						prevEl: '.swiper-button-prev-' + this.getID(),
+						nextEl: '.swiper-button-next-' + this.getID(),
 					};
 				}
 
 				if ( sliderSettings.pagination ) {
-					var paginationEle = ( this.isEdit ) ? '.swiper-pagination' : '.swiper-pagination-' + this.getID();
-
 					swiperOptions.pagination = {
-						el: paginationEle,
+						el: '.swiper-pagination-' + this.getID(),
 						type: sliderSettings.pagination,
 						clickable: true
 					};
@@ -208,8 +202,6 @@
 			}
 
 			initMasonryLayout() {
-				const self = this;
-
 				this.masonry = new PPMasonry( {
 					container: this.elements.$feed[0],
 					itemSelector: '.pp-feed-item',
@@ -218,13 +210,27 @@
 				this.masonry.observeResize();
 
 				// Measure once images are loaded, then keep it in sync as (lazy) images resolve.
-				this.elements.$feed.imagesLoaded( function () {
-					self.masonry.setReady();
-					self.masonry.layout();
+				this.elements.$feed.imagesLoaded( () => {
+					this.masonry.setReady();
+					this.masonry.layout();
 				} );
 
-				this.elements.$feed.find('img').on('load', function () {
-					self.masonry.layoutIfReady();
+				// Namespaced so onDestroy can unbind, and coalesced into one pass per
+				// frame — a full layout per image is a forced reflow per item, per image.
+				this.elements.$feed.find( 'img' ).on( 'load.ppInstafeed', () => this.scheduleMasonryLayout() );
+			}
+
+			scheduleMasonryLayout() {
+				if ( this.masonryFrame ) {
+					return;
+				}
+
+				this.masonryFrame = requestAnimationFrame( () => {
+					this.masonryFrame = null;
+
+					if ( this.masonry ) {
+						this.masonry.layoutIfReady();
+					}
 				} );
 			}
 
@@ -235,6 +241,13 @@
 			}
 
 			onDestroy() {
+				if ( this.masonryFrame ) {
+					cancelAnimationFrame( this.masonryFrame );
+					this.masonryFrame = null;
+				}
+
+				this.elements.$feed.find( 'img' ).off( '.ppInstafeed' );
+
 				if ( this.masonry ) {
 					this.masonry.destroy();
 				}
@@ -249,6 +262,13 @@
 					this.togglePauseOnFocus( false );
 				}
 
+				// The handler extends Base, not SwiperBase, so nothing else tears the
+				// slider down — every editor re-render would leak an autoplay timer.
+				if ( this.swiper && 'function' === typeof this.swiper.destroy ) {
+					this.swiper.destroy();
+					this.swiper = null;
+				}
+
 				if ( super.onDestroy ) {
 					super.onDestroy();
 				}
@@ -258,7 +278,7 @@
 				const elementSettings = this.getElementSettings();
 
 				const Swiper = elementorFrontend.utils.swiper;
-    			this.swiper = await new Swiper(this.elements.$swiperContainer, this.getSwiperOptions());
+				this.swiper = await new Swiper(this.elements.$swiperContainer, this.getSwiperOptions());
 
 				/*
 				 * params.autoplay.enabled, not the widget setting: it is true only where the

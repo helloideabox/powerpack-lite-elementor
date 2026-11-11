@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 class WPML_PP_Team_Member extends WPML_Elementor_Module_With_Items {
 
 	/**
@@ -10,13 +14,13 @@ class WPML_PP_Team_Member extends WPML_Elementor_Module_With_Items {
 	}
 
 	public function get_fields() {
-		return array( 
-			'social_link' => array( 'url' )
-	 );
+		return [
+			'social_link' => [ 'url' ],
+		];
 	}
 
 	protected function get_title( $field ) {
-		switch( $field ) {
+		switch ( $field ) {
 			case 'url':
 				return esc_html__( 'Team Member - Social Link', 'powerpack-lite-for-elementor' );
 			default:
@@ -25,7 +29,7 @@ class WPML_PP_Team_Member extends WPML_Elementor_Module_With_Items {
 	}
 
 	protected function get_editor_type( $field ) {
-		switch( $field ) {
+		switch ( $field ) {
 			case 'url':
 				return 'LINK';
 			default:

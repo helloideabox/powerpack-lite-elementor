@@ -328,6 +328,25 @@ export default function ModulesPanel( {
 
 		const visible = new Set();
 
+		const atBottom = () =>
+			window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+		/*
+		 * Topmost wins, so scrolling up highlights the section coming back into
+		 * view rather than the one leaving. Except at the bottom of the page:
+		 * the last categories can never scroll up to the band's top, so there
+		 * the lowest one in the band wins, and a click on the last category
+		 * lights it rather than the one above.
+		 */
+		const update = () => {
+			const inBand = slugs.filter( ( slug ) => visible.has( slug ) );
+			const pick = atBottom() ? inBand[ inBand.length - 1 ] : inBand[ 0 ];
+
+			if ( pick ) {
+				setActiveCategory( pick );
+			}
+		};
+
 		const observer = new IntersectionObserver(
 			( entries ) => {
 				entries.forEach( ( entry ) => {
@@ -340,13 +359,7 @@ export default function ModulesPanel( {
 					}
 				} );
 
-				// Topmost wins, so scrolling up highlights the section coming
-				// back into view rather than the one leaving.
-				const first = slugs.find( ( slug ) => visible.has( slug ) );
-
-				if ( first ) {
-					setActiveCategory( first );
-				}
+				update();
 			},
 			{ rootMargin: '-140px 0px -55% 0px', threshold: 0 }
 		);
@@ -359,7 +372,30 @@ export default function ModulesPanel( {
 			}
 		} );
 
-		return () => observer.disconnect();
+		// Reaching the bottom changes nothing in the band, so the observer stays quiet; this notices it.
+		let frame = 0;
+
+		const onScroll = () => {
+			if ( frame ) {
+				return;
+			}
+
+			frame = window.requestAnimationFrame( () => {
+				frame = 0;
+
+				if ( atBottom() ) {
+					update();
+				}
+			} );
+		};
+
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+
+		return () => {
+			observer.disconnect();
+			window.removeEventListener( 'scroll', onScroll );
+			window.cancelAnimationFrame( frame );
+		};
 	}, [ slugKey ] );
 
 	/*
@@ -427,6 +463,24 @@ export default function ModulesPanel( {
 
 	const shownCount = categories.reduce( ( total, c ) => total + c.widgets.length, 0 );
 	const isFiltered = !! term || 'all' !== filter;
+
+	/*
+	 * The bulk buttons name what they act on. A view alone has a name of its
+	 * own, which says what the click does: "Deactivate Unused" is the clean-up
+	 * the Not used view is for, and "Deactivate Used" owns up to switching off
+	 * widgets that pages rely on. A search narrows any view to a set with no
+	 * name, so with one the buttons say Shown, the only word that stays true.
+	 * Whole strings, so each reads naturally in translation.
+	 */
+	const bulkLabels = {
+		all: [ __( 'Activate All', 'powerpack-lite-for-elementor' ), __( 'Deactivate All', 'powerpack-lite-for-elementor' ) ],
+		used: [ __( 'Activate Used', 'powerpack-lite-for-elementor' ), __( 'Deactivate Used', 'powerpack-lite-for-elementor' ) ],
+		notused: [ __( 'Activate Unused', 'powerpack-lite-for-elementor' ), __( 'Deactivate Unused', 'powerpack-lite-for-elementor' ) ],
+	};
+	const [ activateLabel, deactivateLabel ] =
+		! term && bulkLabels[ filter ]
+			? bulkLabels[ filter ]
+			: [ __( 'Activate Shown', 'powerpack-lite-for-elementor' ), __( 'Deactivate Shown', 'powerpack-lite-for-elementor' ) ];
 
 	const filterCount = ( id ) => {
 		if ( 'all' === id ) {
@@ -559,12 +613,12 @@ export default function ModulesPanel( {
 						</div>
 
 						{ /*
-						  * The wording follows the scope. While a filter or a
-						  * search is narrowing the library, "All" would be a
-						  * promise about the whole catalogue that the button no
-						  * longer keeps. The difference is invisible afterwards
-						  * too, because the widgets it did not touch are the
-						  * ones off screen.
+						  * The wording follows the scope (see bulkLabels). While
+						  * a filter or a search is narrowing the library, "All"
+						  * would be a promise about the whole catalogue that the
+						  * button no longer keeps. The difference is invisible
+						  * afterwards too, because the widgets it did not touch
+						  * are the ones off screen.
 						  */ }
 						<div className="pp-toolbar-actions">
 							<Button
@@ -572,18 +626,14 @@ export default function ModulesPanel( {
 								disabled={ ! shownSwitchable.length }
 								onClick={ () => toggleMany( shownSwitchable, true ) }
 							>
-								{ isFiltered
-									? __( 'Activate Shown', 'powerpack-lite-for-elementor' )
-									: __( 'Activate All', 'powerpack-lite-for-elementor' ) }
+								{ activateLabel }
 							</Button>
 							<Button
 								variant="tertiary"
 								disabled={ ! shownSwitchable.length }
 								onClick={ () => toggleMany( shownSwitchable, false ) }
 							>
-								{ isFiltered
-									? __( 'Deactivate Shown', 'powerpack-lite-for-elementor' )
-									: __( 'Deactivate All', 'powerpack-lite-for-elementor' ) }
+								{ deactivateLabel }
 							</Button>
 						</div>
 					</div>

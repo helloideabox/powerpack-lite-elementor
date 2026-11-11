@@ -897,10 +897,13 @@ class PP_Config {
 	 * which sits in a panel already titled Elements, so it leaves that word out.
 	 *
 	 * 'priority' orders the groups, lowest first, by how often a typical site
-	 * reaches for them: everyday building blocks at the top, groups that only
-	 * apply to some sites (forms, stores) or are mostly retired (the Twitter
-	 * widgets) at the bottom. The order is the same in every language. Leave
-	 * gaps so a group can be slotted in without renumbering.
+	 * reaches for them: everyday building blocks at the top, then groups that
+	 * only apply to some sites (forms) or are mostly retired (the Twitter
+	 * widgets). The two store groups come last, together: they only do
+	 * anything with WooCommerce active, and the Site Builder's store templates
+	 * are where their template widgets are used. The order is the same in
+	 * every language. Leave gaps so a group can be slotted in without
+	 * renumbering.
 	 *
 	 * A group with no entry here, such as one added through the filter, is
 	 * shown under its key after all the groups listed here.
@@ -951,19 +954,19 @@ class PP_Config {
 				'short'    => __( 'Form', 'powerpack-lite-for-elementor' ),
 				'priority' => 80,
 			],
-			'WooCommerce Elements'         => [
-				'title'    => __( 'WooCommerce Elements', 'powerpack-lite-for-elementor' ),
-				'short'    => __( 'WooCommerce', 'powerpack-lite-for-elementor' ),
-				'priority' => 90,
-			],
-			'WooCommerce Builder Elements' => [
-				'title'    => __( 'WooCommerce Builder Elements', 'powerpack-lite-for-elementor' ),
-				'short'    => __( 'WooCommerce Builder', 'powerpack-lite-for-elementor' ),
-				'priority' => 100,
-			],
 			'Social Media Elements'        => [
 				'title'    => __( 'Social Media Elements', 'powerpack-lite-for-elementor' ),
 				'short'    => __( 'Social Media', 'powerpack-lite-for-elementor' ),
+				'priority' => 90,
+			],
+			'WooCommerce Elements'         => [
+				'title'    => __( 'WooCommerce Elements', 'powerpack-lite-for-elementor' ),
+				'short'    => __( 'WooCommerce', 'powerpack-lite-for-elementor' ),
+				'priority' => 100,
+			],
+			'WooCommerce Builder Elements' => [
+				'title'    => __( 'WooCommerce Template Elements', 'powerpack-lite-for-elementor' ),
+				'short'    => __( 'Store Templates', 'powerpack-lite-for-elementor' ),
 				'priority' => 110,
 			],
 		];

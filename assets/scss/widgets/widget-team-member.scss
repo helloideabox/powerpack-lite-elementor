@@ -18,6 +18,9 @@
 
 .pp-tm-wrapper {
     position: relative;
+}
+
+.pp-tm {
 
     .pp-tm-social-links {
         list-style: none;
@@ -43,15 +46,6 @@
         display: inline-block;
     }
 
-    .pp-tm:hover,
-    .pp-tm:focus-within {
-
-        .pp-tm-overlay-content-wrap {
-            opacity: 1;
-            pointer-events: auto;
-        }
-    }
-
     .pp-tm-image {
         display: inline-block;
 		position: relative;
@@ -59,6 +53,18 @@
 		img {
 			display: block;
 		}
+    }
+
+    &:hover,
+    &:focus-within {
+
+        .pp-tm-overlay-content-wrap {
+            opacity: 1;
+        }
+
+        .pp-tm-overlay-content-wrap a {
+            pointer-events: auto;
+        }
     }
 }
 

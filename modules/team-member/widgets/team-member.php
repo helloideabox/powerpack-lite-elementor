@@ -3,7 +3,6 @@ namespace PowerpackElementsLite\Modules\TeamMember\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
-use PowerpackElementsLite\Classes\PP_Config;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -16,8 +15,8 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
-use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
+use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,12 +74,20 @@ class Team_Member extends Powerpack_Widget {
 		return parent::get_widget_keywords( 'Team_Member' );
 	}
 
+	/**
+	 * Whether the widget renders dynamic content.
+	 *
+	 * @since 2.10.19
+	 * @access protected
+	 *
+	 * @return bool True - content can be supplied by dynamic tags.
+	 */
 	protected function is_dynamic_content(): bool {
 		return true;
 	}
 
 	/**
-	 * Retrieve the list of styles the offcanvas content widget depended on.
+	 * Retrieve the list of styles the team member widget depended on.
 	 *
 	 * Used to set styles dependencies required to run the widget.
 	 *
@@ -90,10 +97,17 @@ class Team_Member extends Powerpack_Widget {
 	 */
 	public function get_style_depends() {
 		return [
-			'widget-pp-team-member'
+			'widget-pp-team-member',
 		];
 	}
 
+	/**
+	 * Whether the widget wraps its output in Elementor's inner wrapper element.
+	 *
+	 * @access public
+	 *
+	 * @return bool
+	 */
 	public function has_widget_inner_wrapper(): bool {
 		return ! PP_Helper::is_feature_active( 'e_optimized_markup' );
 	}
@@ -103,10 +117,12 @@ class Team_Member extends Powerpack_Widget {
 	 *
 	 * Adds different input fields to allow the user to change and customize the widget settings.
 	 *
-	 * @access public
-	 * @return array Widget scripts dependencies.
+	 * @access protected
+	 *
+	 * @return void
 	 */
 	protected function register_controls() {
+
 		/* Content Tab */
 		$this->register_content_image_controls();
 		$this->register_content_details_controls();
@@ -182,7 +198,7 @@ class Team_Member extends Powerpack_Widget {
 					'unit' => 'px',
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-tm-image' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-tm-image img' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -282,9 +298,6 @@ class Team_Member extends Powerpack_Widget {
 					],
 				],
 				'placeholder'           => 'https://www.your-link.com',
-				'default'               => [
-					'url' => '#',
-				],
 				'condition'             => [
 					'link_type!'   => 'none',
 				],
@@ -421,26 +434,17 @@ class Team_Member extends Powerpack_Widget {
 							'value'   => 'fab fa-facebook',
 							'library' => 'fa-brands',
 						],
-						'social_link' => [
-							'url' => '#',
-						],
 					],
 					[
 						'select_social_icon' => [
 							'value'   => 'fab fa-x-twitter',
 							'library' => 'fa-brands',
 						],
-						'social_link' => [
-							'url' => '#',
-						],
 					],
 					[
 						'select_social_icon' => [
 							'value'   => 'fab fa-instagram',
 							'library' => 'fa-brands',
-						],
-						'social_link' => [
-							'url' => '#',
 						],
 					],
 				],
@@ -617,7 +621,6 @@ class Team_Member extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
-
 	/*-----------------------------------------------------------------------------------*/
 	/*	STYLE TAB
 	/*-----------------------------------------------------------------------------------*/
@@ -682,7 +685,7 @@ class Team_Member extends Powerpack_Widget {
 				'placeholder'           => '1px',
 				'default'               => '1px',
 				'separator'             => 'before',
-				'selector'              => '{{WRAPPER}} .pp-tm-content',
+				'selector'              => '{{WRAPPER}} .pp-tm-content-normal',
 			]
 		);
 
@@ -690,7 +693,7 @@ class Team_Member extends Powerpack_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'                  => 'content_box_shadow',
-				'selector'              => '{{WRAPPER}} .pp-tm-content',
+				'selector'              => '{{WRAPPER}} .pp-tm-content-normal',
 			]
 		);
 
@@ -714,7 +717,7 @@ class Team_Member extends Powerpack_Widget {
 				'type'                  => Controls_Manager::DIMENSIONS,
 				'size_units'            => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-tm-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .pp-tm-content-normal' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -759,7 +762,6 @@ class Team_Member extends Powerpack_Widget {
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
-				'default'               => '',
 				'selectors'             => [
 					'{{WRAPPER}} .pp-tm-overlay-content-wrap' => 'text-align: {{VALUE}};',
 				],
@@ -786,6 +788,9 @@ class Team_Member extends Powerpack_Widget {
 			[
 				'label'                 => esc_html__( 'Opacity', 'powerpack-lite-for-elementor' ),
 				'type'                  => Controls_Manager::SLIDER,
+				'default'               => [
+					'size' => 0.5,
+				],
 				'range'                 => [
 					'px' => [
 						'min'   => 0,
@@ -1592,7 +1597,7 @@ class Team_Member extends Powerpack_Widget {
 					'unit' => 'px',
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-tm-social-links li:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-tm-social-links li:not(:last-child)' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1771,6 +1776,93 @@ class Team_Member extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Resolve which content blocks a region renders, in order.
+	 *
+	 * Social links and description move between the overlay and the normal
+	 * content box depending on `overlay_content`, and their relative order is
+	 * only user-controlled when `social_links_position` is actually available.
+	 *
+	 * @since 3.2.0
+	 * @access protected
+	 *
+	 * @param array  $settings Widget settings.
+	 * @param string $region   Region to plan, either 'overlay' or 'normal'.
+	 * @return array Ordered block slugs, drawn from 'social' and 'description'.
+	 */
+	protected function get_content_blocks( $settings, $region ) {
+		$overlay = $settings['overlay_content'];
+		$social  = 'yes' === $settings['member_social_links'];
+
+		if ( 'overlay' === $region ) {
+			$has_social      = $social && in_array( $overlay, [ 'social_icons', 'all_content' ], true );
+			$has_description = in_array( $overlay, [ 'content', 'all_content' ], true );
+		} else {
+			$has_social      = $social && in_array( $overlay, [ 'none', 'content' ], true );
+			$has_description = in_array( $overlay, [ 'none', 'social_icons' ], true );
+		}
+
+		if ( ! $has_social ) {
+			return $has_description ? [ 'description' ] : [];
+		}
+
+		if ( ! $has_description ) {
+			return [ 'social' ];
+		}
+
+		// The position control is only exposed for these two overlay modes;
+		// anywhere else the stored value must not be honoured.
+		$positionable = in_array( $overlay, [ 'none', 'all_content' ], true );
+		$position     = $positionable ? $settings['social_links_position'] : 'before_desc';
+
+		return 'before_desc' === $position
+			? [ 'social', 'description' ]
+			: [ 'description', 'social' ];
+	}
+
+	/**
+	 * Render the blocks resolved by get_content_blocks().
+	 *
+	 * @since 3.2.0
+	 * @access protected
+	 *
+	 * @param array $blocks Ordered block slugs.
+	 * @return void
+	 */
+	protected function render_content_blocks( $blocks ) {
+		foreach ( $blocks as $block ) {
+			if ( 'social' === $block ) {
+				$this->render_social_links();
+			} else {
+				$this->render_description();
+			}
+		}
+	}
+
+	/**
+	 * Render a divider element below a text section.
+	 *
+	 * @since 3.0.0
+	 *
+	 * @param string $slug Divider slug, e.g. 'title', 'position', 'description'.
+	 * @return void
+	 */
+	protected function render_divider( $slug ) {
+		?>
+		<div class="pp-tm-<?php echo esc_attr( $slug ); ?>-divider-wrap">
+			<div class="pp-tm-divider pp-tm-<?php echo esc_attr( $slug ); ?>-divider"></div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the member image, optionally wrapped in the widget link.
+	 *
+	 * @since 1.3.3
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function render_image() {
 		$settings = $this->get_settings_for_display();
 		$link_key = 'link';
@@ -1779,6 +1871,8 @@ class Team_Member extends Powerpack_Widget {
 			if ( ! empty( $settings['image']['id'] ) ) {
 				$settings['image']['id'] = apply_filters( 'wpml_object_id', $settings['image']['id'], 'attachment', true );
 			}
+
+			$image_html = Group_Control_Image_Size::get_attachment_image_html( $settings );
 
 			if ( 'image' === $settings['link_type'] && $settings['link']['url'] ) {
 				// The attachment alt text is often empty, which would leave this link
@@ -1789,92 +1883,97 @@ class Team_Member extends Powerpack_Widget {
 					$this->add_render_attribute( $link_key, 'aria-label', $settings['team_member_name'] );
 				}
 				?>
-				<a <?php echo wp_kses_post( $this->get_render_attribute_string( $link_key ) ); ?>><?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings ) ); ?></a>
+				<a <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo wp_kses_post( $image_html ); ?></a>
 				<?php
 			} else {
-				echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings ) );
+				echo wp_kses_post( $image_html );
 			}
 		}
 	}
 
+	/**
+	 * Render the member name, optionally wrapped in the widget link.
+	 *
+	 * @since 1.3.3
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function render_name() {
 		$settings = $this->get_settings_for_display();
 
-		$member_key = 'team_member_name';
-		$link_key   = 'link';
+		$member_key   = 'team_member_name';
+		$link_key     = 'link';
+		$wrap_in_link = 'title' === $settings['link_type'] && ! empty( $settings['link']['url'] );
 
-		$this->add_inline_editing_attributes( $member_key, 'none' );
+		if ( ! $wrap_in_link ) {
+			$this->add_inline_editing_attributes( $member_key, 'none' );
+		}
+
 		$this->add_render_attribute( $member_key, 'class', 'pp-tm-name' );
 
 		if ( $settings[ $member_key ] ) {
-			if ( 'title' === $settings['link_type'] && $settings['link']['url'] ) {
-				$name_html_tag = PP_Helper::validate_html_tag( $settings['name_html_tag'] );
-				?>
-				<<?php echo esc_html( $name_html_tag ); ?> <?php echo wp_kses_post( $this->get_render_attribute_string( $member_key ) ); ?>>
-					<a <?php echo wp_kses_post( $this->get_render_attribute_string( $link_key ) ); ?>>
-						<?php echo esc_html( $settings['team_member_name'] ); ?>
-					</a>
-				</<?php echo esc_html( $name_html_tag ); ?>>
-				<?php
-			} else {
-				$name_html_tag = PP_Helper::validate_html_tag( $settings['name_html_tag'] );
-				?>
-				<<?php echo esc_html( $name_html_tag ); ?> <?php echo wp_kses_post( $this->get_render_attribute_string( $member_key ) ); ?>>
-						<?php echo esc_html( $settings['team_member_name'] ); ?>
-				</<?php echo esc_html( $name_html_tag ); ?>>
-				<?php
-			}
-		}
-
-		if ( 'yes' === $settings['member_title_divider'] ) {
 			?>
-			<div class="pp-tm-title-divider-wrap">
-				<div class="pp-tm-divider pp-tm-title-divider"></div>
-			</div>
+			<<?php PP_Helper::print_validated_html_tag( $settings['name_html_tag'] ); ?> <?php $this->print_render_attribute_string( $member_key ); ?>>
+				<?php if ( $wrap_in_link ) : ?>
+					<a <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo esc_html( $settings['team_member_name'] ); ?></a>
+				<?php else : ?>
+					<?php echo esc_html( $settings['team_member_name'] ); ?>
+				<?php endif; ?>
+			</<?php PP_Helper::print_validated_html_tag( $settings['name_html_tag'] ); ?>>
 			<?php
+			if ( 'yes' === $settings['member_title_divider'] ) {
+				$this->render_divider( 'title' );
+			}
 		}
 	}
 
+	/**
+	 * Render the member position.
+	 *
+	 * @since 1.3.3
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function render_position() {
 		$settings = $this->get_settings_for_display();
 		$this->add_inline_editing_attributes( 'team_member_position', 'none' );
 		$this->add_render_attribute( 'team_member_position', 'class', 'pp-tm-position' );
 
 		if ( $settings['team_member_position'] ) {
-			$position_html_tag = PP_Helper::validate_html_tag( $settings['position_html_tag'] );
 			?>
-			<<?php echo esc_html( $position_html_tag ); ?> <?php echo wp_kses_post( $this->get_render_attribute_string( 'team_member_position' ) ); ?>>
+			<<?php PP_Helper::print_validated_html_tag( $settings['position_html_tag'] ); ?> <?php $this->print_render_attribute_string( 'team_member_position' ); ?>>
 				<?php echo wp_kses_post( $settings['team_member_position'] ); ?>
-			</<?php echo esc_html( $position_html_tag ); ?>>
+			</<?php PP_Helper::print_validated_html_tag( $settings['position_html_tag'] ); ?>>
 			<?php
-		}
-
-		if ( 'yes' === $settings['member_position_divider'] ) {
-			?>
-			<div class="pp-tm-position-divider-wrap">
-				<div class="pp-tm-divider pp-tm-position-divider"></div>
-			</div>
-			<?php
+			if ( 'yes' === $settings['member_position_divider'] ) {
+				$this->render_divider( 'position' );
+			}
 		}
 	}
 
+	/**
+	 * Render the member description.
+	 *
+	 * @since 1.3.3
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function render_description() {
 		$settings = $this->get_settings_for_display();
 		$this->add_inline_editing_attributes( 'team_member_description', 'advanced' );
 		$this->add_render_attribute( 'team_member_description', 'class', 'pp-tm-description' );
 
-		if ( 'yes' === $settings['team_member_description_switch'] ) {
-			if ( $settings['team_member_description'] ) {
-				?>
-				<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'team_member_description' ) ); ?>>
-					<?php echo wp_kses_post( $this->parse_text_editor( $settings['team_member_description'] ) ); ?>
-				</div>
-			<?php } ?>
-			<?php if ( 'yes' === $settings['member_description_divider'] ) { ?>
-				<div class="pp-tm-description-divider-wrap">
-					<div class="pp-tm-divider pp-tm-description-divider"></div>
-				</div>
-				<?php
+		if ( 'yes' === $settings['team_member_description_switch'] && $settings['team_member_description'] ) {
+			?>
+			<div <?php $this->print_render_attribute_string( 'team_member_description' ); ?>>
+				<?php echo wp_kses_post( $this->parse_text_editor( $settings['team_member_description'] ) ); ?>
+			</div>
+			<?php
+			if ( 'yes' === $settings['member_description_divider'] ) {
+				$this->render_divider( 'description' );
 			}
 		}
 	}
@@ -1918,9 +2017,16 @@ class Team_Member extends Powerpack_Widget {
 		}
 	}
 
+	/**
+	 * Render the member social links list.
+	 *
+	 * @since 1.3.3
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function render_social_links() {
 		$settings = $this->get_settings_for_display();
-		$i = 1;
 
 		$fallback_defaults = [
 			'fa fa-facebook',
@@ -1956,15 +2062,17 @@ class Team_Member extends Powerpack_Widget {
 						$social = str_replace( 'fa fa-', '', $item['social_icon'] );
 					}
 
-					if ( ( $is_new || $migrated ) && 'svg' !== $item['select_social_icon']['library'] ) {
-						$social = explode( ' ', $item['select_social_icon']['value'], 2 );
+					$icon_library = isset( $item['select_social_icon']['library'] ) ? $item['select_social_icon']['library'] : '';
+
+					if ( ( $is_new || $migrated ) && 'svg' !== $icon_library ) {
+						$social = explode( ' ', isset( $item['select_social_icon']['value'] ) ? $item['select_social_icon']['value'] : '', 2 );
 						if ( empty( $social[1] ) ) {
 							$social = '';
 						} else {
 							$social = str_replace( 'fa-', '', $social[1] );
 						}
 					}
-					if ( 'svg' === $item['select_social_icon']['library'] ) {
+					if ( 'svg' === $icon_library ) {
 						$social = '';
 					}
 
@@ -1976,8 +2084,8 @@ class Team_Member extends Powerpack_Widget {
 						continue;
 					}
 
-					$social_link_key = 'social_link' . $i;
-					$icon_wrap_key   = 'icon_wrap' . $i;
+					$social_link_key = 'social_link' . $index;
+					$icon_wrap_key   = 'icon_wrap' . $index;
 
 					$this->add_render_attribute( $social_link_key, 'class', 'pp-tm-social-link' );
 					$this->add_render_attribute( $icon_wrap_key, 'class', 'pp-tm-social-icon-wrap' );
@@ -2014,83 +2122,47 @@ class Team_Member extends Powerpack_Widget {
 							</span>
 						<?php endif; ?>
 					</li>
-					<?php $i++;
-				endforeach; ?>
+				<?php endforeach; ?>
 			</ul>
 		</div>
 		<?php
 	}
 
+	/**
+	 * Render team member widget output on the frontend.
+	 *
+	 * Written in PHP and used to generate the final HTML.
+	 *
+	 * @access protected
+	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$link_key = 'link';
 
-		if ( 'none' !== $settings['link_type'] ) {
-			if ( ! empty( $settings['link']['url'] ) ) {
-				$this->add_link_attributes( $link_key, $settings['link'] );
-			}
+		if ( 'none' !== $settings['link_type'] && ! empty( $settings['link']['url'] ) ) {
+			$this->add_link_attributes( $link_key, $settings['link'] );
 		}
 		?>
 		<div class="pp-tm-wrapper">
 			<div class="pp-tm">
-				<div class="pp-tm-image"> 
+				<?php if ( ! empty( $settings['image']['url'] ) || 'none' !== $settings['overlay_content'] ) { ?>
+				<div class="pp-tm-image">
 					<?php $this->render_image(); ?>
 
 					<?php if ( 'none' !== $settings['overlay_content'] ) { ?>
 						<div class="pp-tm-overlay-content-wrap">
 							<div class="pp-tm-content">
-								<?php
-								if ( 'yes' === $settings['member_social_links'] ) {
-									if ( 'social_icons' === $settings['overlay_content'] ) {
-										$this->render_social_links();
-									} elseif ( 'all_content' === $settings['overlay_content'] ) {
-										if ( 'before_desc' === $settings['social_links_position'] ) {
-											$this->render_social_links();
-										}
-									}
-								}
-
-								if ( 'content' === $settings['overlay_content'] || 'all_content' === $settings['overlay_content'] ) {
-									$this->render_description();
-								}
-
-								if ( 'yes' === $settings['member_social_links'] && 'all_content' === $settings['overlay_content'] ) {
-									if ( 'after_desc' === $settings['social_links_position'] ) {
-										$this->render_social_links();
-									}
-								}
-								?>
+								<?php $this->render_content_blocks( $this->get_content_blocks( $settings, 'overlay' ) ); ?>
 							</div>
 						</div>
 					<?php } ?>
 				</div>
+				<?php } ?>
 				<div class="pp-tm-content pp-tm-content-normal">
 					<?php
-					// Name
 					$this->render_name();
-
-					// Position
 					$this->render_position();
-
-					if ( 'yes' === $settings['member_social_links'] && ( 'none' === $settings['overlay_content'] || 'content' === $settings['overlay_content'] ) ) {
-						if ( 'none' === $settings['overlay_content'] ) {
-							if ( 'before_desc' === $settings['social_links_position'] ) {
-								$this->render_social_links();
-							}
-						} else {
-							$this->render_social_links();
-						}
-					}
-
-					if ( 'none' === $settings['overlay_content'] || 'social_icons' === $settings['overlay_content'] ) {
-						$this->render_description();
-					}
-
-					if ( 'yes' === $settings['member_social_links'] && ( 'none' === $settings['overlay_content'] || 'content' === $settings['overlay_content'] ) ) {
-						if ( 'after_desc' === $settings['social_links_position'] && 'none' === $settings['overlay_content'] ) {
-							$this->render_social_links();
-						}
-					}
+					$this->render_content_blocks( $this->get_content_blocks( $settings, 'normal' ) );
 					?>
 				</div>
 			</div>
@@ -2103,12 +2175,73 @@ class Team_Member extends Powerpack_Widget {
 	 *
 	 * Written as a Backbone JavaScript template and used to generate the live preview.
 	 *
-	 * @since 2.4.2
+	 * @since 2.4.0
 	 * @access protected
 	 */
 	protected function content_template() {
 		?>
 		<#
+			function link_attributes( link ) {
+				var attrs = 'href="' + _.escape( elementor.helpers.sanitizeUrl( link.url ) ) + '"';
+
+				if ( link.is_external ) {
+					attrs += ' target="_blank"';
+				}
+
+				if ( link.nofollow ) {
+					attrs += ' rel="nofollow"';
+				}
+
+				return attrs;
+			}
+
+			// Mirrors ucwords() in get_social_link_label().
+			function ucwords( text ) {
+				return text.replace( /(^|\s)\S/g, function( c ) {
+					return c.toUpperCase();
+				} );
+			}
+
+			// Mirrors get_content_blocks(): which blocks a region renders, in order.
+			function content_blocks( region ) {
+				var overlay = settings.overlay_content,
+					social = settings.member_social_links == 'yes',
+					hasSocial, hasDescription, positionable, position;
+
+				if ( 'overlay' === region ) {
+					hasSocial = social && ( overlay == 'social_icons' || overlay == 'all_content' );
+					hasDescription = ( overlay == 'content' || overlay == 'all_content' );
+				} else {
+					hasSocial = social && ( overlay == 'none' || overlay == 'content' );
+					hasDescription = ( overlay == 'none' || overlay == 'social_icons' );
+				}
+
+				if ( ! hasSocial ) {
+					return hasDescription ? [ 'description' ] : [];
+				}
+
+				if ( ! hasDescription ) {
+					return [ 'social' ];
+				}
+
+				positionable = ( overlay == 'none' || overlay == 'all_content' );
+				position = positionable ? settings.social_links_position : 'before_desc';
+
+				return position == 'before_desc'
+					? [ 'social', 'description' ]
+					: [ 'description', 'social' ];
+			}
+
+			function render_content_blocks( region ) {
+				_.each( content_blocks( region ), function( block ) {
+					if ( 'social' === block ) {
+						member_social_links();
+					} else {
+						member_description();
+					}
+				} );
+			}
+
 			function member_image() {
 				if ( '' !== settings.image.url ) {
 					var image = {
@@ -2126,7 +2259,7 @@ class Team_Member extends Powerpack_Widget {
 					if ( settings.link_type == 'image' && settings.link.url != '' ) {
 						var imageLinkLabel = settings.team_member_name ? ' aria-label="' + _.escape( settings.team_member_name ) + '"' : '';
 
-						imageHtml = '<a href="' + _.escape( elementor.helpers.sanitizeUrl( settings.link.url ) ) + '"' + imageLinkLabel + '>' + imageHtml + '</a>';
+						imageHtml = '<a ' + link_attributes( settings.link ) + imageLinkLabel + '>' + imageHtml + '</a>';
 					}
 
 					print( imageHtml );
@@ -2135,33 +2268,28 @@ class Team_Member extends Powerpack_Widget {
 
 			function member_name() {
 				if ( settings.team_member_name != '' ) {
-					var name = settings.team_member_name;
+					var wrapInLink = settings.link_type == 'title' && settings.link.url != '',
+						nameContent = settings.team_member_name;
 
 					view.addRenderAttribute( 'team_member_name', 'class', 'pp-tm-name' );
 
-					view.addInlineEditingAttributes( 'team_member_name' );
+					if ( ! wrapInLink ) {
+						view.addInlineEditingAttributes( 'team_member_name' );
+					} else {
+						nameContent = '<a ' + link_attributes( settings.link ) + '>' + nameContent + '</a>';
+					}
 
 					var nameHTMLTag = elementor.helpers.validateHTMLTag( settings.name_html_tag ),
-						name_html = '<' + nameHTMLTag  + ' ' + view.getRenderAttributeString( 'team_member_name' ) + '>' + name + '</' + nameHTMLTag + '>';
-				}
+						name_html = '<' + nameHTMLTag  + ' ' + view.getRenderAttributeString( 'team_member_name' ) + '>' + nameContent + '</' + nameHTMLTag + '>';
 
-				if ( settings.link_type == 'title' && settings.link.url != '' ) { #>
-					<#
-					var target = settings.link.is_external ? ' target="_blank"' : '';
-					var nofollow = settings.link.nofollow ? ' rel="nofollow"' : '';
-					#>
-					<a href="{{ elementor.helpers.sanitizeUrl( settings.link.url ) }}"{{ target }}{{ nofollow }}>
-						<# print( name_html ); #>
-					</a>
-				<# } else {
 					print( name_html );
-				}
 
-				if ( settings.member_title_divider == 'yes' ) { #>
-					<div class="pp-tm-title-divider-wrap">
-						<div class="pp-tm-divider pp-tm-title-divider"></div>
-					</div>
-				<# }
+					if ( settings.member_title_divider == 'yes' ) { #>
+						<div class="pp-tm-title-divider-wrap">
+							<div class="pp-tm-divider pp-tm-title-divider"></div>
+						</div>
+					<# }
+				}
 			}
 
 			function member_position() {
@@ -2176,29 +2304,26 @@ class Team_Member extends Powerpack_Widget {
 						position_html = '<' + positionHTMLTag  + ' ' + view.getRenderAttributeString( 'team_member_position' ) + '>' + position + '</' + positionHTMLTag + '>';
 
 					print( position_html );
-				}
 
-				if ( settings.member_position_divider == 'yes' ) { #>
-					<div class="pp-tm-position-divider-wrap">
-						<div class="pp-tm-divider pp-tm-position-divider"></div>
-					</div>
-				<# }
+					if ( settings.member_position_divider == 'yes' ) { #>
+						<div class="pp-tm-position-divider-wrap">
+							<div class="pp-tm-divider pp-tm-position-divider"></div>
+						</div>
+					<# }
+				}
 			}
 
 			function member_description() {
-				if ( settings.team_member_description_switch == 'yes' ) {
-					if ( settings.team_member_description != '' ) {
-						var description = settings.team_member_description;
+				if ( settings.team_member_description_switch == 'yes' && settings.team_member_description != '' ) {
+					var description = settings.team_member_description;
 
-						view.addRenderAttribute( 'team_member_description', 'class', 'pp-tm-description' );
+					view.addRenderAttribute( 'team_member_description', 'class', 'pp-tm-description' );
 
-						view.addInlineEditingAttributes( 'team_member_description', 'advanced' );
+					view.addInlineEditingAttributes( 'team_member_description', 'advanced' );
 
-						var positionHTMLTag = elementor.helpers.validateHTMLTag( settings.position_html_tag ),
-							description_html = '<' + positionHTMLTag  + ' ' + view.getRenderAttributeString( 'team_member_description' ) + '>' + description + '</' + positionHTMLTag + '>';
+					var description_html = '<div ' + view.getRenderAttributeString( 'team_member_description' ) + '>' + description + '</div>';
 
-						print( description_html );
-					}
+					print( description_html );
 
 					if ( settings.member_description_divider == 'yes' ) { #>
 						<div class="pp-tm-description-divider-wrap">
@@ -2246,7 +2371,7 @@ class Team_Member extends Powerpack_Widget {
 								view.addRenderAttribute( socialLinkKey, 'href', elementor.helpers.sanitizeUrl( item.social_link.url ) );
 							}
 
-							var linkLabel = social ? social : '<?php echo esc_js( __( 'Social link', 'powerpack-lite-for-elementor' ) ); ?>';
+							var linkLabel = social ? ucwords( social.replace( /-/g, ' ' ) ) : '<?php echo esc_js( __( 'Social link', 'powerpack-lite-for-elementor' ) ); ?>';
 
 							iconsHTML[ index ] = elementor.helpers.renderIcon( view, item.select_social_icon, { 'aria-hidden': 'true' }, 'i', 'object' );
 						#>
@@ -2283,61 +2408,24 @@ class Team_Member extends Powerpack_Widget {
 
 		<div class="pp-tm-wrapper">
 			<div class="pp-tm">
-				<div class="pp-tm-image"> 
+				<# if ( '' !== settings.image.url || settings.overlay_content != 'none' ) { #>
+				<div class="pp-tm-image">
 					<# member_image(); #>
 
 					<# if ( settings.overlay_content != 'none' ) { #>
 						<div class="pp-tm-overlay-content-wrap">
 							<div class="pp-tm-content">
-								<#
-									if ( settings.member_social_links == 'yes' ) {
-										if ( settings.overlay_content == 'social_icons' ) {
-											member_social_links();
-										} else if ( settings.overlay_content == 'all_content' ) {
-											if ( settings.social_links_position == 'before_desc' ) {
-												member_social_links();
-											}
-										}
-									}
-
-									if ( settings.overlay_content == 'content' || settings.overlay_content == 'all_content' ) {
-										member_description();
-									}
-
-									if ( settings.member_social_links == 'yes' && settings.overlay_content == 'all_content' ) {
-										if ( settings.social_links_position == 'after_desc' ) {
-											member_social_links();
-										}
-									}
-								#>
+								<# render_content_blocks( 'overlay' ); #>
 							</div>
 						</div>
 					<# } #>
 				</div>
+				<# } #>
 				<div class="pp-tm-content pp-tm-content-normal">
 					<#
 						member_name();
 						member_position();
-
-						if ( settings.member_social_links == 'yes' && ( settings.overlay_content == 'none' || settings.overlay_content == 'content' ) ) {
-							if ( settings.overlay_content == 'none' ) {
-								if ( settings.social_links_position == 'before_desc' ) {
-									member_social_links();
-								}
-							} else {
-								member_social_links();
-							}
-						}
-
-						if ( settings.overlay_content == 'none' || settings.overlay_content == 'social_icons' ) {
-							member_description();
-						}
-
-						if ( settings.member_social_links == 'yes' && ( settings.overlay_content == 'none' || settings.overlay_content == 'content' ) ) {
-							if ( settings.social_links_position == 'after_desc' && settings.overlay_content == 'none' ) {
-								member_social_links();
-							}
-						}
+						render_content_blocks( 'normal' );
 					#>
 				</div>
 			</div>

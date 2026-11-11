@@ -17,37 +17,39 @@
 .pp-tm-wrapper {
   position: relative;
 }
-.pp-tm-wrapper .pp-tm-social-links {
+
+.pp-tm .pp-tm-social-links {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.pp-tm-wrapper .pp-tm-social-links li {
+.pp-tm .pp-tm-social-links li {
   list-style: none;
   margin: 0;
   padding: 0;
   vertical-align: top;
 }
-.pp-tm-wrapper .pp-tm-title-divider-wrap {
+.pp-tm .pp-tm-title-divider-wrap {
   font-size: 0;
   line-height: 1;
 }
-.pp-tm-wrapper li,
-.pp-tm-wrapper .pp-tm-social-icon,
-.pp-tm-wrapper .pp-tm-divider {
+.pp-tm li,
+.pp-tm .pp-tm-social-icon,
+.pp-tm .pp-tm-divider {
   display: inline-block;
 }
-.pp-tm-wrapper .pp-tm:hover .pp-tm-overlay-content-wrap,
-.pp-tm-wrapper .pp-tm:focus-within .pp-tm-overlay-content-wrap {
-  opacity: 1;
-  pointer-events: auto;
-}
-.pp-tm-wrapper .pp-tm-image {
+.pp-tm .pp-tm-image {
   display: inline-block;
   position: relative;
 }
-.pp-tm-wrapper .pp-tm-image img {
+.pp-tm .pp-tm-image img {
   display: block;
+}
+.pp-tm:hover .pp-tm-overlay-content-wrap, .pp-tm:focus-within .pp-tm-overlay-content-wrap {
+  opacity: 1;
+}
+.pp-tm:hover .pp-tm-overlay-content-wrap a, .pp-tm:focus-within .pp-tm-overlay-content-wrap a {
+  pointer-events: auto;
 }
 
 .pp-tm-content-normal {

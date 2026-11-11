@@ -1043,7 +1043,7 @@ class WPforms extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors'             => [
-					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]' => 'background: {{VALUE}}',
+					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"]:before, {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]:before' => 'background: {{VALUE}}',
 				],
 				'condition'             => [
 					'custom_radio_checkbox' => 'yes',
@@ -1065,7 +1065,7 @@ class WPforms extends Powerpack_Widget {
 					],
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]' => 'border-width: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"]:before, {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]:before' => 'border-width: {{SIZE}}{{UNIT}}',
 				],
 				'condition'             => [
 					'custom_radio_checkbox' => 'yes',
@@ -1080,7 +1080,7 @@ class WPforms extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors'             => [
-					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]' => 'border-color: {{VALUE}}',
+					'{{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"], {{WRAPPER}} .pp-custom-radio-checkbox input[type="checkbox"]:before, {{WRAPPER}} .pp-custom-radio-checkbox input[type="radio"]:before' => 'border-color: {{VALUE}}',
 				],
 				'condition'             => [
 					'custom_radio_checkbox' => 'yes',

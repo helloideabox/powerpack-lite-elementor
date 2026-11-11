@@ -59,6 +59,10 @@ class Module extends Module_Base {
 	/**
 	 * Register styles.
 	 *
+	 * @since 3.0.0
+	 *
+	 * @access public
+	 *
 	 * @return void
 	 */
 	public function register_styles() {

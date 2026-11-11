@@ -1,7 +1,3 @@
-.pp-progress-bar-layout-grid .pp-progress-bar-container {
-  justify-items: center;
-}
-
 .pp-progress-bar-container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -9,8 +5,7 @@
   width: 100%;
 }
 
-.pp-progress-bar-line .pp-progress-bar-wrapper,
-.pp-progress-bar-dots .pp-progress-bar-wrapper {
+.pp-progress-bar-line .pp-progress-bar-wrapper {
   width: 100%;
 }
 
@@ -25,8 +20,7 @@
   color: var(--pp-label-color, inherit);
 }
 
-.pp-progress-bar-line .pp-progress-count,
-.pp-progress-bar-dots .pp-progress-count {
+.pp-progress-bar-line .pp-progress-count {
   float: inline-end;
 }
 
@@ -48,8 +42,8 @@
   height: 100%;
   background-color: #6EC1E4;
   width: 0;
-  -webkit-transition: width 1s ease;
-  transition: width 1s ease;
+  -webkit-transition: width var(--pp-bar-speed, 1500ms) ease;
+  transition: width var(--pp-bar-speed, 1500ms) ease;
   border-radius: var(--pp-bar-radius, 10px);
 }
 
@@ -122,16 +116,6 @@
   display: block;
 }
 
-.pp-bar-container-label p:first-of-type {
-  margin: 0;
-  float: inline-start;
-}
-
-.pp-bar-container-label p:nth-of-type(2) {
-  margin: 0;
-  float: inline-end;
-}
-
 .pp-bar-indicator-align-left .pp-bar-center-label {
   -webkit-transform: translateX(-100%);
           transform: translateX(-100%);
@@ -169,10 +153,18 @@
   inset-inline-start: 50%;
 }
 
+/*
+ * The label and the indicator are floated apart by class rather than by
+ * `p:first-of-type` / `p:nth-of-type(2)`: which element floated where used to
+ * depend on the indicator being a second <p>, so turning the indicator off
+ * silently reassigned these rules.
+ */
 .pp-bar-center-label {
   position: relative;
   white-space: nowrap;
   color: var(--pp-label-color, inherit);
+  margin: 0;
+  float: inline-start;
 }
 
 .pp-bar-label-arrow {
@@ -202,6 +194,8 @@
 .pp-bar-label-pin {
   -webkit-transform: translateX(50%);
           transform: translateX(50%);
+  margin: 0;
+  float: inline-end;
 }
 
 .pp-progress-bar-vertical {
@@ -216,6 +210,7 @@
       -ms-flex-direction: column;
           flex-direction: column;
   gap: var(--pp-label-spacing, 10px);
+  position: relative;
 }
 .pp-progress-bar-vertical .pp-vertical-bar {
   display: -webkit-box;
@@ -251,7 +246,8 @@
   -webkit-transform: unset !important;
           transform: unset !important;
 }
-.pp-progress-bar-vertical .pp-bar-container-label p:nth-of-type(2) {
+.pp-progress-bar-vertical .pp-bar-label-arrow,
+.pp-progress-bar-vertical .pp-bar-label-pin {
   -webkit-transform: rotate(90deg) !important;
           transform: rotate(90deg) !important;
 }
@@ -262,6 +258,15 @@
   height: var(--pp-circle-size, 200px);
   border-radius: 50%;
   overflow: hidden;
+}
+.pp-bar-circle-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-width: var(--pp-circle-border-width, 10px);
+  border-color: var(--pp-circle-track-color, #e0e0e0);
+  border-radius: 50%;
 }
 
 .pp-bar-circle {
@@ -293,15 +298,6 @@
   -webkit-transform: rotate(180deg);
           transform: rotate(180deg);
   visibility: hidden;
-}
-
-.pp-bar-circle-inner {
-  height: 100%;
-  width: 100%;
-  border-style: solid;
-  border-width: var(--pp-circle-border-width, 10px);
-  border-color: var(--pp-circle-track-color, #e0e0e0);
-  border-radius: 50%;
 }
 
 .pp-progress-bar-circle_half .pp-progress-circle-half {
@@ -357,39 +353,13 @@
 .pp-vertical-bar .pp-progress-fill {
   width: 100%;
   height: 0;
-  -webkit-transition: height 1s ease;
-  transition: height 1s ease;
+  -webkit-transition: height var(--pp-bar-speed, 1500ms) ease;
+  transition: height var(--pp-bar-speed, 1500ms) ease;
   border-radius: var(--pp-bar-radius, 10px);
 }
 
-.pp-progress-dots .pp-progress-fill {
-  background-color: transparent;
-  width: 100%;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  height: auto;
-  -webkit-box-shadow: none;
-          box-shadow: none;
-}
-.pp-progress-dots .pp-progress-segment {
-  position: relative;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: #f5f5f5;
-}
-.pp-progress-dots .segment-inner {
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  height: 100%;
-  background-color: #6ec1e4;
-}
-
 @media (max-width: 768px) {
-  .pp-bar-center-label {
+  .pp-progress-bar-vertical .pp-bar-center-label {
     -webkit-transform: rotate(-90deg) !important;
             transform: rotate(-90deg) !important;
     -webkit-transform-origin: 0;

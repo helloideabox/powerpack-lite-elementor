@@ -288,7 +288,33 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 *	Enhancement: Site Builder - Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers
 *	Enhancement: PowerPack settings - PowerPack now has its own admin menu with Home, Elements, Site Builder and Settings screens, instead of sitting under Elementor
 *	Enhancement: PowerPack settings - Links and buttons follow the admin colour scheme chosen in your profile, with link colours kept readable in every scheme
+*	Enhancement: Elements - The Activate and Deactivate buttons now name the widgets they act on (Used, Unused or Shown), and the WooCommerce categories are listed last
+*	Enhancement: Image Comparison - Holding Shift with the arrow keys now moves the divider in steps of 10%
+*	Enhancement: Info Box Carousel - Added Offset Sides and Offset Width options, so the neighbouring items can peek in at either edge of the carousel, as in Elementor's carousels
+*	Enhancement: Instagram Feed - Images below the first row are now lazy loaded and decoded asynchronously, so a large feed no longer downloads every image before the page settles
+*	Enhancement: Instagram Feed - Caption vertical alignment, horizontal alignment and text alignment can now be set separately for each device
+*	Enhancement: Instagram Feed - When the feed cannot be loaded, the editor now shows the reason Instagram gave, such as an expired access token, instead of only a generic message
+*	Enhancement: Posts - Added Pause on Interaction option for the carousel
+*	Enhancement: Progress Bar - The bar and percentage now render at their real values on the server, so they stay correct without JavaScript, in print and in reader modes
+*	Enhancement: Updated bundled libraries: FullCalendar to v6.1.22 and Chart.js to v4.6.1
 *	Fix: PowerPack settings - The Light and Midnight admin colour schemes used the wrong accent colour
+*	Fix: Elements - Clicking a category in the sidebar highlighted the category above it
+*	Fix: Image Comparison - On RTL sites the divider was placed on the wrong side and moved in the opposite direction of the pointer and the arrow keys
+*	Fix: Instagram Feed - An expired or invalid access token made every uncached page view wait on a blocking request to Instagram that could take up to a minute. Failed lookups are now remembered for five minutes and the request times out after ten seconds
+*	Fix: Instagram Feed - Two widgets using different access tokens shared a single cache entry, so both showed photos from whichever account was loaded first
+*	Fix: Instagram Feed - Dynamic tags set on Instagram Profile URL, Link Title and Caption Length were ignored on the frontend
+*	Fix: Instagram Feed - Removed the Image Resolution option, which had no effect. The Instagram Graph API returns a single image URL per post with no size variants
+*	Fix: Posts - The carousel arrows and dots were announced in English on translated sites
+*	Fix: Posts - With several Posts widgets on one page, Load More could act on the wrong widget
+*	Fix: Progress Bar - Circle and Half Circle did not animate at all when Display Percentage was switched off
+*	Fix: Progress Bar - Speed only changed how fast the percentage counted, leaving the bar itself at a fixed one second
+*	Fix: Progress Bar - The bar replayed its animation every time it was scrolled back into view
+*	Fix: Team Member - Link and Social Link fields on a newly added widget no longer default to "#", which produced links that went nowhere
+*	Fix: Team Member, Team Member Carousel - Icons Gap spacing was applied to the wrong side in RTL layouts
+*	Fix: WPForms - With the modern form style, the Radio & Checkbox Border Width, Border Color and Color options had no effect
+*	Security Fix: Instagram Feed - Image URLs, links and captions received from Instagram are now escaped before they are output
+*	Security Fix: Posts - Protected meta keys can no longer be read by the post date Custom Meta Key option
+*	Security Fix: Progress Bar - Improved code security in the gradient colors
 
 = 3.1.5 - TBA =
 *	Security Fix: Display Conditions - Fixed a security issue

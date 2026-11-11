@@ -822,6 +822,55 @@ class Info_Box_Carousel extends Powerpack_Widget {
 			]
 		);
 
+		// Lets the neighbouring items peek in at the edges, as Elementor's own carousels do.
+		$this->add_control(
+			'offset_sides',
+			[
+				'label'     => esc_html__( 'Offset Sides', 'powerpack-lite-for-elementor' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'none',
+				'options'   => [
+					'none'  => esc_html__( 'None', 'powerpack-lite-for-elementor' ),
+					'both'  => esc_html__( 'Both', 'powerpack-lite-for-elementor' ),
+					'left'  => esc_html__( 'Left', 'powerpack-lite-for-elementor' ),
+					'right' => esc_html__( 'Right', 'powerpack-lite-for-elementor' ),
+				],
+				'condition' => [
+					'layout'          => 'carousel',
+					'carousel_effect' => 'slide',
+					'infinite_loop'   => 'yes',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'offset_width',
+			[
+				'label'      => esc_html__( 'Offset Width', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min' => 0,
+						'max' => 400,
+					],
+				],
+				'default'    => [
+					'size' => 80,
+					'unit' => 'px',
+				],
+				'selectors'  => [
+					'{{WRAPPER}}' => '--pp-swiper-offset-size: {{SIZE}}px;',
+				],
+				'condition'  => [
+					'layout'          => 'carousel',
+					'carousel_effect' => 'slide',
+					'infinite_loop'   => 'yes',
+					'offset_sides!'   => 'none',
+				],
+			]
+		);
+
 		$this->add_control(
 			'centered_slides',
 			[
@@ -2645,6 +2694,11 @@ class Info_Box_Carousel extends Powerpack_Widget {
 			$slider_options['centered_slides'] = 'yes';
 		}
 
+		// Only a looping slide carousel has neighbours on both sides to show.
+		if ( 'slide' === $effect && 'yes' === $settings['infinite_loop'] && ! empty( $settings['offset_sides'] ) && 'none' !== $settings['offset_sides'] ) {
+			$slider_options['offset_sides'] = $settings['offset_sides'];
+		}
+
 		if ( 'yes' === $settings['autoplay'] ) {
 			$autoplay_speed = 999999;
 			$slider_options['autoplay'] = 'yes';
@@ -3180,6 +3234,10 @@ class Info_Box_Carousel extends Powerpack_Widget {
 					loop:            ( 'yes' === settings.infinite_loop ) ? 'yes' : false,
 					centered_slides: ( 'yes' === settings.centered_slides ) ? 'yes' : false,
 					grab_cursor:     ( 'yes' === settings.grab_cursor ) ? 'yes' : false,
+				}
+
+				if ( 'slide' === $effect && 'yes' === settings.infinite_loop && settings.offset_sides && 'none' !== settings.offset_sides ) {
+					sliderOptions.offset_sides = settings.offset_sides;
 				}
 
 				if ( 'yes' === settings.autoplay ) {

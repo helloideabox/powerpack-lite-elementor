@@ -77,9 +77,22 @@
   height: 1em;
 }
 
-.swiper-button-next:focus,
-.swiper-button-prev:focus {
-  outline: 0;
+.swiper-button-next:focus:not(:focus-visible),
+.swiper-button-prev:focus:not(:focus-visible) {
+  outline: none;
+}
+.swiper-button-next:focus-visible,
+.swiper-button-prev:focus-visible {
+  outline: var(--pp-focus-width, 2px) solid var(--pp-focus-color, #1a73e8);
+  outline-offset: 2px;
+  -webkit-box-shadow: 0 0 0 2px #fff;
+          box-shadow: 0 0 0 2px #fff;
+}
+@media (forced-colors: active) {
+  .swiper-button-next:focus-visible,
+  .swiper-button-prev:focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 .swiper-container-wrap {
@@ -146,4 +159,21 @@
 .elementor-element .swiper-container-wrap .pp-slider-arrow.swiper-button-disabled,
 .elementor-element .swiper-container .pp-slider-arrow.swiper-button-disabled {
   opacity: 0.3;
+}
+
+.pp-swiper-slider.pp-swiper-offset-left {
+  -webkit-padding-start: var(--pp-swiper-offset-size, 0);
+          padding-inline-start: var(--pp-swiper-offset-size, 0);
+}
+
+.pp-swiper-slider.pp-swiper-offset-right {
+  -webkit-padding-end: var(--pp-swiper-offset-size, 0);
+          padding-inline-end: var(--pp-swiper-offset-size, 0);
+}
+
+.pp-swiper-slider.pp-swiper-offset-both {
+  -webkit-padding-start: var(--pp-swiper-offset-size, 0);
+          padding-inline-start: var(--pp-swiper-offset-size, 0);
+  -webkit-padding-end: var(--pp-swiper-offset-size, 0);
+          padding-inline-end: var(--pp-swiper-offset-size, 0);
 }

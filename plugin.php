@@ -190,9 +190,10 @@ class PowerpackLitePlugin {
 			true
 		);
 
+		// Shared Swiper carousel handler (PPCarouselBase). Widget scripts that extend it list it as a dependency.
 		wp_register_script(
-			'pp-carousel',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-carousel' . $suffix . '.js',
+			'pp-carousel-base',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-carousel-base' . $suffix . '.js',
 			array(
 				'jquery',
 			),
@@ -201,11 +202,22 @@ class PowerpackLitePlugin {
 		);
 
 		wp_localize_script(
-			'pp-carousel',
-			'ppCarouselScript',
+			'pp-carousel-base',
+			'ppCarouselBaseScript',
 			[
 				'i18n' => PP_Helper::get_carousel_a11y_strings(),
 			]
+		);
+
+		wp_register_script(
+			'pp-carousel',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-carousel' . $suffix . '.js',
+			array(
+				'jquery',
+				'pp-carousel-base',
+			),
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
 		);
 
 		wp_register_script(
@@ -428,7 +440,7 @@ class PowerpackLitePlugin {
 			'fullcalendar',
 			POWERPACK_ELEMENTS_LITE_URL . 'assets/lib/fullcalendar/index.global' . $suffix . '.js',
 			array(),
-			'6.1.19',
+			'6.1.22',
 			true
 		);
 
@@ -539,6 +551,7 @@ class PowerpackLitePlugin {
 			[
 				'jquery',
 				'pp-masonry',
+				'pp-carousel-base',
 			],
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
@@ -553,7 +566,6 @@ class PowerpackLitePlugin {
 				'posts_loaded'  => esc_html__( 'New posts loaded', 'powerpack-lite-for-elementor' ),
 				/* translators: %s: filter name */
 				'filter_status' => esc_html__( 'Showing posts for %s', 'powerpack-lite-for-elementor' ),
-				'i18n'          => PP_Helper::get_carousel_a11y_strings(),
 			]
 		);
 

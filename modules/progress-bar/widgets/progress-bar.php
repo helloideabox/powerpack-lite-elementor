@@ -34,6 +34,7 @@ class Progress_Bar extends Powerpack_Widget {
 	/**
 	 * Retrieve progress bar widget name.
 	 *
+	 * @since 2.8.0
 	 * @access public
 	 *
 	 * @return string Widget name.
@@ -45,6 +46,7 @@ class Progress_Bar extends Powerpack_Widget {
 	/**
 	 * Retrieve progress bar widget title.
 	 *
+	 * @since 2.8.0
 	 * @access public
 	 *
 	 * @return string Widget title.
@@ -56,6 +58,7 @@ class Progress_Bar extends Powerpack_Widget {
 	/**
 	 * Retrieve progress bar widget icon.
 	 *
+	 * @since 2.8.0
 	 * @access public
 	 *
 	 * @return string Widget icon.
@@ -98,6 +101,9 @@ class Progress_Bar extends Powerpack_Widget {
 	 *
 	 * Used to set scripts dependencies required to run the widget.
 	 *
+	 * @since 2.8.0
+	 * @access public
+	 *
 	 * @return array Widget scripts dependencies.
 	 */
 	public function get_script_depends() {
@@ -111,13 +117,14 @@ class Progress_Bar extends Powerpack_Widget {
 	 *
 	 * Used to set styles dependencies required to run the widget.
 	 *
+	 * @since 3.0.0
 	 * @access public
 	 *
 	 * @return array Widget styles dependencies.
 	 */
 	public function get_style_depends() {
 		return [
-			'widget-pp-progress-bar'
+			'widget-pp-progress-bar',
 		];
 	}
 
@@ -185,74 +192,9 @@ class Progress_Bar extends Powerpack_Widget {
 					'vertical'    => esc_html__( 'Vertical Line', 'powerpack-lite-for-elementor' ),
 					'circle'      => esc_html__( 'Circle', 'powerpack-lite-for-elementor' ),
 					'circle_half' => esc_html__( 'Half Circle', 'powerpack-lite-for-elementor' ),
-					//'dots'        => esc_html__( 'Dots', 'powerpack-lite-for-elementor' ),
 				],
 				'default'            => 'line',
 				'frontend_available' => true,
-			]
-		);
-
-		$this->add_responsive_control(
-			'dot_size',
-			[
-				'label'              => esc_html__( 'Dots Size', 'powerpack-lite-for-elementor' ),
-				'type'               => Controls_Manager::SLIDER,
-				'range'              => [
-					'px' => [
-						'min' => 1,
-						'max' => 60,
-					],
-				],
-				'default'            => [
-					'size' => 25,
-					'unit' => 'px',
-				],
-				'render_type'        => 'template',
-				'frontend_available' => true,
-				'selectors'          => [
-					'{{WRAPPER}} .pp-progress-segment' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}',
-				],
-				'condition'          => [
-					'type' => 'dots',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'dot_spacing',
-			[
-				'label'              => esc_html__( 'Spacing', 'powerpack-lite-for-elementor' ),
-				'type'               => Controls_Manager::SLIDER,
-				'range'              => [
-					'px' => [
-						'min' => 1,
-						'max' => 10,
-					],
-				],
-				'default'            => [
-					'size' => 8,
-					'unit' => 'px',
-				],
-				'render_type'        => 'template',
-				'frontend_available' => true,
-				'selectors'          => [
-					'{{WRAPPER}} .pp-progress-segment:not(:first-child):not(:last-child)' => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 ); margin-left: calc( {{SIZE}}{{UNIT}}/2 )',
-					'{{WRAPPER}} .pp-progress-segment:first-child' => 'margin-right: calc( {{SIZE}}{{UNIT}}/2 )',
-					'{{WRAPPER}} .pp-progress-segment:last-child' => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 )',
-				],
-				'condition'          => [
-					'type' => 'dots',
-				],
-			]
-		);
-
-		$this->add_control(
-			'hr',
-			[
-				'type'      => Controls_Manager::DIVIDER,
-				'condition' => [
-					'type' => 'dots',
-				],
 			]
 		);
 
@@ -522,14 +464,14 @@ class Progress_Bar extends Powerpack_Widget {
 		$this->add_control(
 			'percentage_position',
 			[
-				'label'     => esc_html__( 'Percentage Position', 'powerpack-lite-for-elementor' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'before',
-				'options'   => [
+				'label'      => esc_html__( 'Percentage Position', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SELECT,
+				'default'    => 'before',
+				'options'    => [
 					'before' => esc_html__( 'Before', 'powerpack-lite-for-elementor' ),
 					'after'  => esc_html__( 'After', 'powerpack-lite-for-elementor' ),
 				],
-				'conditions'   => [
+				'conditions' => [
 					'relation' => 'and',
 					'terms'    => [
 						[
@@ -681,8 +623,12 @@ class Progress_Bar extends Powerpack_Widget {
 			[
 				'label'              => esc_html__( 'Speed (ms)', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::NUMBER,
+				'min'                => 0,
 				'default'            => 1500,
 				'frontend_available' => true,
+				'selectors'          => [
+					'{{WRAPPER}}' => '--pp-bar-speed: {{VALUE}}ms;',
+				],
 			]
 		);
 
@@ -803,12 +749,24 @@ class Progress_Bar extends Powerpack_Widget {
 		$this->add_control(
 			'circle_border_width',
 			[
-				'label'     => esc_html__( 'Border Width', 'powerpack-lite-for-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'selectors' => [
+				'label'      => esc_html__( 'Border Width', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
+				'range'      => [
+					'px' => [
+						'min'  => 1,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'default'    => [
+					'size' => 10,
+					'unit' => 'px',
+				],
+				'selectors'  => [
 					'{{WRAPPER}}' => '--pp-circle-border-width: {{SIZE}}{{UNIT}};',
 				],
-				'condition' => [
+				'condition'  => [
 					'type' => [ 'circle', 'circle_half' ],
 				],
 			]
@@ -832,19 +790,6 @@ class Progress_Bar extends Powerpack_Widget {
 				'selector'  => '{{WRAPPER}} .pp-progress-line, {{WRAPPER}} .pp-vertical-bar',
 				'condition' => [
 					'type' => [ 'line', 'vertical' ],
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'      => 'dots_bg_color',
-				'types'     => [ 'classic', 'gradient' ],
-				'exclude'   => [ 'image' ],
-				'selector'  => '.pp-progress-dots .pp-progress-segment',
-				'condition' => [
-					'type' => [ 'dots' ],
 				],
 			]
 		);
@@ -921,21 +866,8 @@ class Progress_Bar extends Powerpack_Widget {
 				'exclude'   => [ 'image' ],
 				'selector'  => '{{WRAPPER}} .pp-progress-fill',
 				'condition' => [
-					'type' => [ 'line', 'vertical' ],
+					'type'       => [ 'line', 'vertical' ],
 					'bar_style!' => [ 'gradient', 'rainbow' ],
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'      => 'dots_color',
-				'types'     => [ 'classic', 'gradient' ],
-				'exclude'   => [ 'image' ],
-				'selector'  => '{{WRAPPER}} .pp-progress-dots .segment-inner',
-				'condition' => [
-					'type' => [ 'dots' ],
 				],
 			]
 		);
@@ -991,8 +923,8 @@ class Progress_Bar extends Powerpack_Widget {
 				'selectors'   => [
 					'{{WRAPPER}}' => '--pp-label-spacing: {{SIZE}}{{UNIT}};',
 				],
-				'separator'  => 'after',
-				'condition'  => [
+				'separator'   => 'after',
+				'condition'   => [
 					'labels_type!' => 'multiple',
 					'type'         => [ 'line', 'vertical' ],
 				],
@@ -1143,60 +1075,6 @@ class Progress_Bar extends Powerpack_Widget {
 	}
 
 	/**
-	 * Register prefix/suffix controls in the Style tab.
-	 *
-	 * @since 2.8.0
-	 * @access protected
-	 *
-	 * @return void
-	 */
-	protected function register_style_prefix_suffix_controls() {
-		$this->start_controls_section(
-			'section_suffix',
-			[
-				'label'     => esc_html__( 'Prefix/Suffix', 'powerpack-lite-for-elementor' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'type'        => 'circle_half',
-					'show_suffix' => 'show',
-				],
-			]
-		);
-
-		$this->add_control(
-			'bar_suffix_color',
-			[
-				'label'     => esc_html__( 'Color', 'powerpack-lite-for-elementor' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}}' => '--pp-suffix-color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Typography::get_type(),
-			[
-				'name'     => 'bar_suffix_typography',
-				'selector' => '{{WRAPPER}} .pp-progress-bar-hf-label-left, {{WRAPPER}} .pp-progress-bar-hf-label-right',
-				'exclude'  => [
-					'line_height',
-				],
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Text_Shadow::get_type(),
-			[
-				'name'     => 'bar_suffix_shadow',
-				'selector' => '{{WRAPPER}} .pp-progress-bar-hf-label-left, {{WRAPPER}} .pp-progress-bar-hf-label-right',
-			]
-		);
-
-		$this->end_controls_section();
-	}
-
-	/**
 	 * Register indicator controls in the Style tab.
 	 *
 	 * @since 2.8.0
@@ -1283,6 +1161,84 @@ class Progress_Bar extends Powerpack_Widget {
 	}
 
 	/**
+	 * Register prefix/suffix controls in the Style tab.
+	 *
+	 * @since 2.8.0
+	 * @access protected
+	 *
+	 * @return void
+	 */
+	protected function register_style_prefix_suffix_controls() {
+		$this->start_controls_section(
+			'section_suffix',
+			[
+				'label'     => esc_html__( 'Prefix/Suffix', 'powerpack-lite-for-elementor' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'type'        => 'circle_half',
+					'show_suffix' => 'show',
+				],
+			]
+		);
+
+		$this->add_control(
+			'bar_suffix_color',
+			[
+				'label'     => esc_html__( 'Color', 'powerpack-lite-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}}' => '--pp-suffix-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'bar_suffix_typography',
+				'selector' => '{{WRAPPER}} .pp-progress-bar-hf-label-left, {{WRAPPER}} .pp-progress-bar-hf-label-right',
+				'exclude'  => [
+					'line_height',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Text_Shadow::get_type(),
+			[
+				'name'     => 'bar_suffix_shadow',
+				'selector' => '{{WRAPPER}} .pp-progress-bar-hf-label-left, {{WRAPPER}} .pp-progress-bar-hf-label-right',
+			]
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Bar types the widget knows how to render.
+	 *
+	 * @since x.x.x
+	 */
+	const BAR_TYPES = [ 'line', 'vertical', 'circle', 'circle_half' ];
+
+	/**
+	 * Resolve the bar type, falling back to the default for unknown values.
+	 *
+	 * Documents saved before the unreleased "dots" type was removed can still
+	 * carry it, so anything outside self::BAR_TYPES degrades to a line bar
+	 * rather than rendering no bar at all.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $settings Widget settings.
+	 * @return string One of self::BAR_TYPES.
+	 */
+	protected function get_bar_type( $settings ) {
+		return in_array( $settings['type'], self::BAR_TYPES, true ) ? $settings['type'] : 'line';
+	}
+
+	/**
 	 * Render the progress bar wrapper, label, percentage and inner markup.
 	 *
 	 * @since 2.8.0
@@ -1292,33 +1248,70 @@ class Progress_Bar extends Powerpack_Widget {
 	 */
 	protected function render_progress_bar() {
 		$settings   = $this->get_settings_for_display();
-		$type       = ! empty( $settings['type'] ) ? $settings['type'] : 'line';
+		$type       = $this->get_bar_type( $settings );
 		$title      = ! empty( $settings['bar_label'] ) ? $settings['bar_label'] : '';
 		$percentage = is_numeric( $settings['percentage'] ) ? max( 0, min( 100, (int) $settings['percentage'] ) ) : 0;
 		$style      = ! empty( $settings['bar_style'] ) ? $settings['bar_style'] : 'solid';
 		$show_count = 'yes' === $settings['display_percentage'];
 		$count_pos  = 'after' === $settings['percentage_position'] ? 'after' : 'before';
+		$has_label  = ! Utils::is_empty( $title );
+		$label_id   = 'pp-progress-label-' . $this->get_id();
+
+		// Gathered once and handed to the per-type render methods, so each of
+		// them takes one parameter instead of six.
+		$args = [
+			'settings'   => $settings,
+			'title'      => $title,
+			'label_id'   => $label_id,
+			'percentage' => $percentage,
+			'show_count' => $show_count,
+			'count_pos'  => $count_pos,
+			'has_label'  => $has_label,
+		];
 
 		$bar_setting_key = 'bar_wrapper';
-		$label_id        = 'pp-progress-label-' . $this->get_id();
-		$has_label       = ! Utils::is_empty( $title ) && 'multiple' !== $settings['labels_type'];
 
 		$this->add_render_attribute(
 			$bar_setting_key,
 			[
-				'class'         => 'pp-progress-bar-wrapper',
+				'class'      => 'pp-progress-bar-wrapper',
+				'data-value' => $percentage,
+			]
+		);
+
+		/*
+		 * role="progressbar" goes on the track - the element that actually
+		 * depicts the value - rather than on the wrapper. A progressbar's
+		 * children are presentational, so anything inside it is dropped by
+		 * assistive tech; keeping the label and the percentage outside is what
+		 * lets them be announced at all.
+		 */
+		$this->add_render_attribute(
+			'bar_track',
+			[
 				'role'          => 'progressbar',
 				'aria-valuemin' => '0',
 				'aria-valuemax' => '100',
 				'aria-valuenow' => $percentage,
-				'data-value'    => $percentage,
 			]
 		);
 
-		if ( $has_label ) {
-			$this->add_render_attribute( $bar_setting_key, 'aria-labelledby', $label_id );
+		/*
+		 * aria-labelledby may only point at an id that is actually in the
+		 * document. render_circle_content() prints the label for both circle
+		 * types whatever Labels Type is set to, but for line and vertical it is
+		 * only printed for the single label, so pointing at it under "multiple"
+		 * would leave the reference dangling. Without a label to point at, the
+		 * bar still needs a name of its own, or it is announced as an unnamed
+		 * progressbar.
+		 */
+		$is_circle    = in_array( $type, [ 'circle', 'circle_half' ], true );
+		$label_is_set = $has_label && ( $is_circle || 'single' === $settings['labels_type'] );
+
+		if ( $label_is_set ) {
+			$this->add_render_attribute( 'bar_track', 'aria-labelledby', $label_id );
 		} else {
-			$this->add_render_attribute( $bar_setting_key, 'aria-label', esc_html__( 'Progress', 'powerpack-lite-for-elementor' ) );
+			$this->add_render_attribute( 'bar_track', 'aria-label', esc_html__( 'Progress', 'powerpack-lite-for-elementor' ) );
 		}
 
 		if ( 'striped' === $style ) {
@@ -1335,12 +1328,11 @@ class Progress_Bar extends Powerpack_Widget {
 
 		?>
 		<div <?php $this->print_render_attribute_string( $bar_setting_key ); ?>>
-			<?php if ( 'single' === $settings['labels_type'] && ( ( 'line' === $type || 'dots' === $type ) && ! Utils::is_empty( $title ) ) ) : ?>
-				<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> id="<?php echo esc_attr( $label_id ); ?>" class="pp-progress-label">
-					<?php echo esc_html( $title ); ?>
-				</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-			<?php endif; ?>
 			<?php
+			if ( 'single' === $settings['labels_type'] && 'line' === $type ) {
+				$this->render_label( $args );
+			}
+
 			if (
 				$show_count &&
 				'single' === $settings['labels_type'] &&
@@ -1349,84 +1341,30 @@ class Progress_Bar extends Powerpack_Widget {
 					( 'vertical' === $type && 'before' === $count_pos )
 				)
 			) {
-				?>
-				<div class="pp-progress-count" aria-hidden="true">0%</div>
-				<?php
+				$this->render_count( $args );
 			}
 
-			if ( 'multiple' === $settings['labels_type'] && ( 'line' === $type || 'vertical' === $type || 'dots' === $type ) ) {
-				$this->print_labels();
+			if ( 'multiple' === $settings['labels_type'] && ( 'line' === $type || 'vertical' === $type ) ) {
+				$this->render_labels( $args );
 			}
 
 			switch ( $type ) :
-				case 'line': ?>
-					<div class="pp-progress-line">
-						<div class="pp-progress-fill"></div>
-					</div>
-				<?php break;
+				case 'circle':
+					$this->render_circle_track( $args );
+					break;
 
-				case 'circle': ?>
-					<div class="pp-bar-circle-wrapper">
-						<div class="pp-bar-circle">
-							<div class="pp-progress-fill pp-progress-fill-left"></div>
-							<div class="pp-progress-fill pp-progress-fill-right"></div>
-						</div>
-						<div class="pp-bar-circle-inner"></div>
-						<div class="pp-bar-circle-content">
-							<?php if ( 'yes' === $settings['display_percentage'] ) { ?>
-								<div class="pp-progress-count" aria-hidden="true">0%</div>
-							<?php } ?>
-							<?php if ( ! Utils::is_empty( $title ) ) : ?>
-								<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> id="<?php echo esc_attr( $label_id ); ?>" class="pp-progress-label">
-									<?php echo esc_html( $title ); ?>
-								</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-							<?php endif; ?>
-						</div>
-					</div>
-				<?php break;
+				case 'circle_half':
+					$this->render_half_circle_track( $args );
+					break;
 
-				case 'circle_half': ?>
-					<div class="pp-progress-circle-half">
-						<div class="pp-bar-circle-wrapper">
-							<div class="pp-bar-circle">
-								<div class="pp-progress-fill pp-progress-fill-left"></div>
-							</div>
-							<div class="pp-bar-circle-inner"></div>
-						</div>
-						<div class="pp-bar-circle-content">
-							<?php if ( 'yes' === $settings['display_percentage'] ) { ?>
-								<div class="pp-progress-count" aria-hidden="true">0%</div>
-							<?php } ?>
-							<?php if ( ! Utils::is_empty( $title ) ) : ?>
-								<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> id="<?php echo esc_attr( $label_id ); ?>" class="pp-progress-label">
-									<?php echo esc_html( $title ); ?>
-								</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-							<?php endif; ?>
-						</div>
-					</div>
-					<?php if ( 'show' === $settings['show_suffix'] ) { ?>
-						<div class="pp-progress-bar-hf-labels">
-							<span class="pp-progress-bar-hf-label-left">
-								<?php echo esc_html( $settings['half_circle_prefix'] ); ?>
-							</span>
-							<span class="pp-progress-bar-hf-label-right">
-								<?php echo esc_html( $settings['half_circle_suffix'] ); ?>
-							</span>
-						</div>
-					<?php } ?>
-				<?php break;
+				case 'vertical':
+					$this->render_linear_track( $args, 'pp-vertical-bar', 'height' );
+					break;
 
-				case 'vertical': ?>
-					<div class="pp-vertical-bar">
-						<div class="pp-progress-fill"></div>
-					</div>
-				<?php break;
-
-				case 'dots': ?>
-					<div class="pp-progress-dots">
-						<div class="pp-progress-fill"></div>
-					</div>
-				<?php break;
+				case 'line':
+				default:
+					$this->render_linear_track( $args, 'pp-progress-line', 'width' );
+					break;
 			endswitch;
 
 			if (
@@ -1435,17 +1373,156 @@ class Progress_Bar extends Powerpack_Widget {
 				'single' === $settings['labels_type'] &&
 				'after' === $count_pos
 			) {
-				?>
-				<div class="pp-progress-count" aria-hidden="true">0%</div>
-				<?php
-			} ?>
+				$this->render_count( $args );
+			}
 
-			<?php if ( 'single' === $settings['labels_type'] && 'vertical' === $type && ! Utils::is_empty( $title ) ) : ?>
-				<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> id="<?php echo esc_attr( $label_id ); ?>" class="pp-progress-label">
-					<?php echo esc_html( $title ); ?>
-				</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-			<?php endif; ?>
+			if ( 'single' === $settings['labels_type'] && 'vertical' === $type ) {
+				$this->render_label( $args );
+			}
+			?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Render a line or vertical track and its fill.
+	 *
+	 * Both types differ only in the class they carry and the dimension the fill
+	 * grows along, so they share one method.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array  $args      Render arguments, see render_progress_bar().
+	 * @param string $class     Class for the track element.
+	 * @param string $dimension CSS property the fill grows along, width or height.
+	 * @return void
+	 */
+	protected function render_linear_track( $args, $class, $dimension ) {
+		$this->add_render_attribute( 'bar_track', 'class', $class );
+		?>
+		<div <?php $this->print_render_attribute_string( 'bar_track' ); ?>>
+			<div class="pp-progress-fill" style="<?php echo esc_attr( $dimension ); ?>: <?php echo esc_attr( $args['percentage'] ); ?>%;"></div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the full circle track.
+	 *
+	 * The fill is two half-circles: the left one rotates, and past the halfway
+	 * point the right one is revealed and the clip lifted so the rotation can
+	 * carry on round.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $args Render arguments, see render_progress_bar().
+	 * @return void
+	 */
+	protected function render_circle_track( $args ) {
+		$rotate   = $args['percentage'] * 3.6;
+		$past_180 = $rotate > 180;
+
+		$this->add_render_attribute( 'bar_track', 'class', 'pp-bar-circle' );
+
+		if ( $past_180 ) {
+			$this->add_render_attribute( 'bar_track', 'style', 'clip-path: inset(0);' );
+		}
+		?>
+		<div class="pp-bar-circle-wrapper">
+			<div <?php $this->print_render_attribute_string( 'bar_track' ); ?>>
+				<div class="pp-progress-fill pp-progress-fill-left" style="transform: rotate(<?php echo esc_attr( $rotate ); ?>deg);"></div>
+				<div class="pp-progress-fill pp-progress-fill-right"<?php echo $past_180 ? ' style="visibility: visible;"' : ''; ?>></div>
+			</div>
+			<?php $this->render_circle_content( $args ); ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the half circle track and its prefix/suffix labels.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $args Render arguments, see render_progress_bar().
+	 * @return void
+	 */
+	protected function render_half_circle_track( $args ) {
+		$settings = $args['settings'];
+		$rotate   = $args['percentage'] * 1.8;
+
+		$this->add_render_attribute( 'bar_track', 'class', 'pp-bar-circle' );
+		?>
+		<div class="pp-progress-circle-half">
+			<div class="pp-bar-circle-wrapper">
+				<div <?php $this->print_render_attribute_string( 'bar_track' ); ?>>
+					<div class="pp-progress-fill pp-progress-fill-left" style="transform: rotate(<?php echo esc_attr( $rotate ); ?>deg);"></div>
+				</div>
+			</div>
+			<?php $this->render_circle_content( $args ); ?>
+		</div>
+		<?php
+		if ( 'show' !== $settings['show_suffix'] ) {
+			return;
+		}
+		?>
+		<div class="pp-progress-bar-hf-labels">
+			<span class="pp-progress-bar-hf-label-left">
+				<?php echo esc_html( $settings['half_circle_prefix'] ); ?>
+			</span>
+			<span class="pp-progress-bar-hf-label-right">
+				<?php echo esc_html( $settings['half_circle_suffix'] ); ?>
+			</span>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render the bar label.
+	 *
+	 * The id is what role="progressbar" points its aria-labelledby at, so the
+	 * label has to carry one even though nothing else references it.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $args Render arguments, see render_progress_bar().
+	 * @return void
+	 */
+	protected function render_label( $args ) {
+		if ( ! $args['has_label'] ) {
+			return;
+		}
+
+		$tag = $args['settings']['title_tag'];
+		?>
+		<<?php Utils::print_validated_html_tag( $tag ); ?> class="pp-progress-label" id="<?php echo esc_attr( $args['label_id'] ); ?>">
+			<?php echo esc_html( $args['title'] ); ?>
+		</<?php Utils::print_validated_html_tag( $tag ); ?>>
+		<?php
+	}
+
+	/**
+	 * Render the percentage count.
+	 *
+	 * The real value is printed rather than a hardcoded 0% so the widget still
+	 * reads correctly without JavaScript, in print, and in reader modes. The
+	 * frontend script zeroes it on init before animating back up to it.
+	 *
+	 * Hidden from assistive tech: the track carries aria-valuenow, so the same
+	 * percentage would otherwise be announced twice.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $args Render arguments, see render_progress_bar().
+	 * @return void
+	 */
+	protected function render_count( $args ) {
+		?>
+		<div class="pp-progress-count" aria-hidden="true"><?php echo esc_html( $args['percentage'] ); ?>%</div>
 		<?php
 	}
 
@@ -1456,50 +1533,53 @@ class Progress_Bar extends Powerpack_Widget {
 	 * "after", the label is rendered before the percentage; otherwise the
 	 * percentage is rendered first.
 	 *
+	 * The wrapping element is skipped entirely when there is neither a label nor
+	 * a percentage to put in it, rather than emitting an empty positioned div.
+	 *
 	 * @since 3.0.0
 	 * @access protected
 	 *
-	 * @param array  $settings   Widget settings.
-	 * @param string $title      Bar label text.
-	 * @param bool   $show_count Whether to render the percentage count.
-	 * @param string $count_pos  Position of the percentage relative to the label.
+	 * @param array $args Render arguments, see render_progress_bar().
+	 * @return void
 	 */
-	protected function render_circle_label_and_count( $settings, $title, $show_count, $count_pos ) {
-		$has_label = ! Utils::is_empty( $title );
-
-		if ( 'after' === $count_pos && $has_label ) {
-			?>
-			<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> class="pp-progress-label">
-				<?php echo esc_html( $title ); ?>
-			</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-			<?php
+	protected function render_circle_content( $args ) {
+		if ( ! $args['has_label'] && ! $args['show_count'] ) {
+			return;
 		}
-
-		if ( $show_count ) {
-			?>
-			<div class="pp-progress-count">0%</div>
+		?>
+		<div class="pp-bar-circle-content">
 			<?php
-		}
+			if ( 'after' === $args['count_pos'] ) {
+				$this->render_label( $args );
+			}
 
-		if ( 'after' !== $count_pos && $has_label ) {
+			if ( $args['show_count'] ) {
+				$this->render_count( $args );
+			}
+
+			if ( 'after' !== $args['count_pos'] ) {
+				$this->render_label( $args );
+			}
 			?>
-			<<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?> class="pp-progress-label">
-				<?php echo esc_html( $title ); ?>
-			</<?php Utils::print_validated_html_tag( $settings['title_tag'] ); ?>>
-			<?php
-		}
+		</div>
+		<?php
 	}
 
 	/**
-	 * Print the markup for the multi-label list rendered alongside the bar.
+	 * Render the multi-label list shown alongside the bar.
+	 *
+	 * Prints directly rather than returning a string: escaping now happens at
+	 * each output point, where it can be seen, instead of being buried in a
+	 * builder whose result the caller had to echo raw.
 	 *
 	 * @since 2.8.0
 	 * @access protected
 	 *
+	 * @param array $args Render arguments, see render_progress_bar().
 	 * @return void
 	 */
-	protected function print_labels() {
-		$settings = $this->get_settings_for_display();
+	protected function render_labels( $args ) {
+		$settings = $args['settings'];
 
 		if ( empty( $settings['labels'] ) ) {
 			return;
@@ -1512,31 +1592,31 @@ class Progress_Bar extends Powerpack_Widget {
 		} elseif ( 'line_pin' === $settings['labels_indicator'] ) {
 			$indicator = 'pin';
 		}
+
+		$is_vertical = 'vertical' === $this->get_bar_type( $settings );
 		?>
 		<div class="pp-bar-container-label pp-bar-indicator-<?php echo esc_attr( $indicator ); ?> pp-bar-indicator-align-<?php echo esc_attr( $settings['labels_align'] ); ?>">
 			<?php
-			$direction = is_rtl() ? 'right' : 'left';
-
+			/*
+			 * Emitted without whitespace between the elements: .pp-bar-label
+			 * floats its label and indicator apart, and a stray text node
+			 * between two floats is not free.
+			 */
 			foreach ( $settings['labels'] as $item ) {
 				$number = is_numeric( $item['number'] ) ? max( 0, min( 100, (int) $item['number'] ) ) : 0;
 
-				if ( 'vertical' === $settings['type'] ) {
+				/*
+				 * Logical property rather than an is_rtl() branch: the
+				 * stylesheet positions .pp-bar-label with inset-inline-start,
+				 * and a physical left/right here has to be kept in lockstep
+				 * with the compiled RTL output by hand.
+				 */
+				if ( $is_vertical ) {
 					$direction_style = 'top:' . ( 100 - $number ) . '%;';
 				} else {
-					$direction_style = $direction . ':' . $number . '%;';
+					$direction_style = 'inset-inline-start:' . $number . '%;';
 				}
-
-				echo '<div class="pp-bar-label" style="' . esc_attr( $direction_style ) . '"><p class="pp-bar-center-label">' . esc_html( $item['text'] );
-
-				if ( 'yes' === $settings['display_percentage_labels'] ) {
-					echo ' <span class="pp-bar-label-percentage">' . esc_html( $number . '%' ) . '</span>';
-				}
-
-				echo '</p>';
-
-				$this->print_indicator_markup( $settings['labels_indicator'] );
-
-				echo '</div>';
+				?><div class="pp-bar-label" style="<?php echo esc_attr( $direction_style ); ?>"><p class="pp-bar-center-label"><?php echo esc_html( $item['text'] ); ?><?php if ( 'yes' === $settings['display_percentage_labels'] ) : ?> <span class="pp-bar-label-percentage"><?php echo esc_html( $number ); ?>%</span><?php endif; ?></p><?php $this->render_indicator( $settings['labels_indicator'] ); ?></div><?php
 			}
 			?>
 		</div>
@@ -1544,7 +1624,11 @@ class Progress_Bar extends Powerpack_Widget {
 	}
 
 	/**
-	 * Print the markup for the label indicator.
+	 * Render the label indicator.
+	 *
+	 * The pin and the arrow are drawn entirely in CSS and carry no text, so
+	 * they are decorative spans hidden from assistive tech rather than the
+	 * empty paragraphs they used to be.
 	 *
 	 * @since 2.8.0
 	 * @access private
@@ -1552,13 +1636,13 @@ class Progress_Bar extends Powerpack_Widget {
 	 * @param string $indicator The type of label indicator.
 	 * @return void
 	 */
-	private function print_indicator_markup( $indicator ) {
+	private function render_indicator( $indicator ) {
 		switch ( $indicator ) {
 			case 'arrow':
-				echo '<p class="pp-bar-label-arrow"></p>';
+				echo '<span class="pp-bar-label-arrow" aria-hidden="true"></span>';
 				break;
 			case 'line_pin':
-				echo '<p class="pp-bar-label-pin"></p>';
+				echo '<span class="pp-bar-label-pin" aria-hidden="true"></span>';
 				break;
 		}
 	}
@@ -1574,9 +1658,9 @@ class Progress_Bar extends Powerpack_Widget {
 	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$type     = ( $settings['type'] ) ?? 'line';
+		$type     = $this->get_bar_type( $settings );
 
-		$this->add_render_attribute( 'container', 'class', [ 'pp-progress-bar-container', 'pp-progress-bar-' . esc_attr( $type ) ] );
+		$this->add_render_attribute( 'container', 'class', [ 'pp-progress-bar-container', 'pp-progress-bar-' . $type ] );
 
 		?>
 		<div <?php $this->print_render_attribute_string( 'container' ); ?>>

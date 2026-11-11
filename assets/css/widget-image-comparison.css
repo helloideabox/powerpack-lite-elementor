@@ -1,8 +1,12 @@
 .pp-image-comparison {
+  --pp-ic-position: 50%;
   position: relative;
   overflow: hidden;
 }
-.pp-image-comparison * {
+
+.pp-before-image,
+.pp-after-image,
+.pp-comparison-handle {
   -webkit-user-select: none;
      -moz-user-select: none;
       -ms-user-select: none;
@@ -49,46 +53,35 @@
   top: 0;
 }
 
-.pp-image-comparison-horizontal .pp-comparison-handle {
-  -webkit-margin-start: -21px;
-          margin-inline-start: -21px;
-  margin-top: -21px;
-}
-
-.pp-image-comparison-vertical .pp-comparison-divider {
-  margin-top: -21px;
-  top: 50%;
-  inset-inline-start: auto;
-  width: 100%;
-  height: auto;
-}
-
 .pp-comparison-handle {
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
-  cursor: pointer;
-  -ms-touch-action: none;
-      touch-action: none;
-  z-index: 40;
+  margin-top: -21px;
+  -webkit-margin-start: -21px;
+          margin-inline-start: -21px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 6px;
+  width: 42px;
+  height: 42px;
   border: 2px solid #FFF;
   border-radius: 100%;
   -webkit-box-shadow: 0 0 12px rgba(51, 51, 51, 0.5);
           box-shadow: 0 0 12px rgba(51, 51, 51, 0.5);
   color: #FFF;
   fill: #FFF;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  width: 42px;
-  height: 42px;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 6px;
+  cursor: pointer;
+  -ms-touch-action: none;
+      touch-action: none;
+  z-index: 40;
 }
 .pp-comparison-handle svg {
   fill: currentcolor;
@@ -110,11 +103,29 @@
   }
 }
 
+.pp-image-comparison-horizontal .pp-after-image {
+  inset-inline-start: var(--pp-ic-position);
+}
+
+.pp-image-comparison-horizontal .pp-after-image img {
+  inset-inline-end: var(--pp-ic-position);
+}
+
+.pp-image-comparison-horizontal .pp-comparison-handle {
+  inset-inline-start: var(--pp-ic-position);
+}
+
+.pp-image-comparison-vertical .pp-after-image {
+  top: var(--pp-ic-position);
+}
+
 .pp-image-comparison-vertical .pp-after-image img {
   top: auto;
+  bottom: var(--pp-ic-position);
 }
 
 .pp-image-comparison-vertical .pp-comparison-handle {
+  top: var(--pp-ic-position);
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
       -ms-flex-direction: column;

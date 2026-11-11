@@ -72,6 +72,16 @@ class Image_Comparison extends Powerpack_Widget {
 		return parent::get_widget_keywords( 'Image_Comparison' );
 	}
 
+	/**
+	 * Whether the widget renders dynamic content.
+	 *
+	 * The output depends only on the widget's own settings, so Elementor is
+	 * free to cache the rendered markup.
+	 *
+	 * @access protected
+	 *
+	 * @return bool Always false.
+	 */
 	protected function is_dynamic_content(): bool {
 		return false;
 	}
@@ -105,6 +115,13 @@ class Image_Comparison extends Powerpack_Widget {
 		return [ 'widget-pp-image-comparison' ];
 	}
 
+	/**
+	 * Whether the widget output should be wrapped in Elementor's inner wrapper.
+	 *
+	 * @access public
+	 *
+	 * @return bool True unless Elementor's optimized markup feature is active.
+	 */
 	public function has_widget_inner_wrapper(): bool {
 		return ! PP_Helper::is_feature_active( 'e_optimized_markup' );
 	}
@@ -134,6 +151,13 @@ class Image_Comparison extends Powerpack_Widget {
 	/*	CONTENT TAB
 	/*-----------------------------------------------------------------------------------*/
 
+	/**
+	 * Register controls for the Before Image section.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_content_before_image_controls() {
 		/**
 		 * Content Tab: Before Image
@@ -183,6 +207,13 @@ class Image_Comparison extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Register controls for the After Image section.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_content_after_image_controls() {
 		/**
 		 * Content Tab: After Image
@@ -232,6 +263,13 @@ class Image_Comparison extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Register controls for the Settings section.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_content_settings_controls() {
 		/**
 		 * Content Tab: Settings
@@ -305,6 +343,13 @@ class Image_Comparison extends Powerpack_Widget {
 	/*	STYLE TAB
 	/*-----------------------------------------------------------------------------------*/
 
+	/**
+	 * Register style controls for the overlay.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_style_overlay_controls() {
 		/**
 		 * Style Tab: Overlay
@@ -371,6 +416,13 @@ class Image_Comparison extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Register style controls for the drag handle.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_style_handle_controls() {
 		/**
 		 * Style Tab: Handle
@@ -455,9 +507,9 @@ class Image_Comparison extends Powerpack_Widget {
 					],
 				],
 				'selectors'         => [
-					'{{WRAPPER}} .pp-image-comparison .pp-comparison-handle' => 'width: {{SIZE}}{{UNIT}}; margin-left: calc(-{{SIZE}}{{UNIT}} / 2);',
-					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:before' => 'margin-right: calc({{SIZE}}{{UNIT}} / 2);',
-					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:after' => 'margin-left: calc({{SIZE}}{{UNIT}} / 2);',
+					'{{WRAPPER}} .pp-image-comparison .pp-comparison-handle' => 'width: {{SIZE}}{{UNIT}}; margin-inline-start: calc(-{{SIZE}}{{UNIT}} / 2);',
+					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:before' => 'margin-inline-end: calc({{SIZE}}{{UNIT}} / 2);',
+					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:after' => 'margin-inline-start: calc({{SIZE}}{{UNIT}} / 2);',
 				],
 			]
 		);
@@ -600,6 +652,13 @@ class Image_Comparison extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Register style controls for the divider.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_style_divider_controls() {
 		/**
 		 * Style Tab: Divider
@@ -647,7 +706,7 @@ class Image_Comparison extends Powerpack_Widget {
 					'unit' => 'px',
 				],
 				'selectors'         => [
-					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-handle:before, {{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-handle:after' => 'margin-left: calc(-{{SIZE}}{{UNIT}} / 2); width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-handle:before, {{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-handle:after' => 'margin-inline-start: calc(-{{SIZE}}{{UNIT}} / 2); width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:before, {{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-handle:after' => 'margin-top: calc(-{{SIZE}}{{UNIT}} / 2); height: {{SIZE}}{{UNIT}};',
 				],
 			]
@@ -656,6 +715,13 @@ class Image_Comparison extends Powerpack_Widget {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Register style controls for the before and after labels.
+	 *
+	 * @access protected
+	 *
+	 * @return void
+	 */
 	protected function register_style_label_controls() {
 		/**
 		 * Style Tab: Label
@@ -753,13 +819,13 @@ class Image_Comparison extends Powerpack_Widget {
 				],
 				'selectors'         => [
 					'{{WRAPPER}}.pp-ic-label-horizontal-top .pp-image-comparison-horizontal .pp-comparison-label span' => 'margin-top: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-label-before' => 'left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-label-after' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-label-before' => 'inset-inline-start: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-image-comparison-horizontal .pp-comparison-label-after' => 'inset-inline-end: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.pp-ic-label-horizontal-bottom .pp-image-comparison-horizontal .pp-comparison-label span' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-label-before' => 'top: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .pp-image-comparison-vertical .pp-comparison-label-after' => 'bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-ic-label-vertical-left .pp-image-comparison-vertical .pp-comparison-label span' => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-ic-label-vertical-right .pp-image-comparison-vertical .pp-comparison-label span' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-ic-label-vertical-left .pp-image-comparison-vertical .pp-comparison-label span' => 'margin-inline-start: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-ic-label-vertical-right .pp-image-comparison-vertical .pp-comparison-label span' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1089,14 +1155,15 @@ class Image_Comparison extends Powerpack_Widget {
 		$visible_ratio = ! empty( $settings['visible_ratio']['size'] ) ? $settings['visible_ratio']['size'] : '0.5';
 
 		$is_vertical   = 'vertical' === $orientation;
-		$ratio_percent = max( 0, min( 100, round( (float) $visible_ratio * 100 ) ) );
+
+		// Divider offset from the inline start (horizontal) or the top (vertical), as a percentage.
+		$position      = round( max( 0, min( 100, (float) $visible_ratio * 100 ) ), 2 );
+		$ratio_percent = (int) round( $position );
 
 		$widget_options = [
-			'visible_ratio'      => $visible_ratio,
-			'orientation'        => $orientation,
-			'slider_on_hover'    => ( 'mouse_move' === $move_slider ),
-			'slider_with_handle' => ( 'drag' === $move_slider ),
-			'slider_with_click'  => ( 'mouse_click' === $move_slider ),
+			'visible_ratio'   => $visible_ratio,
+			'orientation'     => $orientation,
+			'slider_on_hover' => ( 'mouse_move' === $move_slider ),
 		];
 
 		// The labels are the only thing that says which image is which, so they name the
@@ -1123,6 +1190,8 @@ class Image_Comparison extends Powerpack_Widget {
 				'data-settings' => wp_json_encode( $widget_options ),
 				'role'          => 'group',
 				'aria-label'    => $this->get_title(),
+				// Rendered server-side so the divider is already in place before the handler runs.
+				'style'         => '--pp-ic-position:' . $position . '%;',
 			]
 		);
 
@@ -1167,18 +1236,17 @@ class Image_Comparison extends Powerpack_Widget {
 	protected function content_template() {
 		?>
 		<#
-			var visible_ratio       = ( settings.visible_ratio.size != '' ) ? settings.visible_ratio.size : '0.5';
-			var slider_on_hover     = ( settings.move_slider == 'mouse_move' ) ? true : false;
-			var slider_with_handle  = ( settings.move_slider == 'drag' ) ? true : false;
-			var slider_with_click   = ( settings.move_slider == 'mouse_click' ) ? true : false;
+			var visible_ratio   = ( settings.visible_ratio.size != '' ) ? settings.visible_ratio.size : '0.5';
+			var slider_on_hover = ( settings.move_slider == 'mouse_move' ) ? true : false;
+			var position        = Math.max( 0, Math.min( 100, parseFloat( visible_ratio ) * 100 ) );
 
 			var is_vertical  = ( 'vertical' === settings.orientation );
 			var before_name  = settings.before_label ? settings.before_label : '<?php echo esc_js( __( 'Before', 'powerpack-lite-for-elementor' ) ); ?>';
 			var after_name   = settings.after_label ? settings.after_label : '<?php echo esc_js( __( 'After', 'powerpack-lite-for-elementor' ) ); ?>';
-			var ratio_pct    = Math.round( Math.max( 0, Math.min( 1, parseFloat( visible_ratio ) || 0 ) ) * 100 );
+			var ratio_pct    = Math.round( position );
 			var value_text   = '<?php echo esc_js( __( '{name} {percent}% visible', 'powerpack-lite-for-elementor' ) ); ?>'.replace( '{name}', before_name );
 		#>
-		<div class="pp-image-comparison pp-image-comparison-{{ settings.orientation }}" role="group" aria-label="<?php echo esc_attr( $this->get_title() ); ?>" data-settings='{ "visible_ratio":{{ visible_ratio }},"orientation":"{{ settings.orientation }}","before_label":"{{ settings.before_label }}","after_label":"{{ settings.after_label }}","slider_on_hover":{{ slider_on_hover }},"slider_with_handle":{{ slider_with_handle }},"slider_with_click":{{ slider_with_click }} }'>
+		<div class="pp-image-comparison pp-image-comparison-{{ settings.orientation }}" role="group" aria-label="<?php echo esc_attr( $this->get_title() ); ?>" style="--pp-ic-position:{{ position }}%;" data-settings='{ "visible_ratio":{{ visible_ratio }},"orientation":"{{ settings.orientation }}","slider_on_hover":{{ slider_on_hover }} }'>
 			<# if ( settings.before_image.url != '' ) { #>
 				<div class="pp-before-image">
 					<#
@@ -1216,11 +1284,10 @@ class Image_Comparison extends Powerpack_Widget {
 				if ( settings.handle_icon.value ) {
 					if ( 'horizontal' === settings.orientation ) {
 						var after_icon = settings.handle_icon.value;
-						var before_icon = after_icon.replace('right', 'left');
+						var before_icon = after_icon.replace( 'right', 'left' );
 					} else {
-						var afterIcon = settings.handle_icon.value;
-						var after_icon = afterIcon.replace('right', 'down');
-						var before_icon = afterIcon.replace('right', 'up');
+						var after_icon = settings.handle_icon.value.replace( 'right', 'down' );
+						var before_icon = settings.handle_icon.value.replace( 'right', 'up' );
 					}
 					#>
 					<i class="{{ before_icon }}"></i>

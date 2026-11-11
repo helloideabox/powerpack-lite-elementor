@@ -2000,7 +2000,7 @@ class Team_Member_Carousel extends Powerpack_Widget {
 					'unit' => 'px',
 				),
 				'selectors'      => array(
-					'{{WRAPPER}} .pp-tm-social-links li:not(:last-child)' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-tm-social-links li:not(:last-child)' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);

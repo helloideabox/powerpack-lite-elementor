@@ -287,6 +287,23 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 		);
 
 		$this->add_control(
+			'pause_on_interaction',
+			[
+				'label'        => esc_html__( 'Pause on Interaction', 'powerpack-lite-for-elementor' ),
+				'description'  => esc_html__( 'Disables autoplay completely on first interaction with the carousel.', 'powerpack-lite-for-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => '',
+				'label_on'     => esc_html__( 'Yes', 'powerpack-lite-for-elementor' ),
+				'label_off'    => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
+				'return_value' => 'yes',
+				'condition'    => [
+					$this->get_control_id( 'layout' )   => 'carousel',
+					$this->get_control_id( 'autoplay' ) => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
 			'infinite_loop',
 			array(
 				'label'              => esc_html__( 'Infinite Loop', 'powerpack-lite-for-elementor' ),
@@ -1076,7 +1093,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			'date_meta_key',
 			array(
 				'label'       => esc_html__( 'Custom Meta Key', 'powerpack-lite-for-elementor' ),
-				'description' => esc_html__( 'Display the post date stored in custom meta key.', 'powerpack-lite-for-elementor' ),
+				'description' => esc_html__( 'Display the post date stored in custom meta key. Protected keys, such as those starting with an underscore, are not available.', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => false,
 				'default'     => '',
@@ -4301,8 +4318,14 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 		} elseif ( 'key' === $date_type ) {
 			$date_meta_key = $this->get_instance_value( 'date_meta_key' );
 
-			if ( $date_meta_key ) {
-				$date = get_post_meta( get_the_ID(), $date_meta_key, 'true' );
+			/*
+			 * Protected keys, meaning the leading-underscore convention plus
+			 * anything a plugin has registered as protected, hold internal state
+			 * that was never meant for the front end, so they are not readable
+			 * from here.
+			 */
+			if ( $date_meta_key && ! is_protected_meta( $date_meta_key, 'post' ) ) {
+				$date = get_post_meta( get_the_ID(), $date_meta_key, true );
 			}
 
 			if ( $date ) {
@@ -5484,9 +5507,18 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 
 			$autoplay_speed = ( $autoplay_speed ) ? $autoplay_speed : 999999;
 
-			$slider_options['autoplay_speed'] = $autoplay_speed;
-			$slider_options['pause_on_hover'] = ( 'yes' === $pause_on_hover ) ? 'yes' : '';
+			$slider_options['autoplay_speed']       = $autoplay_speed;
+			$slider_options['pause_on_hover']       = ( 'yes' === $pause_on_hover ) ? 'yes' : '';
+			$slider_options['pause_on_interaction'] = ( 'yes' === $this->get_instance_value( 'pause_on_interaction' ) );
 		}
+
+		/*
+		 * Swiper 8 registers its a11y module with enabled:true, so without this flag the
+		 * arrows, dots and slides are named in Swiper's own hardcoded English. The flag
+		 * swaps in PP_Helper::get_carousel_a11y_strings() and brings the keyboard module
+		 * with it.
+		 */
+		$slider_options['a11y'] = 'yes';
 
 		if ( 'yes' === $dots ) {
 			$slider_options['pagination'] = 'bullets';

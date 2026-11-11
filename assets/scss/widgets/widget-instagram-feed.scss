@@ -51,6 +51,7 @@
     .pp-feed-item {
         float: inline-start;
         position: relative;
+        margin: 0;
 
         img {
             filter: none;
@@ -62,13 +63,6 @@
             img {
                 filter: none;
             }
-        }
-    }
-
-    &-gallery {
-
-        .pp-feed-item {
-            width: 20%;
         }
     }
 
@@ -99,7 +93,7 @@
         text-align: center;
     }
 
-    .pp-feed-item-inner {
+    .pp-if-img {
         display: block;
         position: relative;
     }
@@ -147,44 +141,22 @@
         }
     }
 
-    .swiper-container {
-
-        .swiper-slide {
-
-            img {
-                width: 100%;
-            }
-        }
-    }
-}
-
-.pp-insta-icons {
-	display: flex;
 }
 
 .pp-instafeed {
 	position: relative;
 }
 
-.pp-if-icon {
-	margin-inline-end: 5px;
-}
-
 .pp-if-square-images {
 
-	.pp-feed-item-inner {
-		position: relative;
-		padding-bottom: 100%;
-		width: 100%;
+	.pp-feed-item {
+		aspect-ratio: 1;
 	}
 
 	.pp-if-img {
-    	overflow: hidden;
+		overflow: hidden;
 		position: absolute;
-		width: 100%;
-		height: 100%;
-		inset-inline-start: 0;
-		top: 0;
+		inset: 0;
 	}
 
 	img {
@@ -192,64 +164,6 @@
 		height: 100%;
 		object-fit: cover;
 	}
-}
-
-.pp-load-more-button {
-    cursor: pointer;
-
-    &[disabled='disabled'] {
-        display: none;
-    }
-}
-
-.pp-button-loading {
-
-    .pp-button-loader {
-        display: inline-block;
-        width: 22px;
-        height: 22px;
-        vertical-align: middle;
-        margin-inline-end: 8px;
-
-        &::after {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 3px solid #fff;
-            border-color: #fff transparent #fff transparent;
-            animation: pp-dual-ring 1.2s linear infinite;
-        }
-    }
-
-    @keyframes pp-dual-ring {
-
-      0% {
-        transform: rotate(0deg);
-      }
-
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-}
-
-/* Warning for Empty Instagram Feed */
-.pp-instagram-warning {
-    padding: 20px;
-    border: 1px solid #eee;
-    border-radius: 3px;
-    box-shadow: 0 0 12px -5px #c0c0c0;
-    
-    &::before {
-        content: '\f071';
-        font-family: 'Font Awesome 5 Free', sans-serif;
-        font-weight: 900;
-        margin-inline-end: 10px;
-        font-size: 20px;
-        color: #e14e4e;
-    }
 }
 
 .elementor-widget-pp-instafeed {

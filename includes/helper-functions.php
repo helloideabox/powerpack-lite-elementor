@@ -402,8 +402,7 @@ function powerpack_elements_lite_get_elementor() {
 function powerpack_elements_lite_header_enabled() {
 	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$header );
 
-	// The same filter as PowerPack Pro, so code that hooks it keeps working either way.
-	return apply_filters( pp_header_enabled, $status );
+	return apply_filters( 'powerpack_elements_lite_header_enabled', $status );
 }
 
 /**
@@ -415,5 +414,5 @@ function powerpack_elements_lite_header_enabled() {
 function powerpack_elements_lite_footer_enabled() {
 	$status = ! empty( \PowerpackElementsLite\Classes\PP_Header_Footer::$footer );
 
-	return apply_filters( pp_footer_enabled, $status );
+	return apply_filters( 'powerpack_elements_lite_footer_enabled', $status );
 }
