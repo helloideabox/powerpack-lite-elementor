@@ -1,3 +1,20 @@
+== 3.2.1 ==
+Release date: November 16, 2026
+Important: On RTL sites, after updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Price Menu Background Color fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
+
+* Enhancement: RTL - Every widget now uses one stylesheet for both left-to-right and right-to-left sites instead of a separate RTL copy, so the plugin ships 47 fewer stylesheets and RTL layouts can no longer drift out of sync with LTR
+* Fix: Advanced Accordion - After a panel set to Active as Default was closed, it still showed the open toggle icon
+* Fix: Advanced Accordion - The Angle Double Up and Angle Double Down icons were missing from the recommended toggle icons
+* Fix: Info Box - Hover animations on an image (such as Grow) now run inside the image frame, giving a cropped zoom, instead of enlarging the whole frame over the content around it
+* Fix: Info Box - With Link Type set to Box and Show Button on, the button's Icon Size and Icon Margin options were hidden and their saved values had no effect, so the button icon dropped back to its default size
+* Fix: Countdown Timer - The timer could fail to show, mostly when the widget was first added in the Elementor editor, if another active plugin used the same countdown library
+* Fix: Countdown Timer - On RTL sites, the Right Side of Digit and Left Side of Digit label positions placed the label on the opposite side, with no spacing between label and digit
+* Fix: Price Menu - On RTL sites, the Background Color of the PowerPack style price triangle had no effect
+* Fix: Divider - On RTL sites, the vertical divider was drawn with two borders, so it looked thicker than the Weight setting
+* Fix: Flipbox - On RTL sites, the card flipped in the opposite direction to the one selected
+* Fix: Hotspots - On RTL sites, the tooltip Slide animation did not play
+* Security Fix: Countdown Timer - Improved code security in the unit labels, expiry message and redirect link
+
 == 3.2.0 ==
 Release date: November 12, 2026
 * New: Site Builder - Build headers and footers with Elementor and choose where each one shows, from the new Site Builder screen in the PowerPack menu
