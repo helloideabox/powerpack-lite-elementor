@@ -1473,7 +1473,7 @@ class Countdown extends Powerpack_Widget {
 	 * Commas are dropped too: the labels are joined into a comma-separated
 	 * list that the frontend splits again.
 	 *
-	 * @since x.x.x
+	 * @since 3.2.1
 	 *
 	 * @param string $label Label text from the widget settings.
 	 * @return string
