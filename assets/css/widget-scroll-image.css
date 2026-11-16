@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-media-overlay {
   position: absolute;
   top: 0;
@@ -91,8 +99,8 @@
   inset-inline-start: 50%;
   text-align: center;
   z-index: 5;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+          transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
 }
 
 .pp-container-scroll-instant .pp-image-scroll-image img {
@@ -200,8 +208,8 @@
             transform: translateX(0);
   }
   100% {
-    -webkit-transform: translateX(5px);
-            transform: translateX(5px);
+    -webkit-transform: translateX(calc(5px * var(--pp-direction, 1)));
+            transform: translateX(calc(5px * var(--pp-direction, 1)));
   }
 }
 @keyframes pp-scroll-horizontal {
@@ -210,8 +218,8 @@
             transform: translateX(0);
   }
   100% {
-    -webkit-transform: translateX(5px);
-            transform: translateX(5px);
+    -webkit-transform: translateX(calc(5px * var(--pp-direction, 1)));
+            transform: translateX(calc(5px * var(--pp-direction, 1)));
   }
 }
 @media (prefers-reduced-motion: reduce) {

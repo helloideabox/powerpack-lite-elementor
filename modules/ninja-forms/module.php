@@ -67,7 +67,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-ninja-forms',
-			$this->get_css_assets_url( 'widget-ninja-forms', null, true, true ),
+			$this->get_css_assets_url( 'widget-ninja-forms', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

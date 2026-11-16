@@ -9,11 +9,9 @@ namespace PowerpackElementsLite\Modules\AdvancedAccordion\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
-use PowerpackElementsLite\Classes\PP_Config;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
-use Elementor\Control_Media;
 use Elementor\Utils;
 use Elementor\Icons_Manager;
 use Elementor\Repeater;
@@ -82,14 +80,18 @@ class Advanced_Accordion extends Powerpack_Widget {
 	/**
 	 * Whether the widget produces dynamic content.
 	 *
-	 * Used by Elementor to decide whether the widget should bypass page cache.
+	 * Used by Elementor to decide whether the widget output may be stored in the
+	 * element cache. Panels can render a saved section, widget or page template,
+	 * which are not dynamic tags, so Elementor cannot detect them on its own; a
+	 * cached copy would hide later edits to that template and freeze any dynamic
+	 * output inside it.
 	 *
 	 * @access protected
 	 *
 	 * @return bool
 	 */
 	protected function is_dynamic_content(): bool {
-		return false;
+		return true;
 	}
 
 	/**
@@ -161,6 +163,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register accordion content controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -405,6 +409,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 	/**
 	 * Register toggle icon content controls
 	 *
+	 * @access protected
+	 *
 	 * @return void
 	 */
 	protected function register_content_toggle_icon_controls() {
@@ -452,8 +458,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 						'angle-up',
 						'angle-down',
 						'angle-right',
-						'angle-dowble-up',
-						'angle-dowble-down',
+						'angle-double-up',
+						'angle-double-down',
 						'caret-up',
 						'caret-down',
 						'caret-square-up',
@@ -493,8 +499,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 						'chevron-down',
 						'angle-up',
 						'angle-down',
-						'angle-dowble-up',
-						'angle-dowble-down',
+						'angle-double-up',
+						'angle-double-down',
 						'caret-up',
 						'caret-down',
 						'caret-square-up',
@@ -515,6 +521,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register settings content controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -548,6 +556,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'label'                 => esc_html__( 'Toggle Speed (ms)', 'powerpack-lite-for-elementor' ),
 				'type'                  => Controls_Manager::NUMBER,
 				'label_block'           => false,
+				'min'                   => 0,
 				'default'               => 300,
 				'frontend_available'    => true,
 			]
@@ -592,6 +601,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register items style controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -798,6 +809,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register title style controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -1058,7 +1071,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 					],
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-tab-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-tab-icon' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1068,6 +1081,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register content style controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -1133,6 +1148,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 	/**
 	 * Register toggle icon style controls
+	 *
+	 * @access protected
 	 *
 	 * @return void
 	 */
@@ -1209,8 +1226,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 				],
 				'size_units' => [ 'px', 'em', 'rem', 'vw', 'custom' ],
 				'selectors'  => [
-					'{{WRAPPER}} .pp-toggle-icon-align-left .pp-accordion-toggle-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-toggle-icon-align-right .pp-accordion-toggle-icon' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-toggle-icon-align-left .pp-accordion-toggle-icon' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-toggle-icon-align-right .pp-accordion-toggle-icon' => 'margin-inline-start: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1234,9 +1251,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-				'condition'  => [
-					'toggle_icon_show' => 'yes',
 				],
 			]
 		);
@@ -1263,9 +1277,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-toggle-icon svg' => 'fill: {{VALUE}};',
 				],
-				'condition' => [
-					'toggle_icon_show' => 'yes',
-				],
 			]
 		);
 
@@ -1277,9 +1288,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'default'               => '',
 				'selectors' => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'background-color: {{VALUE}};',
-				],
-				'condition' => [
-					'toggle_icon_show' => 'yes',
 				],
 			]
 		);
@@ -1336,9 +1344,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon svg' => 'fill: {{VALUE}};',
 				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
-				],
 			]
 		);
 
@@ -1351,9 +1356,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'selectors' => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'background-color: {{VALUE}};',
 				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
-				],
 			]
 		);
 
@@ -1365,9 +1367,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'default'               => '',
 				'selectors' => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'border-color: {{VALUE}};',
-				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
 				],
 			]
 		);
@@ -1394,9 +1393,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title.pp-accordion-tab-active .pp-accordion-toggle-icon' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title.pp-accordion-tab-active .pp-accordion-toggle-icon svg' => 'fill: {{VALUE}};',
 				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
-				],
 			]
 		);
 
@@ -1409,9 +1405,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'selectors' => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title.pp-accordion-tab-active .pp-accordion-toggle-icon' => 'background-color: {{VALUE}};',
 				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
-				],
 			]
 		);
 
@@ -1423,9 +1416,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'default'               => '',
 				'selectors' => [
 					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title.pp-accordion-tab-active .pp-accordion-toggle-icon' => 'border-color: {{VALUE}};',
-				],
-				'condition'             => [
-					'toggle_icon_show' => 'yes',
 				],
 			]
 		);
@@ -1452,7 +1442,6 @@ class Advanced_Accordion extends Powerpack_Widget {
 	 *                referenced template/section/widget is not published.
 	 */
 	protected function get_accordion_content( $tab ) {
-		$settings     = $this->get_settings_for_display();
 		$content_type = $tab['content_type'];
 		$output       = '';
 
@@ -1462,25 +1451,12 @@ class Advanced_Accordion extends Powerpack_Widget {
 				break;
 
 			case 'image':
-				$image_id  = isset( $tab['image']['id'] ) ? $tab['image']['id'] : 0;
-				$image_url = Group_Control_Image_Size::get_attachment_image_src( $image_id, 'image', $tab );
-
-				if ( ! $image_url ) {
-					$image_url = isset( $tab['image']['url'] ) ? $tab['image']['url'] : '';
-				}
-
-				$image_html = '<div class="pp-accordion-preview-image">';
-
-				$image_html .= '<img src="' . esc_url( $image_url ) . '" alt="' . esc_attr( Control_Media::get_image_alt( $tab['image'] ) ) . '">';
-
-				$image_html .= '</div>';
-
-				$output = $image_html;
+				$output = '<div class="pp-accordion-preview-image">' . Group_Control_Image_Size::get_attachment_image_html( $tab, 'image', 'image' ) . '</div>';
 				break;
 
 			case 'section':
 				if ( 'publish' !== get_post_status( $tab['saved_section'] ) ) {
-					return;
+					return '';
 				}
 
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_section'] );
@@ -1488,7 +1464,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 			case 'template':
 				if ( 'publish' !== get_post_status( $tab['templates'] ) ) {
-					return;
+					return '';
 				}
 
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['templates'] );
@@ -1496,14 +1472,14 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 			case 'widget':
 				if ( 'publish' !== get_post_status( $tab['saved_widget'] ) ) {
-					return;
+					return '';
 				}
 
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_widget'] );
 				break;
 
 			default:
-				return;
+				return '';
 		}
 
 		return $output;
@@ -1544,13 +1520,17 @@ class Advanced_Accordion extends Powerpack_Widget {
 
 		$this->add_render_attribute( 'accordion', [
 			'class'             => [ 'pp-advanced-accordion', 'pp-toggle-icon-align-' . $settings['toggle_icon_align'] ],
-			'id'                => 'pp-advanced-accordion-' . esc_attr( $this->get_id() ),
-			'data-accordion-id' => esc_attr( $this->get_id() ),
+			'id'                => 'pp-advanced-accordion-' . $this->get_id(),
+			'data-accordion-id' => $this->get_id(),
 		] );
 		?>
 		<div <?php $this->print_render_attribute_string( 'accordion' ); ?>>
 			<?php
 			$use_region_role = count( $settings['tabs'] ) <= 6;
+
+			// A div wrapper adds nothing: it exists only to carry heading semantics.
+			$title_tag      = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
+			$has_title_wrap = 'div' !== $title_tag;
 
 			foreach ( $settings['tabs'] as $index => $tab ) :
 
@@ -1558,7 +1538,9 @@ class Advanced_Accordion extends Powerpack_Widget {
 				$tab_setting_key = $this->get_repeater_setting_key( 'item', 'tabs', $index );
 				$tab_title_wrap_setting_key = $this->get_repeater_setting_key( 'tab_title_wrap', 'tabs', $index );
 				$tab_title_setting_key = $this->get_repeater_setting_key( 'tab_title', 'tabs', $index );
-				$tab_content_setting_key = $this->get_repeater_setting_key( 'tab-content', 'tabs', $index );
+				// Must match the repeater field name: the inline editor reads and writes
+				// the setting named by this key.
+				$tab_content_setting_key = $this->get_repeater_setting_key( 'accordion_content', 'tabs', $index );
 
 				$tab_class         = [ 'pp-accordion-item' ];
 				$tab_title_class   = [ 'pp-accordion-tab-title' ];
@@ -1575,6 +1557,12 @@ class Advanced_Accordion extends Powerpack_Widget {
 				} elseif ( $settings['custom_id_prefix'] ) {
 					$tab_id = sanitize_html_class( $settings['custom_id_prefix'] ) . '-' . $tab_count;
 				} else {
+					$tab_id = '';
+				}
+
+				// sanitize_html_class() returns an empty string for an ID made only of
+				// invalid characters; fall back so the region keeps its accessible name.
+				if ( '' === $tab_id ) {
 					$tab_id = 'pp-accordion-tab-title-' . $widget_uid . '-' . $tab_count;
 				}
 
@@ -1596,18 +1584,16 @@ class Advanced_Accordion extends Powerpack_Widget {
 					'id'            => $tab_id,
 					'class'         => $tab_title_class,
 					'tabindex'      => '0',
-					'data-tab'      => $tab_count,
 					'role'          => 'button',
 					'aria-controls' => $tab_content_id,
 					'aria-expanded' => ( 'yes' === $tab['accordion_tab_default_active'] ) ? 'true' : 'false',
-				]);
+				] );
 
 				$content_hidden = ( 'yes' !== $tab['accordion_tab_default_active'] );
 
 				$this->add_render_attribute( $tab_content_setting_key, [
 					'id'              => $tab_content_id,
 					'class'           => $tab_content_class,
-					'data-tab'        => $tab_count,
 				] );
 
 				if ( $use_region_role ) {
@@ -1634,8 +1620,10 @@ class Advanced_Accordion extends Powerpack_Widget {
 				$is_new_title_icon   = ! isset( $tab['accordion_tab_title_icon'] ) && $migration_allowed;
 				?>
 				<div <?php $this->print_render_attribute_string( $tab_setting_key ); ?>>
-					<<?php PP_Helper::print_validated_html_tag( $settings['title_html_tag'] ); ?> <?php $this->print_render_attribute_string( $tab_title_wrap_setting_key ); ?>>
-						<div <?php $this->print_render_attribute_string( $tab_title_setting_key ); ?>>
+					<?php if ( $has_title_wrap ) { ?>
+					<<?php echo esc_html( $title_tag ); ?> <?php $this->print_render_attribute_string( $tab_title_wrap_setting_key ); ?>>
+					<?php } ?>
+						<span <?php $this->print_render_attribute_string( $tab_title_setting_key ); ?>>
 							<span class="pp-accordion-title-icon">
 								<?php if ( ! empty( $tab['accordion_tab_title_icon'] ) || ( ! empty( $tab['tab_title_icon']['value'] ) && $is_new_title_icon ) ) { ?>
 									<span class="pp-accordion-tab-icon pp-icon">
@@ -1654,7 +1642,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 							<?php if ( 'yes' === $settings['toggle_icon_show'] ) { ?>
 								<span class="pp-accordion-toggle-icon" aria-hidden="true">
 									<?php if ( $has_toggle_icon ) { ?>
-										<span class='pp-accordion-toggle-icon-close pp-icon'>
+										<span class="pp-accordion-toggle-icon-close pp-icon">
 											<?php
 											if ( $is_new_normal || $migrated_normal ) {
 												Icons_Manager::render_icon( $settings['select_toggle_icon'], [ 'aria-hidden' => 'true' ] );
@@ -1665,7 +1653,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 										</span>
 									<?php } ?>
 									<?php if ( $has_toggle_active_icon ) { ?>
-										<span class='pp-accordion-toggle-icon-open pp-icon'>
+										<span class="pp-accordion-toggle-icon-open pp-icon">
 											<?php
 											if ( $is_new_active || $migrated_active ) {
 												Icons_Manager::render_icon( $settings['select_toggle_icon_active'], [ 'aria-hidden' => 'true' ] );
@@ -1677,8 +1665,10 @@ class Advanced_Accordion extends Powerpack_Widget {
 									<?php } ?>
 								</span>
 							<?php } ?>
-						</div>
-					</<?php PP_Helper::print_validated_html_tag( $settings['title_html_tag'] ); ?>>
+						</span>
+					<?php if ( $has_title_wrap ) { ?>
+					</<?php echo esc_html( $title_tag ); ?>>
+					<?php } ?>
 
 					<div <?php $this->print_render_attribute_string( $tab_content_setting_key ); ?>>
 						<?php echo $this->get_accordion_content( $tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

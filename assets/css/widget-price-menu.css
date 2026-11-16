@@ -100,7 +100,8 @@
 .pp-restaurant-menu-style-powerpack .pp-restaurant-menu-price::after {
   border-color: transparent #B83D11;
   border-style: solid;
-  border-width: 110px 130px 0 0;
+  border-block-width: 110px 0;
+  border-inline-width: 0 130px;
   bottom: 0;
   content: "";
   position: absolute;

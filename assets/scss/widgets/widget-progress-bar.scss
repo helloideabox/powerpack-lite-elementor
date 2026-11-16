@@ -1,3 +1,6 @@
+@use "../mixins/direction" as *;
+@include pp-direction-root;
+
 .pp-progress-bar-container {
 	display: flex;
 	width: 100%;
@@ -99,11 +102,11 @@
 }
 
 .pp-bar-indicator-align-left .pp-bar-center-label {
-	transform: translateX(-100%);
+	transform: translateX(pp-dir(-100%));
 }
 
 .pp-bar-indicator-align-center .pp-bar-center-label {
-	transform: translateX(-50%);
+	transform: translateX(pp-dir(-50%));
 }
 
 .pp-bar-indicator-pin.pp-bar-indicator-align-left .pp-bar-center-label {
@@ -151,7 +154,7 @@
 	border-inline-end: var(--pp-indicator-arrow-size, 7px) solid transparent;
 	border-top: var(--pp-indicator-arrow-size, 11px) solid;
 	color: var(--pp-indicator-color, inherit);
-	transform: translateX(-50%);
+	transform: translateX(pp-dir(-50%));
 }
 
 .pp-bar-label-pin {
@@ -165,7 +168,7 @@
 
 .pp-bar-label-arrow,
 .pp-bar-label-pin {
-	transform: translateX(50%);
+	transform: translateX(pp-dir(50%));
 	margin: 0;
 	float: inline-end;
 }
@@ -209,7 +212,7 @@
 
 	.pp-bar-label-arrow,
 	.pp-bar-label-pin {
-		transform: rotate(90deg) !important;
+		transform: rotate(pp-dir(90deg)) !important;
 	}
 }
 
@@ -335,8 +338,8 @@
 	// .pp-bar-indicator-align-* relies on, so Labels Alignment stopped working
 	// on every horizontal bar below this width.
 	.pp-progress-bar-vertical .pp-bar-center-label {
-		transform: rotate(-90deg) !important;
-		transform-origin: 0;
+		transform: rotate(pp-dir(-90deg)) !important;
+		transform-origin: calc(50% - 50% * var(--pp-direction, 1));
 	}
 }
 

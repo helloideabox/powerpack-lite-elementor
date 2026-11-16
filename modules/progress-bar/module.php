@@ -68,7 +68,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-progress-bar',
-			$this->get_css_assets_url( 'widget-progress-bar', null, true, true ),
+			$this->get_css_assets_url( 'widget-progress-bar', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

@@ -152,7 +152,8 @@
   border-width: 0;
   display: inline-block;
   vertical-align: middle;
-  margin: 2px 5px 2px 0;
+  margin-block: 2px;
+  margin-inline: 0 5px;
   padding: 3px;
   -webkit-appearance: none;
      -moz-appearance: none;

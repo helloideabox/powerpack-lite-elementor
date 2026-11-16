@@ -48,14 +48,61 @@
 				return -1 !== window.location.href.toLowerCase().indexOf( '?elementor' );
 			}
 
+			/**
+			 * Split a label list for the countdown library.
+			 *
+			 * The library splices labels into its layout HTML, so any tag
+			 * characters are escaped. The server already sends them escaped;
+			 * this keeps a stale cached page or a filtered value from turning
+			 * a label into markup. Ampersands are left alone so entities the
+			 * server encoded still display as their characters.
+			 */
+			splitLabels( labels ) {
+				return String( labels || '' ).split( ',' ).map( ( label ) => label
+					.replace( /</g, '&lt;' )
+					.replace( />/g, '&gt;' )
+					.replace( /"/g, '&quot;' ) );
+			}
+
+			/**
+			 * Turn an HTML-escaped label back into plain text for .text().
+			 * DOMParser documents are inert: nothing in them loads or runs.
+			 */
+			decodeLabel( label ) {
+				return new DOMParser().parseFromString( String( label || '' ), 'text/html' ).documentElement.textContent;
+			}
+
+			/**
+			 * Only http(s) and same-site relative URLs may be opened.
+			 */
+			getSafeRedirectUrl() {
+				const url = this.getSettings( 'redirect_link' );
+
+				if ( ! url ) {
+					return '';
+				}
+
+				try {
+					const parsed = new URL( url, window.location.href );
+
+					return ( 'http:' === parsed.protocol || 'https:' === parsed.protocol ) ? parsed.href : '';
+				} catch ( e ) {
+					return '';
+				}
+			}
+
+			getSafeRedirectTarget() {
+				return '_blank' === this.getSettings( 'redirect_link_target' ) ? '_blank' : '_self';
+			}
+
 			countdownConfig( settings ) {
 				return {
 					until: settings.timer_date,
 					format: settings.timer_format,
 					layout: settings.timer_layout,
-					labels: settings.timer_labels.split(','),
+					labels: this.splitLabels( settings.timer_labels ),
 					timezone: settings.timezone,
-					labels1: settings.timer_labels_singular.split(','),
+					labels1: this.splitLabels( settings.timer_labels_singular ),
 					onTick: this.onCountdownTick.bind( this ),
 				};
 			}
@@ -88,7 +135,7 @@
 
 					const label = 1 === value ? labelsSingular[ i ] : labels[ i ];
 
-					parts.push( value + ' ' + label );
+					parts.push( value + ' ' + this.decodeLabel( label ) );
 				} );
 
 				this.elements.$srStatus.text( parts.length ? parts.join( ', ' ) : '' );
@@ -106,7 +153,7 @@
 						if ( 'msg' === action || 'redirect' === action || 'hide' === action ) {
 							config.expiryText = settings.timer_exp_text;
 						}
-						this.elements.$wrap.countdown( config );
+						this.elements.$wrap.ppCountdown( config );
 					} else if ( 'msg' === action ) {
 						this.elements.$wrap.append( settings.timer_exp_text );
 					} else if ( 'redirect' === action ) {
@@ -114,7 +161,7 @@
 					} else if ( 'hide' === action ) {
 						this.destroyCounter();
 					} else {
-						this.elements.$wrap.countdown( config );
+						this.elements.$wrap.ppCountdown( config );
 					}
 
 					return;
@@ -133,19 +180,19 @@
 					config.expiryText = settings.timer_exp_text;
 				}
 
-				this.elements.$wrap.countdown( config );
+				this.elements.$wrap.ppCountdown( config );
 			}
 
 			redirectCounter() {
-				const settings = this.getSettings();
+				const url = this.getSafeRedirectUrl();
 
-				if ( this.isEditor() || ! settings.redirect_link ) {
+				if ( this.isEditor() || ! url ) {
 					return;
 				}
 
 				this.elements.$srStatus.text( 'Redirecting now.' );
 
-				window.open( settings.redirect_link, settings.redirect_link_target );
+				window.open( url, this.getSafeRedirectTarget() );
 			}
 
 			destroyCounter() {
@@ -155,7 +202,7 @@
 
 				const $wrap = this.elements.$wrap;
 
-				$wrap.countdown( 'destroy' );
+				$wrap.ppCountdown( 'destroy' );
 
 				$wrap.attr( 'aria-hidden', 'true' ).removeAttr( 'role tabindex aria-live aria-atomic aria-label aria-describedby' );
 				this.elements.$srStatus.empty();

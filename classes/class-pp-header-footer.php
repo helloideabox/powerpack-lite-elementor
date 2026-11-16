@@ -186,12 +186,6 @@ final class PP_Header_Footer {
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
-		wp_style_add_data( 'pp-site-header', 'rtl', 'replace' );
-
-		if ( ! $debug ) {
-			wp_style_add_data( 'pp-site-header', 'suffix', '.min' );
-		}
-
 		// A header that never sticks needs nothing watching the scroll.
 		if ( $behaviour['sticky'] ) {
 			wp_enqueue_script(

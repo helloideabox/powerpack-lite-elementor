@@ -109,33 +109,6 @@ module.exports = function( grunt ) {
 			}
 		},
 
-		// RTL CSS.
-		rtlcss: {
-			options: {
-                // rtlcss options
-                config: {
-                    greedy: true
-                },
-                // generate source maps
-                map: false
-            },
-			dist: {
-				files: [
-					{
-						expand: true,
-						cwd: '<%= dirs.css %>/',
-						src: [
-							'*.css',
-							'!editor.css',
-							'!*-rtl.css'
-						],
-						dest: '<%= dirs.css %>/',
-						ext: '-rtl.css'
-					}
-				]
-			}
-		},
-
 		// Minify all .css files.
 		cssmin: {
 			minify: {
@@ -357,7 +330,6 @@ module.exports = function( grunt ) {
 
 	// Load NPM tasks to be used here.
 	grunt.loadNpmTasks( 'grunt-sass' );
-	grunt.loadNpmTasks( 'grunt-rtlcss' );
 	grunt.loadNpmTasks( '@lodder/grunt-postcss' );
 	const nodeMajor = parseInt( process.versions.node.split( '.' )[0], 10 );
 	if ( nodeMajor >= 18 ) {
@@ -395,7 +367,6 @@ module.exports = function( grunt ) {
 	grunt.registerTask( 'css', [
 		'stylelint',
 		'sass',
-		'rtlcss',
 		'postcss',
 		'cssmin'
 	] );

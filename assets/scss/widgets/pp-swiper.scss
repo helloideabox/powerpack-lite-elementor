@@ -1,5 +1,7 @@
 @use "../mixins/mixins-master" as *;
 @use "../mixins/a11y" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 .pp-slider-arrow {
     align-items: center;
@@ -143,7 +145,7 @@
         height: 24px;
         min-width: 100%;
         min-height: 100%;
-        transform: translate(-50%, -50%);
+        transform: translate(pp-dir(-50%), -50%);
     }
 }
 

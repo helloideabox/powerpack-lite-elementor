@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .elementor-widget-pp-info-box-carousel .swiper,
 .elementor-widget-pp-info-box-carousel .swiper-container {
   position: static;
@@ -43,6 +51,9 @@
 }
 .pp-info-box .pp-info-box-image {
   width: var(--info-box-icon-width, 100%);
+}
+.pp-info-box .pp-info-box-image-animate-inside {
+  overflow: hidden;
 }
 .pp-info-box-divider-wrap {
   font-size: 0;
@@ -470,8 +481,8 @@
   height: 24px;
   min-width: 100%;
   min-height: 100%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+          transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
 }
 .elementor-widget-pp-info-box-carousel .pp-info-box > a:focus:not(:focus-visible) {
   outline: none;

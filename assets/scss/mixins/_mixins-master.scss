@@ -1,3 +1,5 @@
+@use "direction" as *;
+
 // Rem output with px fallback
 @mixin font-size($sizeValue: 1) {
 	font-size: ($sizeValue * 16) * 1px;
@@ -24,17 +26,17 @@
 
   @else if $position == 'horizontal' {
     inset-inline-start: 50%;
-    -webkit-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    transform: translate(-50%);
+    -webkit-transform: translateX(pp-dir(-50%));
+    -ms-transform: translateX(pp-dir(-50%));
+    transform: translate(pp-dir(-50%));
   }
 
   @else if $position == 'both' {
     top: 50%;
     inset-inline-start: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
+    -webkit-transform: translate(pp-dir(-50%), -50%);
+    -ms-transform: translate(pp-dir(-50%), -50%);
+    transform: translate(pp-dir(-50%), -50%);
   }
 
 }

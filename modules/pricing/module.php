@@ -34,14 +34,14 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-price-menu',
-			$this->get_css_assets_url( 'widget-price-menu', null, true, true ),
+			$this->get_css_assets_url( 'widget-price-menu', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'widget-pp-pricing-table',
-			$this->get_css_assets_url( 'widget-pricing-table', null, true, true ),
+			$this->get_css_assets_url( 'widget-pricing-table', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

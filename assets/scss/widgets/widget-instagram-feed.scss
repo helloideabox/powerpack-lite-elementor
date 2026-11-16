@@ -1,4 +1,6 @@
 @use "../mixins/mixins-master" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 /* Elementor Empty Widget Container Fix */
 .elementor-widget-pp-instafeed .pp-instagram-feed {
@@ -184,7 +186,7 @@
             position: absolute;
             top: 50%;
             inset-inline-start: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(pp-dir(-50%), -50%);
             min-width: 24px;
             min-height: 24px;
             width: 100%;

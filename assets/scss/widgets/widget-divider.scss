@@ -51,6 +51,9 @@
 /**-- Vertical --**/
 .pp-divider-vertical {
 	display: inline-block;
+
+	// Physical on purpose: the Weight control writes border-left-width, and a zero-width
+	// line looks the same whichever side carries the border.
 	border-top: 0;
 	border-right: 0;
 	border-bottom: 0;

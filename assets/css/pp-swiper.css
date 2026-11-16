@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-slider-arrow {
   -webkit-box-align: center;
       -ms-flex-align: center;
@@ -148,8 +156,8 @@
   height: 24px;
   min-width: 100%;
   min-height: 100%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+          transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
 }
 
 .pp-swiper-slider-pagination-outside .swiper-pagination {

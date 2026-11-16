@@ -121,43 +121,41 @@ class PowerpackLitePlugin {
 	}
 
 	public function register_styles() {
-		$settings         = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_settings();
-		$debug_suffix     = ( PP_Helper::is_script_debug() ) ? '' : '.min';
-		$direction_suffix = is_rtl() ? '-rtl' : '';
-		$suffix           = $direction_suffix . $debug_suffix;
-		$path             = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
+		$settings     = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_settings();
+		$debug_suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
+		$path         = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
 
 		wp_register_style(
 			'pp-extensions',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'extensions' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'extensions' . $debug_suffix . '.css',
 			array(),
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'pp-tooltip',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'tooltip' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'tooltip' . $debug_suffix . '.css',
 			array(),
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'pp-swiper',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-swiper' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-swiper' . $debug_suffix . '.css',
 			array(),
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'pp-image-filters',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'image-filters' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'image-filters' . $debug_suffix . '.css',
 			array(),
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'pp-interactive-circle-animations',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'widget-interactive-circle-animations' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'widget-interactive-circle-animations' . $debug_suffix . '.css',
 			array(),
 			POWERPACK_ELEMENTS_LITE_VER
 		);
@@ -546,6 +544,45 @@ class PowerpackLitePlugin {
 			true
 		);
 
+		/*
+		 * Keep our countdown library private. Other plugins ship their own
+		 * copies under the same global $.countdown / $.fn.countdown names, and
+		 * whichever loads last took over every countdown on the page. Right after our copy runs, its instance is
+		 * saved as $.ppCountdown with its own $.fn.ppCountdown bridge, and any
+		 * copy that was there before is put back.
+		 *
+		 * This method runs on several hooks per request, so the inline scripts
+		 * are added only once.
+		 */
+		if ( ! wp_scripts()->get_data( 'pp-countdown-plugin', 'after' ) ) {
+			wp_add_inline_script( 'pp-countdown-plugin', 'window.ppPrevCountdown = { inst: jQuery.countdown, fn: jQuery.fn.countdown };', 'before' );
+			wp_add_inline_script(
+				'pp-countdown-plugin',
+				'( function( $ ) {
+				var inst = $.countdown, prev = window.ppPrevCountdown || {};
+				delete window.ppPrevCountdown;
+				if ( $.ppCountdown || ! inst || inst === prev.inst ) { return; }
+				$.ppCountdown = inst;
+				$.fn.ppCountdown = function( options ) {
+					var otherArgs = Array.prototype.slice.call( arguments, 1 );
+					if ( inst._isNotChained( options, otherArgs ) ) {
+						return inst[ options ].apply( inst, [ this[0] ].concat( otherArgs ) );
+					}
+					return this.each( function() {
+						if ( typeof options === "string" ) {
+							if ( options[0] === "_" || ! inst[ options ] ) { throw "Unknown method: " + options; }
+							inst[ options ].apply( inst, [ this ].concat( otherArgs ) );
+						} else {
+							inst._attach( this, options );
+						}
+					} );
+				};
+				if ( prev.inst ) { $.countdown = prev.inst; $.fn.countdown = prev.fn; }
+			} )( jQuery );',
+				'after'
+			);
+		}
+
 		wp_register_script(
 			'pp-countdown',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-countdown' . $suffix . '.js',
@@ -651,14 +688,12 @@ class PowerpackLitePlugin {
 	 * @access public
 	 */
 	public function enqueue_frontend_styles() {
-		$debug_suffix     = ( PP_Helper::is_script_debug() ) ? '' : '.min';
-		$direction_suffix = is_rtl() ? '-rtl' : '';
-		$suffix           = $direction_suffix . $debug_suffix;
-		$path             = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
+		$debug_suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
+		$path         = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
 
 		/* wp_enqueue_style(
 			'powerpack-frontend',
-			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend' . $suffix . '.css',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend' . $debug_suffix . '.css',
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		); */
@@ -748,10 +783,8 @@ class PowerpackLitePlugin {
 	public function enqueue_panel_scripts() {}
 
 	public function enqueue_editor_preview_styles() {
-		$debug_suffix     = ( PP_Helper::is_script_debug() ) ? '' : '.min';
-		$direction_suffix = is_rtl() ? '-rtl' : '';
-		$suffix           = $direction_suffix . $debug_suffix;
-		$path             = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
+		$debug_suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
+		$path         = ( PP_Helper::is_script_debug() ) ? 'assets/css/' : 'assets/css/min/';
 
 		wp_enqueue_style(
 			'powerpack-editor',

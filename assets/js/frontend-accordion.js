@@ -70,8 +70,9 @@
 					if ( $title.hasClass( 'pp-accordion-tab-active-default' ) ) {
 						$title.addClass( 'pp-accordion-tab-show pp-accordion-tab-active' );
 						$title.attr( 'aria-expanded', 'true' );
-						$content.removeAttr( 'hidden' );
-						$content.slideDown( getSpeed() );
+						// No slide: the panel is already open in the markup, and
+						// animating it on load would shift the page.
+						$content.removeAttr( 'hidden' ).show();
 					} else {
 						$title.attr( 'aria-expanded', 'false' );
 						$content.attr( 'hidden', '' );
@@ -97,7 +98,7 @@
 
 					e.preventDefault();
 
-					var speed       = getSpeed(),
+					const speed       = getSpeed(),
 						$this       = $( e.currentTarget ),
 						container   = $this.closest( selectors.accordion ),
 						item        = $this.closest( selectors.item ),
@@ -109,6 +110,20 @@
 
 					$( document ).trigger( 'ppe-accordion-switched', [ item ] );
 
+					// The "Active as Default" class only describes the initial state. Left
+					// in place it keeps the open toggle icon on a collapsed panel (its CSS
+					// outranks the open/closed classes), so drop it on first interaction.
+					$this.removeClass( 'pp-accordion-tab-active-default' );
+					content.removeClass( 'pp-accordion-tab-active-default' );
+
+					// Every slide stops the one in flight first. Otherwise a slideDown is
+					// queued behind a running slideUp whose callback then re-adds `hidden`,
+					// leaving an expanded panel invisible.
+					const collapse = ( $panels ) => $panels.stop( true, false ).slideUp( speed, function() {
+						$( this ).attr( 'hidden', '' );
+					} );
+					const expand = ( $panels ) => $panels.stop( true, false ).removeAttr( 'hidden' ).slideDown( speed );
+
 					if ( 'accordion' === accordionType ) {
 						allTitles.removeClass( 'pp-accordion-tab-active-default' );
 						allContents.removeClass( 'pp-accordion-tab-active-default' );
@@ -118,37 +133,31 @@
 							item.removeClass( 'pp-accordion-item-active' );
 							$this.removeClass( 'pp-accordion-tab-show pp-accordion-tab-active' );
 							$this.attr( 'aria-expanded', 'false' );
-							content.slideUp( speed, function() {
-								$( this ).attr( 'hidden', '' );
-							} );
+							collapse( content );
 						} else {
-							// Collapse all panels first.
+							// Collapse all other panels first.
 							allItems.removeClass( 'pp-accordion-item-active' );
 							allTitles.removeClass( 'pp-accordion-tab-show pp-accordion-tab-active' ).attr( 'aria-expanded', 'false' );
-							allContents.slideUp( speed, function() {
-								$( this ).attr( 'hidden', '' );
-							} );
+							collapse( allContents.not( content ) );
 
 							// Expand the clicked panel.
 							$this.addClass( 'pp-accordion-tab-show pp-accordion-tab-active' );
 							$this.attr( 'aria-expanded', 'true' );
 							item.addClass( 'pp-accordion-item-active' );
-							content.stop( true, false ).removeAttr( 'hidden' ).slideDown( speed );
+							expand( content );
 						}
 					} else {
-						// Toggle mode — each panel opens/closes independently.
+						// Toggle mode: each panel opens/closes independently.
 						if ( $this.hasClass( 'pp-accordion-tab-show' ) ) {
 							$this.removeClass( 'pp-accordion-tab-show pp-accordion-tab-active' );
 							$this.attr( 'aria-expanded', 'false' );
 							item.removeClass( 'pp-accordion-item-active' );
-							content.slideUp( speed, function() {
-								$( this ).attr( 'hidden', '' );
-							} );
+							collapse( content );
 						} else {
 							$this.addClass( 'pp-accordion-tab-show pp-accordion-tab-active' );
 							$this.attr( 'aria-expanded', 'true' );
 							item.addClass( 'pp-accordion-item-active' );
-							content.removeAttr( 'hidden' ).slideDown( speed );
+							expand( content );
 						}
 					}
 				} );
@@ -214,7 +223,7 @@
 					return;
 				}
 
-				var item = element.closest( selectors.item );
+				const item = element.closest( selectors.item );
 
 				if ( ! item.length ) {
 					return;

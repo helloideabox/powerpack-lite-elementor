@@ -31,7 +31,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-business-hours',
-			$this->get_css_assets_url( 'widget-business-hours', null, true, true ),
+			$this->get_css_assets_url( 'widget-business-hours', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

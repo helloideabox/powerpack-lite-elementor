@@ -1,5 +1,7 @@
 @use "../mixins/mixins-master" as *;
 @use "../mixins/a11y" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 .pp-media-overlay {
 	position: absolute;
@@ -92,7 +94,7 @@
     inset-inline-start: 50%;
     text-align: center;
     z-index: 5;
-    transform: translate(-50%, -50%);
+    transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-container-scroll-instant .pp-image-scroll-image img {
@@ -171,7 +173,7 @@
     }
 
     100% { 
-        transform:translateX(5px);
+        transform: translateX(pp-dir(5px));
     }
 }
 

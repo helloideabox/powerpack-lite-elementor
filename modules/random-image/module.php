@@ -134,7 +134,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-random-image',
-			$this->get_css_assets_url( 'widget-random-image', null, true, true ),
+			$this->get_css_assets_url( 'widget-random-image', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

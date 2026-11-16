@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-marquee {
   overflow: hidden;
   visibility: hidden;
@@ -164,8 +172,8 @@
             transform: translateX(0);
   }
   100% {
-    -webkit-transform: translateX(calc(-1 * var(--direction, 1) * 100% / var(--total, 2)));
-            transform: translateX(calc(-1 * var(--direction, 1) * 100% / var(--total, 2)));
+    -webkit-transform: translateX(calc(-1 * var(--direction, 1) * var(--pp-direction, 1) * 100% / var(--total, 2)));
+            transform: translateX(calc(-1 * var(--direction, 1) * var(--pp-direction, 1) * 100% / var(--total, 2)));
   }
 }
 
@@ -175,8 +183,8 @@
             transform: translateX(0);
   }
   100% {
-    -webkit-transform: translateX(calc(-1 * var(--direction, 1) * 100% / var(--total, 2)));
-            transform: translateX(calc(-1 * var(--direction, 1) * 100% / var(--total, 2)));
+    -webkit-transform: translateX(calc(-1 * var(--direction, 1) * var(--pp-direction, 1) * 100% / var(--total, 2)));
+            transform: translateX(calc(-1 * var(--direction, 1) * var(--pp-direction, 1) * 100% / var(--total, 2)));
   }
 }
 @-webkit-keyframes slidingY {

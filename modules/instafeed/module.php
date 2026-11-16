@@ -64,7 +64,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-instagram-feed',
-			$this->get_css_assets_url( 'widget-instagram-feed', null, true, true ),
+			$this->get_css_assets_url( 'widget-instagram-feed', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

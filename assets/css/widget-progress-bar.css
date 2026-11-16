@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-progress-bar-container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -117,13 +125,13 @@
 }
 
 .pp-bar-indicator-align-left .pp-bar-center-label {
-  -webkit-transform: translateX(-100%);
-          transform: translateX(-100%);
+  -webkit-transform: translateX(calc(-100% * var(--pp-direction, 1)));
+          transform: translateX(calc(-100% * var(--pp-direction, 1)));
 }
 
 .pp-bar-indicator-align-center .pp-bar-center-label {
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+          transform: translateX(calc(-50% * var(--pp-direction, 1)));
 }
 
 .pp-bar-indicator-pin.pp-bar-indicator-align-left .pp-bar-center-label {
@@ -177,8 +185,8 @@
           border-inline-end: var(--pp-indicator-arrow-size, 7px) solid transparent;
   border-top: var(--pp-indicator-arrow-size, 11px) solid;
   color: var(--pp-indicator-color, inherit);
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+          transform: translateX(calc(-50% * var(--pp-direction, 1)));
 }
 
 .pp-bar-label-pin {
@@ -192,8 +200,8 @@
 
 .pp-bar-label-arrow,
 .pp-bar-label-pin {
-  -webkit-transform: translateX(50%);
-          transform: translateX(50%);
+  -webkit-transform: translateX(calc(50% * var(--pp-direction, 1)));
+          transform: translateX(calc(50% * var(--pp-direction, 1)));
   margin: 0;
   float: inline-end;
 }
@@ -248,8 +256,8 @@
 }
 .pp-progress-bar-vertical .pp-bar-label-arrow,
 .pp-progress-bar-vertical .pp-bar-label-pin {
-  -webkit-transform: rotate(90deg) !important;
-          transform: rotate(90deg) !important;
+  -webkit-transform: rotate(calc(90deg * var(--pp-direction, 1))) !important;
+          transform: rotate(calc(90deg * var(--pp-direction, 1))) !important;
 }
 
 .pp-bar-circle-wrapper {
@@ -360,10 +368,10 @@
 
 @media (max-width: 768px) {
   .pp-progress-bar-vertical .pp-bar-center-label {
-    -webkit-transform: rotate(-90deg) !important;
-            transform: rotate(-90deg) !important;
-    -webkit-transform-origin: 0;
-            transform-origin: 0;
+    -webkit-transform: rotate(calc(-90deg * var(--pp-direction, 1))) !important;
+            transform: rotate(calc(-90deg * var(--pp-direction, 1))) !important;
+    -webkit-transform-origin: calc(50% - 50% * var(--pp-direction, 1));
+            transform-origin: calc(50% - 50% * var(--pp-direction, 1));
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,6 @@
+@use "../mixins/direction" as *;
+@include pp-direction-root;
+
 .pp-marquee {
 	overflow: hidden;
 	visibility: hidden;
@@ -146,7 +149,7 @@
 	}
 
 	100% {
-	transform: translateX(calc(-1 * var(--direction, 1) * 100% / var(--total, 2)));
+	transform: translateX(calc(-1 * var(--direction, 1) * var(--pp-direction, 1) * 100% / var(--total, 2)));
 	}
 }
 

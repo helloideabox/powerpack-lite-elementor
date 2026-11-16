@@ -1803,9 +1803,16 @@ class Info_Box extends Powerpack_Widget {
 				'selectors'  => [
 					'{{WRAPPER}} .pp-info-box .pp-button-icon' => 'font-size: {{SIZE}}{{UNIT}}',
 				],
-				'condition'  => [
-					'link_type'                  => 'button',
-					'select_button_icon[value]!' => '',
+				'conditions' => [
+					'relation' => 'and',
+					'terms'    => [
+						[
+							'name'     => 'select_button_icon[value]',
+							'operator' => '!=',
+							'value'    => '',
+						],
+						$condition,
+					],
 				],
 			]
 		);
@@ -1825,9 +1832,16 @@ class Info_Box extends Powerpack_Widget {
 				'selectors'   => [
 					'{{WRAPPER}} .pp-info-box .pp-button-icon' => 'margin-top: {{TOP}}{{UNIT}}; margin-left: {{LEFT}}{{UNIT}}; margin-right: {{RIGHT}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
 				],
-				'condition'   => [
-					'link_type'                  => 'button',
-					'select_button_icon[value]!' => '',
+				'conditions'  => [
+					'relation' => 'and',
+					'terms'    => [
+						[
+							'name'     => 'select_button_icon[value]',
+							'operator' => '!=',
+							'value'    => '',
+						],
+						$condition,
+					],
 				],
 			]
 		);
@@ -1925,7 +1939,15 @@ class Info_Box extends Powerpack_Widget {
 			$this->add_render_attribute( 'icon', 'class', [ 'pp-info-box-image' ] );
 		}
 
-		if ( $settings['hover_animation_icon'] ) {
+		/*
+		 * An image animates inside its frame, which clips it (Grow becomes a cropped zoom, as
+		 * in Advanced Posts). Icons and text animate the whole frame.
+		 */
+		$animate_image_inside = $settings['hover_animation_icon'] && 'image' === $settings['icon_type'];
+
+		if ( $animate_image_inside ) {
+			$this->add_render_attribute( 'icon', 'class', 'pp-info-box-image-animate-inside' );
+		} elseif ( $settings['hover_animation_icon'] ) {
 			$this->add_render_attribute( 'icon', 'class', 'elementor-animation-' . $settings['hover_animation_icon'] );
 		}
 
@@ -1962,7 +1984,14 @@ class Info_Box extends Powerpack_Widget {
 			} elseif ( 'image' === $settings['icon_type'] ) {
 
 				if ( ! empty( $settings['image']['url'] ) ) {
-					echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'image' ) );
+					$image_settings = $settings;
+
+					if ( $animate_image_inside ) {
+						// Group_Control_Image_Size adds elementor-animation-{hover_animation} to the <img>.
+						$image_settings['hover_animation'] = $settings['hover_animation_icon'];
+					}
+
+					echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $image_settings, 'image', 'image' ) );
 				}
 			} elseif ( 'text' === $settings['icon_type'] ) {
 				?>
@@ -2276,7 +2305,17 @@ class Info_Box extends Powerpack_Widget {
 			view.addRenderAttribute( 'icon-link', 'href', linkUrl );
 
 			view.addRenderAttribute( 'icon-wrap', 'class', 'pp-info-box-icon-wrap' );
-			view.addRenderAttribute( 'icon', 'class', [ 'pp-info-box-icon', 'pp-icon', 'elementor-animation-' + settings.hover_animation_icon ] );
+			view.addRenderAttribute( 'icon', 'class', [ 'pp-info-box-icon', 'pp-icon' ] );
+
+			var animateImageInside = settings.hover_animation_icon && 'image' === settings.icon_type,
+				imageClass = '';
+
+			if ( animateImageInside ) {
+				view.addRenderAttribute( 'icon', 'class', 'pp-info-box-image-animate-inside' );
+				imageClass = 'elementor-animation-' + settings.hover_animation_icon;
+			} else if ( settings.hover_animation_icon ) {
+				view.addRenderAttribute( 'icon', 'class', 'elementor-animation-' + settings.hover_animation_icon );
+			}
 
 			if ( 'image' === settings.icon_type ) {
 				view.addRenderAttribute( 'icon-wrap', 'class', 'pp-info-box-image-wrap' );
@@ -2316,7 +2355,7 @@ class Info_Box extends Powerpack_Widget {
 								 */
 								var imageAlt = ( 'icon' === settings.link_type ) ? stripTags( settings.heading ) : '';
 								#>
-								<img src="{{ _.escape( image_url ) }}" alt="{{ imageAlt }}" />
+								<img src="{{ _.escape( image_url ) }}" alt="{{ imageAlt }}"<# if ( imageClass ) { #> class="{{ imageClass }}"<# } #> />
 							<# } else if ( 'text' === settings.icon_type ) { #>
 								<span class="pp-icon-text elementor-inline-editing" data-elementor-setting-key="icon_text" data-elementor-inline-editing-toolbar="none">
 									{{{ elementor.helpers.sanitize( settings.icon_text ) }}}

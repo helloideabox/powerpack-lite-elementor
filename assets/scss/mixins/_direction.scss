@@ -1,0 +1,36 @@
+// Text-direction helpers for stylesheets that serve LTR and RTL from one file.
+
+// Logical properties (inset-inline-start, margin-inline-end, ...) cover offsets, spacing
+// and alignment. Transforms have no logical form, so a move towards the end side is
+// multiplied by --pp-direction: 1 in LTR, -1 in RTL.
+
+//   @use "../mixins/direction" as *;
+//   @include pp-direction-root;
+//   .knob { transform: translateX(pp-dir(1em)); }
+
+// Centring is no exception: keep `inset-inline-start: 50%` and mirror the translate,
+// `transform: translateX(pp-dir(-50%))`. A physical `left: 50%` looks equivalent, but
+// any other rule or control that sets a logical offset on the same element (responsive
+// alignment, an "aside" position) then lands on `left` in RTL and clashes with it.
+
+// Sets --pp-direction from the nearest `dir` attribute. WordPress prints dir="rtl" on
+// <html> for RTL locales; a widget that sets its own `dir` wins for its subtree, the same
+// way logical properties follow it. With no `dir` anywhere the fallback in pp-dir() is 1.
+// Every stylesheet that uses pp-dir() includes this once at the top. The rules are the same
+// in each file, so loading several of them is harmless.
+@mixin pp-direction-root {
+
+	[dir="ltr"] {
+		--pp-direction: 1;
+	}
+
+	[dir="rtl"] {
+		--pp-direction: -1;
+	}
+}
+
+// A length mirrored for RTL: positive moves towards the inline end.
+@function pp-dir( $value ) {
+
+	@return calc(#{$value} * var(--pp-direction, 1));
+}

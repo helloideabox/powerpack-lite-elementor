@@ -1418,6 +1418,20 @@ class Countdown extends Powerpack_Widget {
 		$label_seconds_plural = ( $this->labels_check('show_seconds') ) ? $settings['label_seconds_plural'] : esc_html__( 'Seconds', 'powerpack-lite-for-elementor' );
 		$label_seconds_singular = ( $this->labels_check('show_seconds') ) ? $settings['label_seconds_singular'] : esc_html__( 'Second', 'powerpack-lite-for-elementor' );
 
+		// The countdown library splices labels into its HTML layout, so they must be plain text.
+		$label_years_plural     = $this->sanitize_timer_label( $label_years_plural );
+		$label_years_singular   = $this->sanitize_timer_label( $label_years_singular );
+		$label_months_plural    = $this->sanitize_timer_label( $label_months_plural );
+		$label_months_singular  = $this->sanitize_timer_label( $label_months_singular );
+		$label_days_plural      = $this->sanitize_timer_label( $label_days_plural );
+		$label_days_singular    = $this->sanitize_timer_label( $label_days_singular );
+		$label_hours_plural     = $this->sanitize_timer_label( $label_hours_plural );
+		$label_hours_singular   = $this->sanitize_timer_label( $label_hours_singular );
+		$label_minutes_plural   = $this->sanitize_timer_label( $label_minutes_plural );
+		$label_minutes_singular = $this->sanitize_timer_label( $label_minutes_singular );
+		$label_seconds_plural   = $this->sanitize_timer_label( $label_seconds_plural );
+		$label_seconds_singular = $this->sanitize_timer_label( $label_seconds_singular );
+
 		$settings['timer_labels'] = "{$label_years_plural},{$label_months_plural},,{$label_days_plural},{$label_hours_plural},{$label_minutes_plural},{$label_seconds_plural}";
 		$settings['timer_labels_singular'] = "{$label_years_singular},{$label_months_singular},,{$label_days_singular},{$label_hours_singular},{$label_minutes_singular},{$label_seconds_singular}";
 
@@ -1435,10 +1449,37 @@ class Countdown extends Powerpack_Widget {
 		$settings['redirect_link_target'] = ! empty( $instance['fixed_redirect_link_target'] ) ? $instance['fixed_redirect_link_target'] : '';
 		$settings['expire_message']       = ! empty( $instance['fixed_expire_message'] ) ? preg_replace( '/\s+/', ' ', $instance['fixed_expire_message'] ) : '';
 
-		// The frontend inserts this as HTML.
+		// The frontend passes this to window.open(), so only http(s) and relative URLs may through.
+		if ( ! empty( $settings['redirect_link'] ) && is_array( $settings['redirect_link'] ) ) {
+			$settings['redirect_link'] = [
+				'url' => ! empty( $settings['redirect_link']['url'] ) ? esc_url_raw( $settings['redirect_link']['url'], [ 'http', 'https' ] ) : '',
+			];
+		}
+		if ( ! in_array( $settings['redirect_link_target'], [ '_self', '_blank' ], true ) ) {
+			$settings['redirect_link_target'] = '_self';
+		}
+
+		// The frontend inserts this as HTML. It is safe only because render() prints the
+		// settings with esc_textarea(), so entity-encoded text stays text through the
+		// textarea round trip instead of being decoded into markup.
 		$settings['timer_exp_text'] = '<div class="pp-countdown-expire-message">' . wp_kses_post( $settings['expire_message'] ) . '</div>';
 
 		return $settings;
+	}
+
+	/**
+	 * Reduce a unit label to plain, HTML-escaped text.
+	 *
+	 * Commas are dropped too: the labels are joined into a comma-separated
+	 * list that the frontend splits again.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param string $label Label text from the widget settings.
+	 * @return string
+	 */
+	private function sanitize_timer_label( $label ) {
+		return esc_html( str_replace( ',', '', wp_strip_all_tags( (string) $label ) ) );
 	}
 
 	public function render_normal_countdown( $str1, $str2 ) {
@@ -1634,7 +1675,7 @@ class Countdown extends Powerpack_Widget {
 		?>
 		<div <?php $this->print_render_attribute_string( 'pp-countdown' ); ?>></div>
 		<span id="<?php echo esc_attr( $sr_status_id ); ?>" class="pp-countdown-sr-only" aria-live="polite" aria-atomic="true"></span>
-		<textarea name="pp-countdown-settings" style="display: none;"><?php echo esc_attr( wp_json_encode( $this->_get_settings() ) ); ?></textarea>
+		<textarea name="pp-countdown-settings" style="display: none;"><?php echo esc_textarea( wp_json_encode( $this->_get_settings() ) ); ?></textarea>
 		<?php
 	}
 }

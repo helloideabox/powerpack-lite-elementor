@@ -34,14 +34,14 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-logo-grid',
-			$this->get_css_assets_url( 'widget-logo-grid', null, true, true ),
+			$this->get_css_assets_url( 'widget-logo-grid', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);
 
 		wp_register_style(
 			'widget-pp-logo-carousel',
-			$this->get_css_assets_url( 'widget-logo-carousel', null, true, true ),
+			$this->get_css_assets_url( 'widget-logo-carousel', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

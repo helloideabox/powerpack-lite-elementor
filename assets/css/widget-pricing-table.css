@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-icon {
   display: inline-block;
   line-height: 1;
@@ -197,8 +205,8 @@
 .pp-pricing-table-ribbon-1.pp-pricing-table-ribbon-right {
   inset-inline-start: auto;
   inset-inline-end: 0;
-  -webkit-transform: rotate(90deg);
-          transform: rotate(90deg);
+  -webkit-transform: rotate(calc(90deg * var(--pp-direction, 1)));
+          transform: rotate(calc(90deg * var(--pp-direction, 1)));
 }
 .pp-pricing-table-ribbon-1.pp-pricing-table-ribbon-left {
   inset-inline-start: 0;
@@ -210,8 +218,8 @@
   text-align: center;
   inset-inline-start: 0;
   width: 200%;
-  -webkit-transform: translateY(-50%) translateX(-50%) translateX(35px) rotate(-45deg);
-          transform: translateY(-50%) translateX(-50%) translateX(35px) rotate(-45deg);
+  -webkit-transform: translateY(-50%) translateX(calc(-50% * var(--pp-direction, 1))) translateX(calc(35px * var(--pp-direction, 1))) rotate(calc(-45deg * var(--pp-direction, 1)));
+          transform: translateY(-50%) translateX(calc(-50% * var(--pp-direction, 1))) translateX(calc(35px * var(--pp-direction, 1))) rotate(calc(-45deg * var(--pp-direction, 1)));
   margin-top: 35px;
   line-height: 2;
 }
@@ -226,12 +234,12 @@
   border-radius: 50%;
 }
 .pp-pricing-table-ribbon-2.pp-pricing-table-ribbon-right {
-  -webkit-transform: translateX(38%) translateY(-38%);
-          transform: translateX(38%) translateY(-38%);
+  -webkit-transform: translateX(calc(38% * var(--pp-direction, 1))) translateY(-38%);
+          transform: translateX(calc(38% * var(--pp-direction, 1))) translateY(-38%);
 }
 .pp-pricing-table-ribbon-2.pp-pricing-table-ribbon-left {
-  -webkit-transform: translateX(-38%) translateY(-38%);
-          transform: translateX(-38%) translateY(-38%);
+  -webkit-transform: translateX(calc(-38% * var(--pp-direction, 1))) translateY(-38%);
+          transform: translateX(calc(-38% * var(--pp-direction, 1))) translateY(-38%);
 }
 .pp-pricing-table-ribbon-right {
   inset-inline-end: 0;
@@ -256,7 +264,8 @@
   top: 100%;
 }
 .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-right {
-  border-radius: 3px 3px 0 3px;
+  border-radius: 3px;
+  border-end-end-radius: 0;
   inset-inline-end: -8px;
 }
 .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-right::before, .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-right::after {
@@ -271,7 +280,8 @@
           border-inline-start: 8px solid rgba(0, 0, 0, 0.2);
 }
 .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-left {
-  border-radius: 3px 3px 3px 0;
+  border-radius: 3px;
+  border-end-start-radius: 0;
   inset-inline-start: -8px;
 }
 .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-left::before, .pp-pricing-table-ribbon-3.pp-pricing-table-ribbon-left::after {

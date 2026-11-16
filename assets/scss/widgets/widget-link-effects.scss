@@ -1,4 +1,6 @@
 @use "../mixins/a11y" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 .pp-link {
     display: inline-block;
@@ -54,13 +56,13 @@
 .pp-link-effect-3::before {
 	margin-inline-end: 10px;
 	content: '[';
-	transform: translateX(20px);
+	transform: translateX(pp-dir(20px));
 }
 
 .pp-link-effect-3::after {
 	margin-inline-start: 10px;
 	content: ']';
-	transform: translateX(-20px);
+	transform: translateX(pp-dir(-20px));
 }
 
 .pp-link-effect-3:hover::before,
@@ -230,14 +232,14 @@
     &::after  {
         border-color: #fff;
         opacity: 0;
-        transform: translateY(-7px) translateX(6px);
+        transform: translateY(-7px) translateX(pp-dir(6px));
     }
 }
 
 .pp-link-effect-8:hover::before,
 .pp-link-effect-8:focus::before {
 	opacity: 0;
-	transform: translateY(5px) translateX(-5px);
+	transform: translateY(5px) translateX(pp-dir(-5px));
 }
 
 .pp-link-effect-8:hover::after,
@@ -342,7 +344,7 @@
 
     &:hover span,
     &:focus span {
-        transform: translateX(100%);
+        transform: translateX(pp-dir(100%));
     }
 
     &:hover::before,
@@ -393,14 +395,14 @@
         content: '';
         opacity: 0;
         transition: transform 0.3s, opacity 0.3s;
-        transform: translateX(-50%) translateY(-50%) scale(0.2);
+        transform: translateX(pp-dir(-50%)) translateY(-50%) scale(0.2);
     }
 
     &::after {
         width: 90px;
         height: 90px;
         border-width: 6px;
-        transform: translateX(-50%) translateY(-50%) scale(0.8);
+        transform: translateX(pp-dir(-50%)) translateY(-50%) scale(0.8);
     }
 
     &:hover::before,
@@ -408,7 +410,7 @@
     &:focus::before,
     &:focus::after {
         opacity: 1;
-        transform: translateX(-50%) translateY(-50%) scale(1);
+        transform: translateX(pp-dir(-50%)) translateY(-50%) scale(1);
     }
 }
 
@@ -426,7 +428,7 @@
         text-shadow: 0 0 transparent;
         font-size: 1.2em;
         transition: text-shadow 0.3s, color 0.3s;
-        transform: translateX(-50%);
+        transform: translateX(pp-dir(-50%));
         pointer-events: none;
     }
 
@@ -463,15 +465,15 @@
     &::before {
         top: 0;
         inset-inline-start: 0;
-        transform: rotate(90deg);
-        transform-origin: 0 0;
+        transform: rotate(pp-dir(90deg));
+        transform-origin: calc(50% - 50% * var(--pp-direction, 1)) 0;
     }
 
     &::after {
         inset-inline-end: 0;
         bottom: 0;
-        transform: rotate(90deg);
-        transform-origin: 100% 0;
+        transform: rotate(pp-dir(90deg));
+        transform-origin: calc(50% + 50% * var(--pp-direction, 1)) 0;
     }
 
     &:hover::before,
@@ -484,13 +486,13 @@
     &:hover::before,
     &:focus::before {
         inset-inline-start: 50%;
-        transform: rotate(0deg) translateX(-50%);
+        transform: rotate(0deg) translateX(pp-dir(-50%));
     }
 
     &:hover::after,
     &:focus::after {
         inset-inline-end: 50%;
-        transform: rotate(0deg) translateX(50%);
+        transform: rotate(0deg) translateX(pp-dir(50%));
     }
 }
 
@@ -527,7 +529,7 @@
         position: absolute;
         opacity: 0;
         text-shadow: 0 0 1px rgba(255,255,255,0.3);
-        transform: scale(1.1) translateX(10px) translateY(-10px) rotate(4deg);
+        transform: scale(1.1) translateX(pp-dir(10px)) translateY(-10px) rotate(pp-dir(4deg));
         transition: transform 0.3s, opacity 0.3s;
         pointer-events: none;
     }
@@ -629,12 +631,12 @@
 
     &:hover::before,
     &:focus::before {
-        transform: rotate(45deg);
+        transform: rotate(pp-dir(45deg));
     }
 
     &:hover::after,
     &:focus::after {
-        transform: rotate(-45deg);
+        transform: rotate(pp-dir(-45deg));
     }
 }
 
@@ -666,15 +668,15 @@
         background: #b53a2d;
         content: attr(data-hover);
         transition: background 0.4s;
-        transform: rotateY(90deg);
-        transform-origin: 0 50%;
+        transform: rotateY(pp-dir(90deg));
+        transform-origin: calc(50% - 50% * var(--pp-direction, 1)) 50%;
         pointer-events: none;
     }
 
     &:hover span,
     &:focus span {
         background: #b53a2d;
-        transform: rotateY(-90deg);
+        transform: rotateY(pp-dir(-90deg));
     }
 
     &:hover span::before,
@@ -698,7 +700,7 @@
         box-shadow: inset 0 3px #2f4351;
         transition: background 0.6s;
         transform-style: preserve-3d;
-        transform-origin: 0% 50%;
+        transform-origin: calc(50% - 50% * var(--pp-direction, 1)) 50%;
 
         &::before {
             position: absolute;
@@ -711,7 +713,7 @@
             content: attr(data-hover);
             transform: rotateX(270deg);
             transition: transform 0.6s;
-            transform-origin: 0 0;
+            transform-origin: calc(50% - 50% * var(--pp-direction, 1)) 0;
             pointer-events: none;
         }
     }

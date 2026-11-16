@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .elementor-widget-pp-logo-carousel .swiper,
 .elementor-widget-pp-logo-carousel .swiper-container {
   position: static;
@@ -40,8 +48,8 @@
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+          transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
   min-width: 24px;
   min-height: 24px;
   width: 100%;

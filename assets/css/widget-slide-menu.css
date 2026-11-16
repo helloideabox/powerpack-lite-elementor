@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 /* Where each sub-menu panel rests outside the menu, and the transform that
    slides it into view. Both effects animate along the same axis, so the whole
    direction matrix is generated from this one table. */
@@ -184,7 +192,6 @@
 }
 .elementor-widget-pp-slide-menu.pp-slide-menu-submenu--accordion .pp-slide-menu .pp-slide-menu-submenu-open > .pp-slide-menu-arrow i,
 .elementor-widget-pp-slide-menu.pp-slide-menu-submenu--accordion .pp-slide-menu .pp-slide-menu-submenu-open > .pp-slide-menu-arrow svg {
-  /*rtl:ignore*/
   -webkit-transform: rotate(90deg);
           transform: rotate(90deg);
 }
@@ -203,12 +210,12 @@
   inset-inline-start: 100%;
 }
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--left.pp-slide-menu-effect--overlay .pp-slide-menu-sub-menu.pp-slide-menu-is-active {
-  -webkit-transform: translateX(-100%);
-          transform: translateX(-100%);
+  -webkit-transform: translateX(calc(-100% * var(--pp-direction, 1)));
+          transform: translateX(calc(-100% * var(--pp-direction, 1)));
 }
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--left.pp-slide-menu-effect--push .pp-slide-menu-is-active-parent {
-  -webkit-transform: translateX(-100%);
-          transform: translateX(-100%);
+  -webkit-transform: translateX(calc(-100% * var(--pp-direction, 1)));
+          transform: translateX(calc(-100% * var(--pp-direction, 1)));
 }
 
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--right .pp-slide-menu-sub-menu {
@@ -216,12 +223,12 @@
   inset-inline-start: -100%;
 }
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--right.pp-slide-menu-effect--overlay .pp-slide-menu-sub-menu.pp-slide-menu-is-active {
-  -webkit-transform: translateX(100%);
-          transform: translateX(100%);
+  -webkit-transform: translateX(calc(100% * var(--pp-direction, 1)));
+          transform: translateX(calc(100% * var(--pp-direction, 1)));
 }
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--right.pp-slide-menu-effect--push .pp-slide-menu-is-active-parent {
-  -webkit-transform: translateX(100%);
-          transform: translateX(100%);
+  -webkit-transform: translateX(calc(100% * var(--pp-direction, 1)));
+          transform: translateX(calc(100% * var(--pp-direction, 1)));
 }
 
 .elementor-widget-pp-slide-menu.pp-slide-menu-direction--top .pp-slide-menu-sub-menu {

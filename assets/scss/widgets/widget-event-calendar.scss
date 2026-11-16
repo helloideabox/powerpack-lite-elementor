@@ -70,7 +70,7 @@
 .pp-event-calendar-popup-close {
 	position: absolute;
 	top: 15px;
-	right: 15px;
+	inset-inline-end: 15px;
 	z-index: 9999;
 	overflow: visible;
 	align-items: center;
@@ -224,7 +224,7 @@
 
 	.pp-event-calendar-popup-field-icon {
 		font-size: 18px;
-		margin-right: 5px;
+		margin-inline-end: 5px;
 	}
 
 	.pp-event-calendar-event-detail {
@@ -374,9 +374,9 @@ span.pp-event-calendar-error-message {
 	display: block;
 	margin: 5px 0;
 	padding: 10px;
-	border-left-width: 5px;
-	border-left-style: solid;
-	border-left-color: #ffb900;
+	border-inline-start-width: 5px;
+	border-inline-start-style: solid;
+	border-inline-start-color: #ffb900;
 }
 
 @media (max-width:575px) {
@@ -394,7 +394,7 @@ span.pp-event-calendar-error-message {
 	}
 
 	.pp-event-calendar-popup-body .pp-event-calendar-popup-image {
-		margin-right: 0;
+		margin-inline-end: 0;
 		margin-bottom: 15px
 	}
 

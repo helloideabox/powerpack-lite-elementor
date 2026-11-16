@@ -726,7 +726,9 @@ class Price_Menu extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors'             => [
-					'{{WRAPPER}} .pp-restaurant-menu-style-powerpack .pp-restaurant-menu-price:after' => 'border-right-color: {{VALUE}}',
+					// The triangle is the ::after's inline-end border (the right one in LTR, the
+					// left one in RTL), so the colour follows it rather than a physical side.
+					'{{WRAPPER}} .pp-restaurant-menu-style-powerpack .pp-restaurant-menu-price:after' => 'border-inline-end-color: {{VALUE}}',
 				],
 				'condition'             => [
 					'menu_style' => 'style-powerpack',

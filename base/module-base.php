@@ -237,23 +237,12 @@ abstract class Module_Base {
 	 * @access protected
 	 *
 	 * @param string $file_name
-	 * @param string $relative_url         Optional. Default is null.
-	 * @param string $add_min_suffix       Optional. Default is 'default'.
-	 * @param bool   $add_direction_suffix Optional. Default is `false`
+	 * @param string $relative_url   Optional. Default is null.
+	 * @param string $add_min_suffix Optional. Default is 'default'.
 	 *
 	 * @return string
 	 */
-	final protected function get_css_assets_url( $file_name, $relative_url = null, $add_min_suffix = 'default', $add_direction_suffix = false ) {
-		static $direction_suffix = null;
-
-		if ( ! $direction_suffix ) {
-			$direction_suffix = is_rtl() ? '-rtl' : '';
-		}
-
-		if ( $add_direction_suffix ) {
-			$file_name .= $direction_suffix;
-		}
-
+	final protected function get_css_assets_url( $file_name, $relative_url = null, $add_min_suffix = 'default' ) {
 		return $this->get_assets_url( $file_name, 'css', $relative_url, $add_min_suffix );
 	}
 

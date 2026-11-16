@@ -1,4 +1,6 @@
 @use "../mixins/a11y" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 .pp-circle-wrapper {
 	display: flex;
@@ -22,14 +24,14 @@
 	}
 
 	to {
-		transform: rotate(360deg);
+		transform: rotate(pp-dir(360deg));
 	}
 }
 
 @keyframes rotation-reverse {
 
 	from {
-		transform: rotate(360deg);
+		transform: rotate(pp-dir(360deg));
 	}
 
 	to {
@@ -110,7 +112,7 @@
 	inset-inline-start: 50%;
 	width: 85px;
 	height: 85px;
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 	z-index: 9;
 }
 
@@ -197,7 +199,7 @@
 }
 
 .pp-circle-skin-1 .pp-circle-info .pp-circle-tab {
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-circle-skin-1 .pp-circle-info[data-items="1"] .pp-circle-tab-1,
@@ -447,7 +449,7 @@
 	width: calc(100% - 105px);
 	bottom: 0;
 	inset-inline-start: 50%;
-	transform: translateX(-50%);
+	transform: translateX(pp-dir(-50%));
 	display: block;
 	opacity: 0;
 	visibility: hidden;
@@ -483,7 +485,7 @@
 }
 
 .pp-circle-skin-2 .pp-circle-inner[data-items] .pp-circle-tab {
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-circle-skin-2 .pp-circle-inner[data-items="1"] .pp-circle-tab-1 {
@@ -712,7 +714,7 @@
 	background: #f0fafe;
 	height: 20px;
 	width: 20px;
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-circle-skin-3 .pp-circle-tab .pp-circle-tab-icon {
@@ -824,7 +826,7 @@
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab {
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-1 {
@@ -868,31 +870,31 @@
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-1 .pp-circle-icon-shapes {
-	transform: rotate(45deg);
+	transform: rotate(pp-dir(45deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-2 .pp-circle-icon-shapes {
-	transform: rotate(135deg);
+	transform: rotate(pp-dir(135deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-3 .pp-circle-icon-shapes {
-	transform: rotate(-45deg);
+	transform: rotate(pp-dir(-45deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-4 .pp-circle-icon-shapes {
-	transform: rotate(-135deg);
+	transform: rotate(pp-dir(-135deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-6 .pp-circle-icon-shapes {
-	transform: rotate(180deg);
+	transform: rotate(pp-dir(180deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-7 .pp-circle-icon-shapes {
-	transform: rotate(90deg);
+	transform: rotate(pp-dir(90deg));
 }
 
 .pp-circle-skin-3 .pp-circle-item .pp-circle-tab-8 .pp-circle-icon-shapes {
-	transform: rotate(-90deg);
+	transform: rotate(pp-dir(-90deg));
 }
 
 .pp-circle-skin-4 .pp-circle-info {
@@ -1004,7 +1006,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+1) .pp-circle-icon-shapes {
-	transform: rotate(-45deg);
+	transform: rotate(pp-dir(-45deg));
 	background-color: #199a8e;
 }
 
@@ -1017,7 +1019,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+2) .pp-circle-icon-shapes {
-	transform: rotate(-90deg);
+	transform: rotate(pp-dir(-90deg));
 	background-color: #07a9f0;
 }
 
@@ -1030,7 +1032,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+3) .pp-circle-icon-shapes {
-	transform: rotate(-135deg);
+	transform: rotate(pp-dir(-135deg));
 	background-color: #715eff;
 }
 
@@ -1043,7 +1045,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+4) .pp-circle-icon-shapes {
-	transform: rotate(-180deg);
+	transform: rotate(pp-dir(-180deg));
 	background-color: #ffae42;
 }
 
@@ -1056,7 +1058,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+5) .pp-circle-icon-shapes {
-	transform: rotate(135deg);
+	transform: rotate(pp-dir(135deg));
 	background-color: #c50048;
 }
 
@@ -1069,7 +1071,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+6) .pp-circle-icon-shapes {
-	transform: rotate(90deg);
+	transform: rotate(pp-dir(90deg));
 	background-color: #2b3894;
 }
 
@@ -1082,7 +1084,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item:nth-child(8n+7) .pp-circle-icon-shapes {
-	transform: rotate(45deg);
+	transform: rotate(pp-dir(45deg));
 	background-color: #7af4ab;
 }
 
@@ -1107,7 +1109,7 @@
 }
 
 .pp-circle-skin-4 .pp-circle-item .pp-circle-tab {
-	transform: translate(-50%, -50%);
+	transform: translate(pp-dir(-50%), -50%);
 }
 
 .pp-circle-skin-4 .pp-circle-item .pp-circle-tab-1 {

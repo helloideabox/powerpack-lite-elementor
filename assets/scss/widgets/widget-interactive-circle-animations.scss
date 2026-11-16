@@ -1,3 +1,6 @@
+@use "../mixins/direction" as *;
+@include pp-direction-root;
+
 @keyframes pp-circle-item-start {
 
 	0% {
@@ -20,7 +23,7 @@
 		width: 0;
 		margin-top: 250px;
 		margin-bottom: 250px;
-		transform: rotate(-360deg);
+		transform: rotate(pp-dir(-360deg));
 	}
 }
 
@@ -31,7 +34,7 @@
 @keyframes pp-1-anim-3-circle-animation {
 
 	0% {
-		transform: rotate(-360deg);
+		transform: rotate(pp-dir(-360deg));
 	}
 }
 
@@ -42,7 +45,7 @@
 @keyframes pp-1-anim-3-circle-content-animation {
 
 	0% {
-		transform: rotate(360deg);
+		transform: rotate(pp-dir(360deg));
 	}
 }
 
@@ -55,11 +58,11 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%) rotate(-700deg);
+		transform: translate(pp-dir(-50%), -50%) rotate(pp-dir(-700deg));
 	}
 
 	100% {
-		transform: translate(-50%, -50%) rotate(0deg);
+		transform: translate(pp-dir(-50%), -50%) rotate(0deg);
 	}
 }
 
@@ -87,17 +90,17 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	20% {
 		top: 30%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	100% {
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 }
 
@@ -111,11 +114,11 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	100% {
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 }
 
@@ -151,24 +154,24 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	100% {
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 }
 
 .pp-circle-skin-3.pp-circle-animation-rotate .pp-circle-tab {
 	animation: pp-skin-3-rotate 2s forwards;
 	transform-origin: center center;
-	transform: translate(-50%, -50%) rotate(360deg);
+	transform: translate(pp-dir(-50%), -50%) rotate(pp-dir(360deg));
 }
 
 @keyframes pp-3-anim-2-circle-animation {
 
 	0% {
-		transform: rotate(-360deg);
+		transform: rotate(pp-dir(-360deg));
 	}
 }
 
@@ -193,7 +196,7 @@
 @keyframes pp-3-anim-2-circle-content-animation {
 
 	0% {
-		transform: rotate(360deg);
+		transform: rotate(pp-dir(360deg));
 	}
 }
 
@@ -212,7 +215,7 @@
 @keyframes pp-3-anim-3-circle-animation {
 
 	30% {
-	transform: rotate(-180deg);
+	transform: rotate(pp-dir(-180deg));
 	}
 }
 
@@ -225,7 +228,7 @@
 	30% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%) rotate(180deg);
+		transform: translate(pp-dir(-50%), -50%) rotate(pp-dir(180deg));
 	}
 }
 
@@ -246,7 +249,7 @@
 @keyframes pp-3-anim-3-circle-content-animation {
 
 	30% {
-		transform: rotate(180deg);
+		transform: rotate(pp-dir(180deg));
 	}
 }
 
@@ -271,11 +274,11 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	100% {
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 }
 
@@ -289,7 +292,7 @@
 	40% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%) rotate(180deg);
+		transform: translate(pp-dir(-50%), -50%) rotate(pp-dir(180deg));
 	}
 }
 
@@ -302,18 +305,18 @@
 	0% {
 		top: 50%;
 		inset-inline-start: 50%;
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 
 	100% {
-		transform: translate(-50%, -50%);
+		transform: translate(pp-dir(-50%), -50%);
 	}
 }
 
 .pp-circle-skin-4.pp-circle-animation-spin .pp-circle-tab {
 	animation: pp-skin-4-spin 2s forwards;
 	transform-origin: center center;
-	transform: translate(-50%, -50%) rotate(360deg);
+	transform: translate(pp-dir(-50%), -50%) rotate(pp-dir(360deg));
 }
 
 .pp-circle-skin-4.pp-circle-animation-spin .pp-circle-info {
@@ -323,14 +326,14 @@
 @keyframes pp-4-anim-3-circle-animation {
 
 	0% {
-		transform: rotate(-360deg);
+		transform: rotate(pp-dir(-360deg));
 	}
 }
 
 @keyframes pp-4-anim-3-circle-content-animation {
 
 	0% {
-		transform: rotate(360deg);
+		transform: rotate(pp-dir(360deg));
 	}
 }
 

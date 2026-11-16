@@ -1,5 +1,7 @@
 @use "sass:map";
 @use "../mixins/a11y" as *;
+@use "../mixins/direction" as *;
+@include pp-direction-root;
 
 /* Where each sub-menu panel rests outside the menu, and the transform that
    slides it into view. Both effects animate along the same axis, so the whole
@@ -8,13 +10,13 @@ $pp-slide-menu-directions: (
     left: (
         top: 0,
         start: 100%,
-        transform: translateX(-100%),
+        transform: translateX(pp-dir(-100%)),
         vertical: false,
     ),
     right: (
         top: 0,
         start: -100%,
-        transform: translateX(100%),
+        transform: translateX(pp-dir(100%)),
         vertical: false,
     ),
     top: (
@@ -192,7 +194,6 @@ $pp-slide-menu-directions: (
     .pp-slide-menu .pp-slide-menu-submenu-open > .pp-slide-menu-arrow i,
     .pp-slide-menu .pp-slide-menu-submenu-open > .pp-slide-menu-arrow svg {
 
-        /*rtl:ignore*/
         transform: rotate(90deg);
     }
 }

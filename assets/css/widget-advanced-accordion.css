@@ -97,7 +97,7 @@
 .pp-accordion-tab-content p:last-child {
   margin: 0;
 }
-.pp-accordion-tab-content.pp-accordion-tab-active {
+.pp-accordion-tab-content.pp-accordion-tab-active-default {
   display: block;
 }
 .pp-accordion-tab-content[hidden] {

@@ -84,7 +84,11 @@
         margin: 0;
     }
 
-    &.pp-accordion-tab-active {
+    // Shown from the first paint rather than after the script runs, so a
+    // default-open panel does not push the page down on load and still shows
+    // when JS is delayed or fails. The script drops this class once another
+    // panel is opened; from then on its inline display decides.
+    &.pp-accordion-tab-active-default {
         display: block;
     }
 

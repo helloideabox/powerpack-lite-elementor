@@ -35,7 +35,7 @@
         content: '';
         position: absolute;
 
-        /*rtl:ignore*/
+        // Centred on the spot, the same in both directions; nothing else offsets it.
         left: 50%;
         top: 50%;
         width: 100%;
@@ -43,7 +43,6 @@
         min-width: 24px;
         min-height: 24px;
 
-        /*rtl:ignore*/
         transform: translate(-50%, -50%);
     }
 

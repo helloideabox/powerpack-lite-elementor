@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 /* Elementor Empty Widget Container Fix */
 .elementor-widget-pp-instafeed .pp-instagram-feed {
   min-height: 2px;
@@ -62,23 +70,23 @@
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+  transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
 }
 .pp-insta-title-top .pp-instagram-feed-title-wrap {
   top: 0;
   position: absolute;
   inset-inline-start: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translate(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+  transform: translate(calc(-50% * var(--pp-direction, 1)));
 }
 .pp-insta-title-bottom .pp-instagram-feed-title-wrap {
   bottom: 0;
   top: auto;
   position: absolute;
   inset-inline-start: 50%;
-  -webkit-transform: translateX(-50%);
-  transform: translate(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+  transform: translate(calc(-50% * var(--pp-direction, 1)));
 }
 .pp-instagram-feed-title {
   display: block;
@@ -171,8 +179,8 @@
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+  -webkit-transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
+          transform: translate(calc(-50% * var(--pp-direction, 1)), -50%);
   min-width: 24px;
   min-height: 24px;
   width: 100%;

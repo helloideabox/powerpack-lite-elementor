@@ -1,3 +1,11 @@
+[dir=ltr] {
+  --pp-direction: 1;
+}
+
+[dir=rtl] {
+  --pp-direction: -1;
+}
+
 .pp-image-overlay {
   position: absolute;
   top: 0;
@@ -422,8 +430,8 @@
 }
 .pp-post-filters-align-center .pp-post-filters-dropdown .pp-post-filters-dropdown-list {
   inset-inline-start: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+          transform: translateX(calc(-50% * var(--pp-direction, 1)));
 }
 
 .pp-post-filters-align-right .pp-post-filters-dropdown {
@@ -628,8 +636,8 @@
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
-  -webkit-transform: translateX(-50%) translateY(-50%);
-          transform: translateX(-50%) translateY(-50%);
+  -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1))) translateY(-50%);
+          transform: translateX(calc(-50% * var(--pp-direction, 1))) translateY(-50%);
   z-index: 2;
 }
 
@@ -710,8 +718,8 @@
   }
   .pp-post-filters-tablet-align-center .pp-post-filters-dropdown .pp-post-filters-dropdown-list {
     inset-inline-start: 50%;
-    -webkit-transform: translateX(-50%);
-            transform: translateX(-50%);
+    -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+            transform: translateX(calc(-50% * var(--pp-direction, 1)));
   }
   .pp-post-filters-tablet-align-right .pp-post-filters-dropdown .pp-post-filters-dropdown-list {
     inset-inline-end: 0;
@@ -739,8 +747,8 @@
   }
   .pp-post-filters-mobile-align-center .pp-post-filters-dropdown .pp-post-filters-dropdown-list {
     inset-inline-start: 50%;
-    -webkit-transform: translateX(-50%);
-            transform: translateX(-50%);
+    -webkit-transform: translateX(calc(-50% * var(--pp-direction, 1)));
+            transform: translateX(calc(-50% * var(--pp-direction, 1)));
   }
   .pp-post-filters-mobile-align-right .pp-post-filters-dropdown .pp-post-filters-dropdown-list {
     inset-inline-end: 0;

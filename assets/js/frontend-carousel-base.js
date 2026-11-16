@@ -348,6 +348,16 @@
 			}
 
 			/**
+			 * Whether leaving the widget, by pointer or focus, may restart the autoplay.
+			 * A widget returns false while something else holds it stopped.
+			 *
+			 * @since x.x.x
+			 */
+			canResumeAutoplay() {
+				return true;
+			}
+
+			/**
 			 * Runs once Swiper is initialised and the shared behaviour is bound.
 			 */
 			afterSliderInit() {}
@@ -495,9 +505,25 @@
 				this.$element[0].addEventListener( 'pointerdown', this.onNavigationIntent, true );
 				this.$element[0].addEventListener( 'keydown', this.onNavigationIntent, true );
 
-				// A swipe is deliberate too, and touchEnd lands before the transition.
+				/*
+				 * A swipe is deliberate too, and touchEnd lands before the transition. But
+				 * Swiper emits touchEnd on every press, so a plain click on a slide's text
+				 * counts only if the slider actually moved; otherwise the next autoplay
+				 * advance would be announced. A drag that snaps back changes no slide, so
+				 * a swipe flag still unspent when the transition ends is dropped.
+				 */
 				this.swiper.on( 'touchEnd', () => {
-					this.userNavigated = true;
+					if ( this.swiper.touchEventsData && this.swiper.touchEventsData.isMoved ) {
+						this.userNavigated = true;
+						this.swipePending = true;
+					}
+				} );
+
+				this.swiper.on( 'transitionEnd', () => {
+					if ( this.swipePending ) {
+						this.swipePending = false;
+						this.userNavigated = false;
+					}
 				} );
 
 				/*
@@ -586,7 +612,7 @@
 					this.$element.on( 'mouseleave' + ns, () => {
 						// Focus inside still holds the pause. Resuming here would move the slide
 						// on and make it inert, dropping that focus to the body.
-						if ( this.$element[0].contains( document.activeElement ) ) {
+						if ( this.$element[0].contains( document.activeElement ) || ! this.canResumeAutoplay() ) {
 							return;
 						}
 
@@ -617,6 +643,10 @@
 
 						// A pointer still resting on the widget holds the hover pause.
 						if ( this.shouldPauseOnHover() && this.$element[0].matches( ':hover' ) ) {
+							return;
+						}
+
+						if ( ! this.canResumeAutoplay() ) {
 							return;
 						}
 

@@ -64,7 +64,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-interactive-circle',
-			$this->get_css_assets_url( 'widget-interactive-circle', null, true, true ),
+			$this->get_css_assets_url( 'widget-interactive-circle', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);

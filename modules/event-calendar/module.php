@@ -36,7 +36,7 @@ class Module extends Module_Base {
 	public function register_styles() {
 		wp_register_style(
 			'widget-pp-event-calendar',
-			$this->get_css_assets_url( 'widget-event-calendar', null, true, true ),
+			$this->get_css_assets_url( 'widget-event-calendar', null, true ),
 			[],
 			POWERPACK_ELEMENTS_LITE_VER
 		);
