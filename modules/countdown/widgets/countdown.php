@@ -1440,7 +1440,6 @@ class Countdown extends Powerpack_Widget {
 		 ***********************************/
 		$settings['time_zone'] = "{$this->get_gmt_difference()}";
 
-		$settings['timer_exp_text'] = '';
 
 		/***********************************
 		 * Redirect link and expire message
@@ -1458,11 +1457,6 @@ class Countdown extends Powerpack_Widget {
 		if ( ! in_array( $settings['redirect_link_target'], [ '_self', '_blank' ], true ) ) {
 			$settings['redirect_link_target'] = '_self';
 		}
-
-		// The frontend inserts this as HTML. It is safe only because render() prints the
-		// settings with esc_textarea(), so entity-encoded text stays text through the
-		// textarea round trip instead of being decoded into markup.
-		$settings['timer_exp_text'] = '<div class="pp-countdown-expire-message">' . wp_kses_post( $settings['expire_message'] ) . '</div>';
 
 		return $settings;
 	}
@@ -1661,6 +1655,17 @@ class Countdown extends Powerpack_Widget {
 
 		$sr_status_id = $this->get_id() . '-sr-status';
 
+		/*
+		 * The expiry message is printed here as hidden markup, and the frontend
+		 * moves this element into the timer when it expires. It is never sent in
+		 * the settings JSON: that textarea can be forged in post content, so the
+		 * frontend must not turn anything it reads from there into HTML.
+		 */
+		$countdown_settings = $this->_get_settings();
+		$expire_message     = $countdown_settings['expire_message'];
+
+		unset( $countdown_settings['expire_message'] );
+
 		$this->add_render_attribute(
 			'pp-countdown',
 			[
@@ -1675,7 +1680,10 @@ class Countdown extends Powerpack_Widget {
 		?>
 		<div <?php $this->print_render_attribute_string( 'pp-countdown' ); ?>></div>
 		<span id="<?php echo esc_attr( $sr_status_id ); ?>" class="pp-countdown-sr-only" aria-live="polite" aria-atomic="true"></span>
-		<textarea name="pp-countdown-settings" style="display: none;"><?php echo esc_textarea( wp_json_encode( $this->_get_settings() ) ); ?></textarea>
+		<?php if ( '' !== trim( $expire_message ) ) { ?>
+			<div class="pp-countdown-expire-message" hidden><?php echo wp_kses_post( $expire_message ); ?></div>
+		<?php } ?>
+		<textarea name="pp-countdown-settings" style="display: none;"><?php echo esc_textarea( wp_json_encode( $countdown_settings ) ); ?></textarea>
 		<?php
 	}
 }

@@ -170,7 +170,9 @@
 				return;
 			}
 			elem.addClass(this._getMarker());
-			options = $.extend({}, this.defaultOptions, this._getMetadata(elem), options || {});
+			// Options are never read from the element's data-* metadata: that markup can come
+			// from post content, and every caller in PowerPack passes its options explicitly.
+			options = $.extend({}, this.defaultOptions, options || {});
 			var inst = $.extend({name: this.name, elem: elem, options: options},
 				this._instSettings(elem, options));
 			elem.data(this.name, inst); // Save instance against element
@@ -206,6 +208,8 @@
 			Metadata is specified as an attribute:
 			<code>data-&lt;plugin name>="&lt;setting name>: '&lt;value>', ..."</code>.
 			Dates should be specified as strings in this format: 'new Date(y, m-1, d)'.
+			Only numeric date arguments are accepted, and the string is never evaluated.
+			_attach() no longer reads metadata: the attribute can come from post content.
 			@private
 			@param elem {jQuery} The source element.
 			@return {object} The inline configuration or {}. */
@@ -220,8 +224,12 @@
 				data = $.parseJSON('{' + data + '}');
 				for (var name in data) { // Convert dates
 					var value = data[name];
-					if (typeof value === 'string' && value.match(/^new Date\((.*)\)$/)) {
-						data[name] = eval(value);
+					var dateArgs = typeof value === 'string' &&
+						value.match(/^new Date\(\s*(\d+(?:\s*,\s*\d+){0,6})\s*\)$/);
+					if (dateArgs) {
+						var a = $.map(dateArgs[1].split(','), function(part) { return parseInt(part, 10); });
+						data[name] = a.length === 1 ? new Date(a[0]) :
+							new Date(a[0], a[1], a[2] || 1, a[3] || 0, a[4] || 0, a[5] || 0, a[6] || 0);
 					}
 				}
 				return data;
