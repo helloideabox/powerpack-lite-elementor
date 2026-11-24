@@ -78,8 +78,25 @@
 				return parseFloat( elementorFrontend.utils.controls.getResponsiveControlValue(this.getSliderSettings(), 'space_between', 'size', device) ) || 0;
 			}
 
+			/**
+			 * The element id, but only when it is a plain identifier, for use in
+			 * selector strings. getID() comes from the element's data-id, which is
+			 * attacker-controlled on forged markup; a value such as
+			 * "<img src=x onerror=…>" concatenated into a navigation selector is
+			 * parsed as HTML by Dom7/jQuery and runs on page load. A real Elementor
+			 * id always matches, so legitimate widgets are unaffected.
+			 *
+			 * @since x.x.x
+			 */
+			getSelectorSafeID() {
+				const id = this.getID();
+
+				return /^[\w-]+$/.test( id ) ? id : '';
+			}
+
 			getSwiperOptions() {
 				const sliderSettings = this.getSliderSettings();
+				const safeId         = this.getSelectorSafeID();
 
 				const swiperOptions = {
 					grabCursor:                'yes' === sliderSettings.grab_cursor,
@@ -110,14 +127,14 @@
 				// instances on one page both bind to whichever renders first.
 				if ( sliderSettings.show_arrows ) {
 					swiperOptions.navigation = {
-						prevEl: '.swiper-button-prev-' + this.getID(),
-						nextEl: '.swiper-button-next-' + this.getID(),
+						prevEl: '.swiper-button-prev-' + safeId,
+						nextEl: '.swiper-button-next-' + safeId,
 					};
 				}
 
 				if ( sliderSettings.pagination ) {
 					swiperOptions.pagination = {
-						el: '.swiper-pagination-' + this.getID(),
+						el: '.swiper-pagination-' + safeId,
 						type: sliderSettings.pagination,
 						clickable: true
 					};

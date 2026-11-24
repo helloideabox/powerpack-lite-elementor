@@ -55,7 +55,7 @@
 			getNavigationSelectors() {
 				const selectors = super.getNavigationSelectors();
 
-				selectors.paginationEl = '.swiper-pagination-' + this.getID();
+				selectors.paginationEl = '.swiper-pagination-' + this.getSelectorSafeID();
 
 				return selectors;
 			}

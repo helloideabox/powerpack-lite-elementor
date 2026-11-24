@@ -536,9 +536,16 @@ $.PPTooltipster.prototype = {
 				
 				var selector = self._$origin.attr('data-tooltip-content'),
 					$el;
-				
-				if (selector){
-					$el = $(selector);
+
+				// Resolve the attribute only as an id selector and look the element
+				// up by id. Never pass the raw attribute to $(), which would parse a
+				// value such as "<img src=x onerror=…>" as HTML and run it.
+				if (selector && /^#[\w-]+$/.test(selector)){
+					var contentEl = document.getElementById(selector.slice(1));
+
+					if (contentEl) {
+						$el = $(contentEl);
+					}
 				}
 				
 				if ($el && $el[0]) {

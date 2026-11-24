@@ -68,7 +68,13 @@
 						tooltipOptions  = $this.data('tooltip') || {},
 						tooltipPosition = getTooltipPosition(tooltipOptions),
 						contentSelector = $this.attr('data-tooltip-content'),
-						$source         = contentSelector ? $(contentSelector) : $(),
+						// Look the content node up by id only. Passing the raw attribute
+						// to $() would parse a forged value such as "<img src=x onerror=…>"
+						// as HTML and run it.
+						contentEl       = ( contentSelector && /^#[\w-]+$/.test( contentSelector ) )
+							? document.getElementById( contentSelector.slice( 1 ) )
+							: null,
+						$source         = contentEl ? $( contentEl ) : $(),
 						tooltipConfig   = {
 							// Tooltipster core only binds pointer triggers, so drive
 							// open/close ourselves and keep focus and Escape working.

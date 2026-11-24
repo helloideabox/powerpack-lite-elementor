@@ -58,6 +58,22 @@
 			}
 
 			/**
+			 * The element id, but only when it is a plain identifier, for use in
+			 * selector strings. getID() comes from the element's data-id, which is
+			 * attacker-controlled on forged markup; a value such as
+			 * "<img src=x onerror=…>" concatenated into a navigation selector is
+			 * parsed as HTML by Dom7/jQuery and runs on page load. A real Elementor
+			 * id always matches, so legitimate widgets are unaffected.
+			 *
+			 * @since x.x.x
+			 */
+			getSelectorSafeID() {
+				const id = this.getID();
+
+				return /^[\w-]+$/.test( id ) ? id : '';
+			}
+
+			/**
 			 * Widgets write switches into data-slider-settings either as 'yes'/'' or as
 			 * true/false (the Posts skins use booleans), so accept both.
 			 */
@@ -250,9 +266,9 @@
 			 */
 			getNavigationSelectors() {
 				return {
-					prevEl:       this.isEdit ? '.elementor-swiper-button-prev' : '.swiper-button-prev-' + this.getID(),
-					nextEl:       this.isEdit ? '.elementor-swiper-button-next' : '.swiper-button-next-' + this.getID(),
-					paginationEl: this.isEdit ? '.swiper-pagination' : '.swiper-pagination-' + this.getID(),
+					prevEl:       this.isEdit ? '.elementor-swiper-button-prev' : '.swiper-button-prev-' + this.getSelectorSafeID(),
+					nextEl:       this.isEdit ? '.elementor-swiper-button-next' : '.swiper-button-next-' + this.getSelectorSafeID(),
+					paginationEl: this.isEdit ? '.swiper-pagination' : '.swiper-pagination-' + this.getSelectorSafeID(),
 				};
 			}
 
@@ -542,7 +558,7 @@
 					 */
 					this.$element.find(
 						'.elementor-swiper-button-prev, .elementor-swiper-button-next, ' +
-						'.swiper-button-prev-' + this.getID() + ', .swiper-button-next-' + this.getID()
+						'.swiper-button-prev-' + this.getSelectorSafeID() + ', .swiper-button-next-' + this.getSelectorSafeID()
 					).attr( 'aria-describedby', statusId );
 
 					if ( this.swiper.$wrapperEl ) {

@@ -42,6 +42,21 @@
 
 					let ttipPosition = ttOptions.position;
 
+					// Resolve the tooltip content node from the widget's own markup.
+					// data-tooltip-content holds an id selector (#pp-tooltip-content-…);
+					// pass the node as the `content` option so Tooltipster never reads
+					// the attribute itself and never parses it as HTML.
+					const contentSelector = $button.attr( 'data-tooltip-content' );
+					let $content = '';
+
+					if ( contentSelector && /^#[\w-]+$/.test( contentSelector ) ) {
+						const contentEl = document.getElementById( contentSelector.slice( 1 ) );
+
+						if ( contentEl ) {
+							$content = $( contentEl );
+						}
+					}
+
 					const breakpoints = elementorFrontend.config.responsive.activeBreakpoints;
 
 					let shouldSkip = false;
@@ -61,6 +76,7 @@
 					} );
 
 					$button.pptooltipster( {
+						content: $content,
 						trigger: 'custom',
 						triggerOpen: {
 							mouseenter: true,
