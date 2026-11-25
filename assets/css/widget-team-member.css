@@ -52,6 +52,7 @@
 }
 .pp-tm .pp-tm-image img {
   display: block;
+  width: 100%;
 }
 .pp-tm:hover .pp-tm-overlay-content-wrap, .pp-tm:focus-within .pp-tm-overlay-content-wrap {
   opacity: 1;

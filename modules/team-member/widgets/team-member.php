@@ -198,7 +198,9 @@ class Team_Member extends Powerpack_Widget {
 					'unit' => 'px',
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-tm-image img' => 'width: {{SIZE}}{{UNIT}};',
+					// On the wrapper, not the img: a % width must resolve against the
+					// card, and the img fills the wrapper (see SCSS) so the overlay matches it.
+					'{{WRAPPER}} .pp-tm-image' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
