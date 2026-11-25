@@ -13,9 +13,10 @@
  *   3. The catalogue's flags, only when the saved value is an unrecognised
  *      shape.
  *
- * The stored value is tri-state — a list of names, or the string 'disabled'
- * meaning none. An absent option would mean "all enabled", but PowerPack seeds
- * the option on first admin load, so it is never absent by the time this runs.
+ * The saved value is a list of names, or the string 'disabled' meaning none.
+ * Before the widget list is first saved, the server sends the default enabled
+ * list in its place, so a fresh install shows the widgets that are registered
+ * in the editor.
  */
 
 /** Sentinel the server stores when nothing is selected. */

@@ -92,13 +92,34 @@ function powerpack_elements_lite_get_default_off_modules() {
 }
 
 /**
+ * The widgets that are switched on before the widget list is first saved.
+ *
+ * Every widget this site can use, minus the ones that ship switched off. The
+ * runtime fallback below and the settings screen both read this, so a fresh
+ * install shows the same widgets as on in the settings screen and registers
+ * them in the editor.
+ *
+ * @since 3.2.2
+ * @return array List of widget names.
+ */
+function powerpack_elements_lite_get_default_enabled_modules() {
+	return array_values(
+		array_diff(
+			array_keys( powerpack_elements_lite_get_modules() ),
+			powerpack_elements_lite_get_default_off_modules()
+		)
+	);
+}
+
+/**
  * The widgets that are switched on, as a list of names.
  *
- * Three shapes reach here. An unsaved option is false, and means every widget
- * that does not ship switched off is on. The string 'disabled' is what the old
- * settings screen wrote when every widget was switched off — it is not an array
- * either, so it used to fall through to "everything on" and turn the whole
- * library back on. Anything else is the stored list.
+ * Three shapes reach here. An unsaved option is false, and means the default
+ * set is on, see powerpack_elements_lite_get_default_enabled_modules(). The
+ * string 'disabled' is what the settings screen writes when every widget is
+ * switched off — it is not an array either, so it used to fall through to
+ * "everything on" and turn the whole library back on. Anything else is the
+ * stored list.
  *
  * @since 3.0.0
  * @return array
@@ -109,12 +130,7 @@ function powerpack_elements_lite_get_enabled_modules() {
 	if ( 'disabled' === $enabled_modules ) {
 		$enabled_modules = [];
 	} elseif ( ! is_array( $enabled_modules ) ) {
-		$enabled_modules = array_values(
-			array_diff(
-				array_keys( powerpack_elements_lite_get_modules() ),
-				powerpack_elements_lite_get_default_off_modules()
-			)
-		);
+		$enabled_modules = powerpack_elements_lite_get_default_enabled_modules();
 	}
 
 	return \PowerpackElementsLite\Classes\PP_Helper::apply_deprecated_filter(

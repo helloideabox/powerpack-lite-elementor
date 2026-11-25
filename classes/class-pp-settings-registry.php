@@ -103,6 +103,9 @@ final class PP_Settings_Registry {
 	 *   aliases   For 'list', a callable returning a former name => current name
 	 *             map applied to the stored value before a save merges into it.
 	 *   default   Value returned when nothing is stored.
+	 *   default_callback  Callable returning the value when nothing is stored,
+	 *             used in place of 'default' on read. For defaults that depend
+	 *             on the site, such as which widgets ship switched on.
 	 *
 	 * @since 3.0.0
 	 * @return array
@@ -114,16 +117,23 @@ final class PP_Settings_Registry {
 		 * The widget library. Stored as a plain list of widget names, or the
 		 * string 'disabled' when nothing is selected — never an empty array,
 		 * because consumers read a non-'disabled' non-array as "all enabled".
+		 *
+		 * Until the list is first saved, the runtime registers the widgets that
+		 * ship switched on, so the screen has to show that same set. Reading
+		 * 'disabled' here instead showed every widget as off on a fresh
+		 * install, and the first save from that state switched off every widget
+		 * the user had not turned back on.
 		 */
 		$fields['pp_elementor_modules'] = [
-			'group'    => 'modules',
-			'store'    => 'option',
-			'type'     => 'list',
-			'strategy' => self::ON_EMPTY_SENTINEL,
-			'cap'      => 'manage_options',
-			'choices'  => 'powerpack_elements_lite_get_modules',
-			'aliases'  => 'powerpack_elements_lite_get_legacy_module_names',
-			'default'  => self::NONE_SELECTED,
+			'group'            => 'modules',
+			'store'            => 'option',
+			'type'             => 'list',
+			'strategy'         => self::ON_EMPTY_SENTINEL,
+			'cap'              => 'manage_options',
+			'choices'          => 'powerpack_elements_lite_get_modules',
+			'aliases'          => 'powerpack_elements_lite_get_legacy_module_names',
+			'default'          => self::NONE_SELECTED,
+			'default_callback' => 'powerpack_elements_lite_get_default_enabled_modules',
 		];
 
 		$fields['pp_elementor_extensions'] = [
@@ -267,13 +277,13 @@ final class PP_Settings_Registry {
 
 		if ( 'settings' === $field['store'] ) {
 			$settings = self::get_settings_array();
-			$value    = isset( $settings[ $key ] ) ? $settings[ $key ] : $field['default'];
+			$value    = isset( $settings[ $key ] ) ? $settings[ $key ] : self::get_default( $field );
 		} else {
 			$network_override = isset( $field['network_override'] ) ? $field['network_override'] : true;
 			$value            = self::read_option( $key, $network_override, $network );
 
 			if ( false === $value ) {
-				$value = $field['default'];
+				$value = self::get_default( $field );
 			}
 		}
 
@@ -282,6 +292,21 @@ final class PP_Settings_Registry {
 		}
 
 		return $value;
+	}
+
+	/**
+	 * The value a field reads as while nothing is stored.
+	 *
+	 * @since 3.2.2
+	 * @param array $field Field descriptor.
+	 * @return mixed
+	 */
+	private static function get_default( $field ) {
+		if ( ! empty( $field['default_callback'] ) && is_callable( $field['default_callback'] ) ) {
+			return call_user_func( $field['default_callback'] );
+		}
+
+		return isset( $field['default'] ) ? $field['default'] : null;
 	}
 
 	/**

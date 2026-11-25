@@ -288,6 +288,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Security Fix: Countdown Timer - The timer no longer reads options or the expiry message from markup that could be forged in post content
 * Security Fix: Buttons, Hotspots, Pricing Table - Tooltip content is now looked up by element ID only, so a forged tooltip attribute can no longer inject HTML
 * Security Fix: Posts, Instagram Feed, Content Ticker, Info Box Carousel, Logo Carousel, Team Member Carousel - Carousel arrows and pagination no longer build selectors from an unvalidated element ID
+* Fix: Settings - On a new install, the Elements screen showed every widget as switched off even though they were available in the editor, and the first save turned off every widget not switched back on
 
 = 3.2.1 - November 16, 2026 =
 Important: On RTL sites, after updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Price Menu Background Color fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
