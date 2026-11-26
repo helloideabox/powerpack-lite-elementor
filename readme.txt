@@ -284,7 +284,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.2.2 - TBD =
+= 3.2.2 - November 26, 2026 =
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Team Member Image Width fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
 
 * Security Fix: Content Reveal - Improved code security in the button text and template selection
