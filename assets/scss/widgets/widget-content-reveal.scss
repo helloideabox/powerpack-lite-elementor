@@ -49,10 +49,6 @@
     padding: 12px 24px;
     overflow: hidden;
     position: relative;
-    top: 0;
-    bottom: 0;
-    inset-inline-start: 0;
-    inset-inline-end: 0;
     text-align: center;
     cursor: pointer;
     transition: all 0.4s ease-in-out;
@@ -100,8 +96,9 @@
 
 .pp-content-revealed {
 
+    // Same element as .pp-content-reveal-button-content, which lays it out as a flex row.
     .pp-content-reveal-button-open {
-        display: inline;
+        display: flex;
     }
 
     .pp-content-reveal-button-closed {

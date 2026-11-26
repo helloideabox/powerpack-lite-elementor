@@ -2,9 +2,19 @@
 Release date: TBD
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Team Member Image Width fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
 
+* Security Fix: Content Reveal - Improved code security in the button text and template selection
 * Security Fix: Countdown Timer - The timer no longer reads options or the expiry message from markup that could be forged in post content
 * Security Fix: Buttons, Hotspots, Pricing Table - Tooltip content is now looked up by element ID only, so a forged tooltip attribute can no longer inject HTML
 * Security Fix: Posts, Instagram Feed, Content Ticker, Info Box Carousel, Logo Carousel, Team Member Carousel - Carousel arrows and pagination no longer build selectors from an unvalidated element ID
+* Fix: Content Reveal - In Lines mode, the collapsed height now matches the number of visible lines for headings, lists and images as well as paragraphs, and is recalculated when the screen size changes or fonts and images finish loading
+* Fix: Content Reveal - When the content fits within the visible amount, the button and separator are hidden and the content no longer leaves empty space below it
+* Fix: Content Reveal - Shortcodes in the content were not rendered, and dynamic tags could show values cached from an earlier page
+* Fix: Content Reveal - In a Loop Grid, every item shared the same content ID, so the button could point screen readers at the wrong item
+* Fix: Content Reveal - Button Spacing set in em, rem or % was applied as px
+* Fix: Content Reveal - The button icon spacing was on the wrong side on RTL sites
+* Fix: Content Reveal - The Icon Position and Icon Spacing options were shown even when no icon was selected, and the Visible Lines options were shown with Content Type set to Template
+* Fix: Content Reveal - With WPML, a template whose translation was not published could still be displayed
+* Fix: Content Reveal - Changing Transition Speed or Scroll to Top in the editor now takes effect without reloading the preview
 * Fix: Settings - On a new install, the Elements screen showed every widget as switched off even though they were available in the editor, and the first save turned off every widget not switched back on
 * Fix: Team Member - With Image Width set in % (or another relative unit), the photo was pushed to the left edge of the card instead of following the widget's alignment
 

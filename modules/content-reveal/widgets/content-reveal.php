@@ -3,7 +3,6 @@ namespace PowerpackElementsLite\Modules\ContentReveal\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
-use PowerpackElementsLite\Classes\PP_Config;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -20,12 +19,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Content Reveal Widget
+ *
+ * @since 2.5.0
  */
 class Content_Reveal extends Powerpack_Widget {
 
 	/**
+	 * How many times each content ID has been printed in this request.
+	 *
+	 * A Loop Grid renders the same element once per post, so get_id() alone repeats.
+	 *
+	 * @since 3.2.2
+	 * @var array
+	 */
+	private static $content_id_counts = [];
+
+	/**
 	 * Retrieve Content Reveal widget name.
 	 *
+	 * @since 2.5.0
 	 * @access public
 	 *
 	 * @return string Widget name.
@@ -37,6 +49,7 @@ class Content_Reveal extends Powerpack_Widget {
 	/**
 	 * Retrieve Content Reveal widget title.
 	 *
+	 * @since 2.5.0
 	 * @access public
 	 *
 	 * @return string Widget title.
@@ -48,6 +61,7 @@ class Content_Reveal extends Powerpack_Widget {
 	/**
 	 * Retrieve Content Reveal widget icon.
 	 *
+	 * @since 2.5.0
 	 * @access public
 	 *
 	 * @return string Widget icon.
@@ -61,6 +75,7 @@ class Content_Reveal extends Powerpack_Widget {
 	 *
 	 * Retrieve the list of keywords the Content Reveal widget belongs to.
 	 *
+	 * @since 2.5.0
 	 * @access public
 	 *
 	 * @return array Widget keywords.
@@ -69,8 +84,16 @@ class Content_Reveal extends Powerpack_Widget {
 		return parent::get_widget_keywords( 'Content_Reveal' );
 	}
 
+	/**
+	 * Whether the widget output is dynamic and must skip Elementor's element cache.
+	 *
+	 * @since 2.7.23
+	 * @access protected
+	 *
+	 * @return bool
+	 */
 	protected function is_dynamic_content(): bool {
-		return false;
+		return true;
 	}
 
 	/**
@@ -78,6 +101,7 @@ class Content_Reveal extends Powerpack_Widget {
 	 *
 	 * Used to set scripts dependencies required to run the widget.
 	 *
+	 * @since 2.5.0
 	 * @access public
 	 *
 	 * @return array Widget scripts dependencies.
@@ -102,6 +126,14 @@ class Content_Reveal extends Powerpack_Widget {
 		return [ 'widget-pp-content-reveal' ];
 	}
 
+	/**
+	 * Whether Elementor should print the inner `.elementor-widget-container` wrapper.
+	 *
+	 * @since 2.8.3
+	 * @access public
+	 *
+	 * @return bool
+	 */
 	public function has_widget_inner_wrapper(): bool {
 		return ! PP_Helper::is_feature_active( 'e_optimized_markup' );
 	}
@@ -155,16 +187,16 @@ class Content_Reveal extends Powerpack_Widget {
 
 		$this->add_control(
 			'template',
-			array(
+			[
 				'label'       => esc_html__( 'Choose Template', 'powerpack-lite-for-elementor' ),
 				'type'        => 'pp-query',
 				'label_block' => false,
 				'multiple'    => false,
 				'query_type'  => 'templates-all',
-				'condition'   => array(
+				'condition'   => [
 					'content_type' => 'template',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
@@ -210,6 +242,8 @@ class Content_Reveal extends Powerpack_Widget {
 				'type'                  => Controls_Manager::SWITCHER,
 				'default'               => 'yes',
 				'return_value'          => 'yes',
+				'frontend_available'    => true,
+				'render_type'           => 'none',
 			]
 		);
 
@@ -219,6 +253,8 @@ class Content_Reveal extends Powerpack_Widget {
 				'label'                 => esc_html__( 'Transition Speed', 'powerpack-lite-for-elementor' ),
 				'type'                  => Controls_Manager::SLIDER,
 				'dynamic'               => [ 'active' => true ],
+				'frontend_available'    => true,
+				'render_type'           => 'none',
 				'default'               => [
 					'size'  => 0.5,
 				],
@@ -313,6 +349,7 @@ class Content_Reveal extends Powerpack_Widget {
 					],
 				],
 				'condition'             => [
+					'content_type' => 'content',
 					'visible_type' => 'lines',
 				],
 			]
@@ -325,6 +362,7 @@ class Content_Reveal extends Powerpack_Widget {
 				'raw'                   => esc_html__( 'Make sure your WYSIWYG content is valid HTML.', 'powerpack-lite-for-elementor' ),
 				'content_classes'       => 'elementor-panel-alert elementor-panel-alert-warning',
 				'condition'             => [
+					'content_type' => 'content',
 					'visible_type' => 'lines',
 				],
 			]
@@ -373,7 +411,8 @@ class Content_Reveal extends Powerpack_Widget {
 		$this->start_controls_tabs( 'tabs_button_content' );
 
 		$this->start_controls_tab(
-			'tab_button_closed', [
+			'tab_button_closed',
+			[
 				'label'                 => esc_html__( 'Content Unreveal', 'powerpack-lite-for-elementor' ),
 			]
 		);
@@ -395,17 +434,18 @@ class Content_Reveal extends Powerpack_Widget {
 				'type'                  => Controls_Manager::ICONS,
 				'label_block'           => false,
 				'skin'                  => 'inline',
-				'default'               => array(
+				'default'               => [
 					'value'   => 'fas fa-angle-down',
 					'library' => 'fa-solid',
-				),
+				],
 			]
 		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
-			'tab_button_open', [
+			'tab_button_open',
+			[
 				'label'                 => esc_html__( 'Content Reveal', 'powerpack-lite-for-elementor' ),
 			]
 		);
@@ -427,10 +467,10 @@ class Content_Reveal extends Powerpack_Widget {
 				'type'                  => Controls_Manager::ICONS,
 				'label_block'           => false,
 				'skin'                  => 'inline',
-				'default'               => array(
+				'default'               => [
 					'value'   => 'fas fa-angle-up',
 					'library' => 'fa-solid',
-				),
+				],
 			]
 		);
 
@@ -451,12 +491,12 @@ class Content_Reveal extends Powerpack_Widget {
 					'relation'  => 'or',
 					'terms'     => [
 						[
-							'name' => 'button_icon_closed',
+							'name' => 'button_icon_closed[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
 						[
-							'name' => 'button_icon_open',
+							'name' => 'button_icon_open[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
@@ -542,9 +582,6 @@ class Content_Reveal extends Powerpack_Widget {
 				'label'                 => esc_html__( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'                  => Controls_Manager::DIMENSIONS,
 				'size_units'            => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'default'               => [
-					'size'      => 10,
-				],
 				'selectors'             => [
 					'{{WRAPPER}} .pp-content-reveal-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
@@ -596,7 +633,6 @@ class Content_Reveal extends Powerpack_Widget {
 				'name'                  => 'separator_background',
 				'types'                 => [ 'gradient', 'classic' ],
 				'selector'              => '{{WRAPPER}} .pp-content-reveal-saparator',
-				'default'               => 'gradient',
 				'condition'             => [
 					'separator' => 'yes',
 				],
@@ -644,7 +680,7 @@ class Content_Reveal extends Powerpack_Widget {
 					],
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-content-reveal-buttons-wrapper' => 'margin-top: {{SIZE}}px',
+					'{{WRAPPER}} .pp-content-reveal-buttons-wrapper' => 'margin-top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -722,12 +758,12 @@ class Content_Reveal extends Powerpack_Widget {
 					'relation' => 'or',
 					'terms' => [
 						[
-							'name' => 'button_icon_open',
+							'name' => 'button_icon_open[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
 						[
-							'name' => 'button_icon_closed',
+							'name' => 'button_icon_closed[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
@@ -756,8 +792,6 @@ class Content_Reveal extends Powerpack_Widget {
 			[
 				'name'                  => 'button_border',
 				'label'                 => esc_html__( 'Border', 'powerpack-lite-for-elementor' ),
-				'placeholder'           => '1px',
-				'default'               => '1px',
 				'selector'              => '{{WRAPPER}} .pp-content-reveal-button-inner',
 			]
 		);
@@ -831,12 +865,12 @@ class Content_Reveal extends Powerpack_Widget {
 					'relation' => 'or',
 					'terms' => [
 						[
-							'name' => 'button_icon_open',
+							'name' => 'button_icon_open[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
 						[
-							'name' => 'button_icon_closed',
+							'name' => 'button_icon_closed[value]',
 							'operator' => '!==',
 							'value' => '',
 						],
@@ -879,17 +913,13 @@ class Content_Reveal extends Powerpack_Widget {
 				'label'                 => esc_html__( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'                  => Controls_Manager::DIMENSIONS,
 				'size_units'            => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
-				'default'               => [
-					'size'      => '10',
-					'unit'      => 'px',
-				],
 				'selectors'             => [
 					'{{WRAPPER}} .pp-content-reveal-button-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
-		$this->add_responsive_control(
+		$this->add_control(
 			'icon_style_heading',
 			[
 				'label'                 => esc_html__( 'Icon', 'powerpack-lite-for-elementor' ),
@@ -964,8 +994,8 @@ class Content_Reveal extends Powerpack_Widget {
 					],
 				],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-button-icon-before .pp-button-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-button-icon-after .pp-button-icon' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-button-icon-before .pp-button-icon' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-button-icon-after .pp-button-icon' => 'margin-inline-start: {{SIZE}}{{UNIT}};',
 				],
 				'conditions'            => [
 					'relation' => 'or',
@@ -989,9 +1019,12 @@ class Content_Reveal extends Powerpack_Widget {
 	}
 
 	/**
-	 * Render content.
+	 * Get the content to reveal: the WYSIWYG content or the rendered template.
 	 *
 	 * @since 2.5.0
+	 * @access protected
+	 *
+	 * @return string Content HTML, or an empty string when there is nothing to show.
 	 */
 	protected function get_content_type() {
 		$settings     = $this->get_settings_for_display();
@@ -1000,37 +1033,50 @@ class Content_Reveal extends Powerpack_Widget {
 
 		switch ( $content_type ) {
 			case 'content':
-				$output = $settings['content'];
+				$output = $this->parse_text_editor( $settings['content'] );
 				break;
 
 			case 'template':
-				if ( 'publish' !== get_post_status( $settings['template'] ) ) {
-					return;
-				}
+				// Resolve the translation first, then check the template that will actually render.
+				$template_id = absint( apply_filters( 'wpml_object_id', absint( $settings['template'] ), 'elementor_library', true ) );
 
-				$template_id = apply_filters( 'wpml_object_id', $settings['template'], 'elementor_library', true );
+				if ( ! $template_id || 'elementor_library' !== get_post_type( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
+					return '';
+				}
 
 				$output = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id );
 				break;
 
 			default:
-				return;
+				return '';
 		}
 
 		return $output;
 	}
 
+	/**
+	 * Render the widget output on the frontend.
+	 *
+	 * @since 2.5.0
+	 * @access protected
+	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
 		$content_id  = 'pp-content-reveal-content-' . $this->get_id();
+
+		// The first render keeps the plain ID (existing custom CSS may target it); repeats get a suffix.
+		self::$content_id_counts[ $content_id ] = ( self::$content_id_counts[ $content_id ] ?? 0 ) + 1;
+
+		if ( 1 < self::$content_id_counts[ $content_id ] ) {
+			$content_id .= '-' . self::$content_id_counts[ $content_id ];
+		}
 		$is_expanded = ( 'reveal' === $settings['default_content_state'] );
 
 		$this->add_render_attribute( [
 			'wrapper' => [
 				'class'           => 'pp-content-reveal-content-wrapper',
 				'id'              => $content_id,
-				'data-speed'      => $settings['speed_unreveal']['size'],
 				'data-visibility' => ( 'content' === $settings['content_type'] ) ? $settings['visible_type'] : 'pixels',
 			],
 			'button'  => [
@@ -1069,10 +1115,6 @@ class Content_Reveal extends Powerpack_Widget {
 			$this->add_render_attribute( 'wrapper', 'class', 'pp-content-revealed-wrapper' );
 		}
 
-		if ( 'yes' === $settings['scroll_top'] ) {
-			$this->add_render_attribute( 'wrapper', 'data-scroll-top', 'yes' );
-		}
-
 		if ( 'template' === $settings['content_type'] || ( 'content' === $settings['content_type'] && 'pixels' === $settings['visible_type'] ) ) {
 			// A visible amount of 0 is valid - it hides the content entirely - so check for a number, not for truthiness.
 			if ( is_numeric( $settings['visible_amount']['size'] ) ) {
@@ -1084,7 +1126,7 @@ class Content_Reveal extends Powerpack_Widget {
 			$this->add_render_attribute( 'wrapper', 'data-lines', $settings['visible_lines']['size'] );
 		}
 
-		if ( $settings['button_icon_open'] || $settings['button_icon_closed'] ) {
+		if ( ! empty( $settings['button_icon_open']['value'] ) || ! empty( $settings['button_icon_closed']['value'] ) ) {
 			$this->add_render_attribute( 'button', 'class', 'pp-button-icon-' . $settings['button_icon_position'] );
 		}
 
@@ -1102,29 +1144,25 @@ class Content_Reveal extends Powerpack_Widget {
 		</div>
 		<div class="pp-content-reveal-buttons-wrapper">
 			<div <?php $this->print_render_attribute_string( 'button' ); ?>>
-				<span class="pp-content-reveal-button pp-content-reveal-button-open">
-					<span class="pp-content-reveal-button-content">
-						<?php if ( $settings['button_icon_open']['value'] ) { ?>
-							<span class="pp-button-icon pp-icon" aria-hidden="true"><?php Icons_Manager::render_icon( $settings['button_icon_open'] ); ?></span>
-						<?php } ?>
-						<?php if ( $settings['button_text_open'] ) { ?>
-							<span class="pp-content-reveal-button-text">
-								<?php $this->print_unescaped_setting( 'button_text_open' ); ?>
-							</span>
-						<?php } ?>
-					</span>
+				<span class="pp-content-reveal-button pp-content-reveal-button-open pp-content-reveal-button-content">
+					<?php if ( ! empty( $settings['button_icon_open']['value'] ) ) { ?>
+						<span class="pp-button-icon pp-icon" aria-hidden="true"><?php Icons_Manager::render_icon( $settings['button_icon_open'] ); ?></span>
+					<?php } ?>
+					<?php if ( $settings['button_text_open'] ) { ?>
+						<span class="pp-content-reveal-button-text">
+							<?php echo wp_kses_post( $settings['button_text_open'] ); ?>
+						</span>
+					<?php } ?>
 				</span>
-				<span class="pp-content-reveal-button pp-content-reveal-button-closed">
-					<span class="pp-content-reveal-button-content">
-						<?php if ( $settings['button_icon_closed']['value'] ) { ?>
-							<span class="pp-button-icon pp-icon" aria-hidden="true"><?php Icons_Manager::render_icon( $settings['button_icon_closed'] ); ?></span>
-						<?php } ?>
-						<?php if ( $settings['button_text_closed'] ) { ?>
-							<span class="pp-content-reveal-button-text">
-								<?php $this->print_unescaped_setting( 'button_text_closed' ); ?>
-							</span>
-						<?php } ?>
-					</span>
+				<span class="pp-content-reveal-button pp-content-reveal-button-closed pp-content-reveal-button-content">
+					<?php if ( ! empty( $settings['button_icon_closed']['value'] ) ) { ?>
+						<span class="pp-button-icon pp-icon" aria-hidden="true"><?php Icons_Manager::render_icon( $settings['button_icon_closed'] ); ?></span>
+					<?php } ?>
+					<?php if ( $settings['button_text_closed'] ) { ?>
+						<span class="pp-content-reveal-button-text">
+							<?php echo wp_kses_post( $settings['button_text_closed'] ); ?>
+						</span>
+					<?php } ?>
 				</span>
 			</div>
 		</div>
