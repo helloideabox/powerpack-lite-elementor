@@ -1,5 +1,6 @@
 /**
- * Site Builder: headers and footers built in Elementor, and where each shows.
+ * Site Builder: headers, footers and content templates built in Elementor,
+ * and where each shows.
  *
  * Not a registry panel. Templates are posts with their own routes, and every
  * change here is saved as it is made, so nothing on this panel joins the
@@ -57,13 +58,25 @@ let lastData = null;
 let lastFilter = 'all';
 
 /*
- * The sidebar's headings, shown only when there is more than one. The store
- * group holds the locked Pro types.
+ * The sidebar's headings, shown only when there is more than one. Each also
+ * filters to its own types. The store group holds the locked Pro types.
  */
 const GROUPS = [
 	{
 		key: 'site',
 		label: () => __( 'Site', 'powerpack-lite-for-elementor' ),
+		emptyTitle: () => __( 'No headers or footers yet', 'powerpack-lite-for-elementor' ),
+		emptyText: () => __( 'Headers and footers replace your theme’s on the pages you choose.', 'powerpack-lite-for-elementor' ),
+	},
+	{
+		key: 'content',
+		label: () => __( 'Content', 'powerpack-lite-for-elementor' ),
+		emptyTitle: () => __( 'No content templates yet', 'powerpack-lite-for-elementor' ),
+		emptyText: () =>
+			__(
+				'Content templates lay out single posts and pages, archives, search results and the 404 page.',
+				'powerpack-lite-for-elementor'
+			),
 	},
 	{
 		key: 'woocommerce',
@@ -150,7 +163,9 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 			link.focus( { preventScroll: true } );
 		}
 
-		if ( ! arrival.rules.include.length ) {
+		const definition = data.types.find( ( item ) => item.value === arrival.type );
+
+		if ( definition && ! definition.fixedRule && ! arrival.rules.include.length ) {
 			setEditingRules( arrival );
 		}
 
@@ -283,12 +298,19 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 
 	const templates = [ ...data.templates ].sort( byTypeThenPriority( data.types.map( ( type ) => type.value ) ) );
 
+	// A type the server no longer lists belongs to no group, so it shows under All alone.
+	const groupOf = ( type ) => {
+		const definition = allTypes.find( ( item ) => item.value === type );
+
+		return definition ? definition.group || 'site' : '';
+	};
+
 	const groups = GROUPS.map( ( group ) => ( {
 		...group,
-		types: allTypes.filter( ( type ) => ( type.group || 'site' ) === group.key ),
+		types: allTypes.filter( ( type ) => groupOf( type.value ) === group.key ),
 	} ) ).filter( ( group ) => group.types.length );
 
-	// Headings only when there is more than one: without WooCommerce, "Site" above Headers and Footers says nothing.
+	// Headings only when there is more than one.
 	const grouped = groups.length > 1;
 
 	// The URL or a previous visit may name a type this site no longer has.
@@ -303,14 +325,21 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 			return template.type === activeType.value;
 		}
 
-		return activeGroup ? 'site' === activeGroup.key : true;
+		return activeGroup ? groupOf( template.type ) === activeGroup.key : true;
 	};
 
 	const shown = templates.filter( matches );
 	const count = ( type ) => templates.filter( ( item ) => item.type === type ).length;
+	const groupCount = ( group ) => templates.filter( ( item ) => groupOf( item.type ) === group.key ).length;
 
-	// What Add New starts on: the type in view, if it is one this edition has.
-	const newType = activeType && ! isLocked( activeType.value ) ? activeType.value : '';
+	// What Add New starts on: the type in view, else the first of the group in view, if this edition has it.
+	let newType = '';
+
+	if ( activeType && ! isLocked( activeType.value ) ) {
+		newType = activeType.value;
+	} else if ( activeGroup && 'woocommerce' !== activeGroup.key ) {
+		newType = activeGroup.types[ 0 ].value;
+	}
 
 	/*
 	 * Types carry the icon from their card in the Add New dialog; All and the
@@ -391,7 +420,7 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 	const renderEmpty = () => {
 		let title = __( 'No templates yet', 'powerpack-lite-for-elementor' );
 		let text = __(
-			'Create a header or footer, design it in Elementor, then pick the pages it replaces your theme’s on.',
+			'Create a header, footer or post layout, design it in Elementor, then pick the pages it replaces your theme’s on.',
 			'powerpack-lite-for-elementor'
 		);
 		let action = __( 'Add New Template', 'powerpack-lite-for-elementor' );
@@ -402,9 +431,9 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 			text = activeType.description;
 			/* translators: %s: template type, e.g. "Header" */
 			action = sprintf( __( 'Add %s Template', 'powerpack-lite-for-elementor' ), activeType.label );
-		} else if ( activeGroup ) {
-			title = __( 'No headers or footers yet', 'powerpack-lite-for-elementor' );
-			text = __( 'Headers and footers replace your theme’s on the pages you choose.', 'powerpack-lite-for-elementor' );
+		} else if ( activeGroup && activeGroup.emptyTitle ) {
+			title = activeGroup.emptyTitle();
+			text = activeGroup.emptyText();
 		}
 
 		return (
@@ -439,7 +468,7 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 						return (
 							<Fragment key={ group.key }>
 								{ grouped &&
-									navItem( group.key, group.label(), templates.length, ' is-group', null, lockedGroup ) }
+									navItem( group.key, group.label(), groupCount( group ), ' is-group', null, lockedGroup ) }
 								{ group.types.map( ( type ) =>
 									navItem(
 										type.value,
@@ -671,6 +700,7 @@ export default function SiteBuilderPanel( { initialFilter = '' } ) {
 				<DisplayRulesModal
 					template={ editingRules }
 					typeLabel={ typeLabel( editingRules.type ) }
+					fixedRule={ typeOf( editingRules.type ).fixedRule }
 					onClose={ () => setEditingRules( null ) }
 					onSaved={ ( template ) => {
 						replace( template );

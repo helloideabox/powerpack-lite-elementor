@@ -292,14 +292,20 @@ final class PP_Site_Builder_REST {
 
 		foreach ( PP_Site_Builder::get_type_definitions() as $value => $definition ) {
 			$types[] = [
-				'value'       => $value,
-				'label'       => $definition['label'],
-				'plural'      => $definition['plural'],
-				'group'       => $definition['group'],
+				'value'          => $value,
+				'label'          => $definition['label'],
+				'plural'         => $definition['plural'],
+				'group'          => $definition['group'],
 
 				// A type added through the filter may come without one.
-				'description' => isset( $definition['description'] ) ? $definition['description'] : '',
-				'defaultRule' => empty( $definition['default_rule'] ) ? null : $definition['default_rule'],
+				'description'    => isset( $definition['description'] ) ? $definition['description'] : '',
+
+				// A type tied to one page: the screen shows its page instead of a rules editor.
+				'fixedRule'      => empty( $definition['fixed_rule'] ) ? null : $definition['fixed_rule'],
+				'defaultRule'    => empty( $definition['default_rule'] ) ? null : $definition['default_rule'],
+
+				// Add New offers several places at once rather than one.
+				'multiplePlaces' => ! empty( $definition['multiple_places'] ),
 			];
 		}
 
@@ -321,6 +327,10 @@ final class PP_Site_Builder_REST {
 	 * Entire site would swap the live header for a blank one the moment the
 	 * editor opened. Publishing it in Elementor turns it on.
 	 *
+	 * A type that belongs on one page, such as 404 Page, gets that page as
+	 * its rule straight away, since there is no other choice to make, and
+	 * starts inactive for the same reason.
+	 *
 	 * @since 3.2.0
 	 * @param \WP_REST_Request $request Request.
 	 * @return \WP_REST_Response|\WP_Error
@@ -329,12 +339,17 @@ final class PP_Site_Builder_REST {
 		$type  = PP_Site_Builder::sanitize_type( $request['type'] );
 		$types = PP_Site_Builder::get_types();
 		$title = '' !== $request['title'] ? $request['title'] : $types[ $type ];
-		$rules = PP_Site_Builder_Rules::sanitize( null === $request['rules'] ? [] : $request['rules'] );
 
-		$refused = self::refused_rules( $type, $rules );
+		$definition = PP_Site_Builder::get_type_definition( $type );
+		$fixed      = empty( $definition['fixed_rule'] ) ? '' : $definition['fixed_rule'];
+		$rules      = PP_Site_Builder_Rules::sanitize( $fixed ? [ 'include' => [ $fixed ] ] : ( null === $request['rules'] ? [] : $request['rules'] ) );
 
-		if ( $refused ) {
-			return $refused;
+		if ( ! $fixed ) {
+			$refused = self::refused_rules( $type, $rules );
+
+			if ( $refused ) {
+				return $refused;
+			}
 		}
 
 		$id = wp_insert_post( [
@@ -709,11 +724,18 @@ final class PP_Site_Builder_REST {
 	 * @return \WP_REST_Response
 	 */
 	public static function get_rule_options( $request ) {
-		$option = function ( $value, $pro = false ) {
+		$type       = $request['type'];
+		$definition = PP_Site_Builder::get_type_definition( $type );
+		$warnings   = $definition && ! empty( $definition['rule_warnings'] ) ? (array) $definition['rule_warnings'] : [];
+
+		$option = function ( $value, $pro = false ) use ( $warnings ) {
 			return [
-				'value' => $value,
-				'label' => PP_Site_Builder_Rules::describe( $value ),
-				'pro'   => $pro,
+				'value'   => $value,
+				'label'   => PP_Site_Builder_Rules::describe( $value ),
+				'pro'     => $pro,
+
+				// Shown when the rule is picked, for one that is allowed but easy to regret.
+				'warning' => isset( $warnings[ $value ] ) ? (string) $warnings[ $value ] : null,
 			];
 		};
 
@@ -766,11 +788,13 @@ final class PP_Site_Builder_REST {
 			],
 		];
 
-		$type = $request['type'];
-
+		/*
+		 * A Pro option names a term once one is picked, so it is allowed if
+		 * any term would be; any ID shows that.
+		 */
 		foreach ( $groups as $index => $group ) {
 			$groups[ $index ]['options'] = array_values( array_filter( $group['options'], function ( $item ) use ( $type ) {
-				return PP_Site_Builder::rule_allowed( $type, $item['value'] );
+				return PP_Site_Builder::rule_allowed( $type, $item['value'] . ( $item['pro'] ? '/1' : '' ) );
 			} ) );
 		}
 
@@ -827,9 +851,19 @@ final class PP_Site_Builder_REST {
 			return [];
 		}
 
+		// Elementor Pro's template types for each PowerPack type it competes with.
+		$pro_types = [
+			'header'         => 'header',
+			'footer'         => 'footer',
+			'single'         => [ 'single', 'single-post', 'single-page' ],
+			'archive'        => 'archive',
+			'search_results' => 'search-results',
+			'not_found'      => 'error-404',
+		];
+
 		$types = [];
 
-		foreach ( [ 'header', 'footer' ] as $type ) {
+		foreach ( $pro_types as $type => $pro_type ) {
 			$ids = get_posts( [
 				'post_type'        => 'elementor_library',
 				'post_status'      => 'publish',
@@ -839,8 +873,9 @@ final class PP_Site_Builder_REST {
 				'suppress_filters' => true,
 				'meta_query'       => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 					[
-						'key'   => '_elementor_template_type',
-						'value' => $type,
+						'key'     => '_elementor_template_type',
+						'value'   => (array) $pro_type,
+						'compare' => 'IN',
 					],
 					[
 						'key'     => '_elementor_conditions',

@@ -148,4 +148,29 @@ pp_check( 'rules naming a kind of page are free', array_filter( array_map( [ SB:
 pp_check( 'a rule from Pro still matches here', R::rule_matches( 'singular/page/5', $page ), true );
 pp_check( 'a stored priority still decides, as in Pro', R::resolve( [ entry( 1, inc( 'entire_site' ), 20 ), entry( 2, inc( 'front_page' ), 10 ) ], $front ), 1 );
 
+echo "\nContent types: the rules each takes, as in Pro\n";
+$types = SB::get_type_definitions();
+foreach ( [ 'single' => 'pp-single', 'archive' => 'pp-archive', 'search_results' => 'pp-search-results', 'not_found' => 'pp-not-found' ] as $type => $document ) {
+	pp_check( "$type is a content type with Pro's document type", [ $types[ $type ]['group'], SB::get_document_type( $type ) ], [ 'content', $document ] );
+	pp_check( "$type offers Full width then Canvas", SB::get_layouts( $type ), [ 'full_width', 'canvas' ] );
+}
+pp_check( 'header and footer take any rule', [ SB::rule_allowed( 'header', 'entire_site' ), SB::rule_allowed( 'footer', 'singular/page/5' ) ], [ true, true ] );
+pp_check( 'an unknown type or empty rule takes nothing', [ SB::rule_allowed( 'nope', 'entire_site' ), SB::rule_allowed( 'header', '' ) ], [ false, false ] );
+foreach ( [ 'singular/post', 'singular/page', 'front_page', 'singular/page/5', 'singular_in/category/3' ] as $rule ) {
+	pp_check( "single takes $rule", SB::rule_allowed( 'single', $rule ), true );
+}
+foreach ( [ 'singular', 'entire_site', 'archive', 'blog', 'search', 'not_found', 'singular_in/category' ] as $rule ) {
+	pp_check( "single refuses $rule", SB::rule_allowed( 'single', $rule ), false );
+}
+foreach ( [ 'archive', 'blog', 'archive/post', 'archive/author', 'archive/date', 'archive/taxonomy', 'archive/taxonomy/category', 'archive/taxonomy/category/3' ] as $rule ) {
+	pp_check( "archive takes $rule", SB::rule_allowed( 'archive', $rule ), true );
+}
+foreach ( [ 'entire_site', 'singular/post', 'search', 'front_page' ] as $rule ) {
+	pp_check( "archive refuses $rule", SB::rule_allowed( 'archive', $rule ), false );
+}
+pp_check( 'search results takes only the search page', [ SB::rule_allowed( 'search_results', 'search' ), SB::rule_allowed( 'search_results', 'blog' ) ], [ true, false ] );
+pp_check( '404 takes only the 404 page', [ SB::rule_allowed( 'not_found', 'not_found' ), SB::rule_allowed( 'not_found', 'entire_site' ) ], [ true, false ] );
+pp_check( 'pages come with a warning, posts do not', [ isset( $types['single']['rule_warnings']['singular/page'] ), isset( $types['single']['rule_warnings']['singular/post'] ) ], [ true, false ] );
+pp_check( 'Single takes several places in Add New', ! empty( $types['single']['multiple_places'] ), true );
+
 pp_summary();

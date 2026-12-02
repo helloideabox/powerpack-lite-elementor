@@ -30,6 +30,7 @@ run() {
 		failed=1
 		printf '  FAIL  %s\n' "$label"
 		cat /tmp/ppl-test-out.txt
+		return 1
 	fi
 }
 
@@ -37,6 +38,15 @@ echo "Unit (no WordPress required)"
 run "catalogue" unit-catalogue.php
 run "coexistence" unit-coexistence.php
 run "site builder rules" unit-site-builder-rules.php
+
+# WordPress loads from its own root, so these run from there. Each swaps
+# Pro for Lite for its own request only; the database is left as it was.
+TESTS="$(pwd)"
+WP_ROOT="${PP_WP_ROOT:-$(cd ../../../.. && pwd)}"
+
+echo
+echo "Integration (boots WordPress at $WP_ROOT)"
+( cd "$WP_ROOT" && run "site builder content" "$TESTS/integration-site-builder-content.php" ) || failed=1
 
 echo
 if [ "$failed" -eq 0 ]; then

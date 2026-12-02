@@ -11,13 +11,27 @@
   min-height: 2px;
 }
 
+.pp-instagram-feed-grid .pp-instafeed-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pp-gallery-columns, 5), minmax(0, 1fr));
+  gap: var(--grid-row-gap, 0) var(--grid-column-gap, 0);
+  margin-inline: 0 !important;
+}
+
+.pp-instagram-feed-grid .pp-instafeed-grid:not(.pp-instafeed-masonry) {
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+}
+.pp-instagram-feed-grid .pp-instafeed-grid:not(.pp-instafeed-masonry) > .pp-feed-item {
+  float: none;
+  width: auto !important;
+  padding-inline: 0 !important;
+  margin-bottom: 0 !important;
+}
+
 .pp-instafeed-grid.pp-instafeed-masonry {
   position: relative;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  display: grid;
-  grid-template-columns: repeat(var(--pp-gallery-columns, 5), 1fr);
-  gap: var(--grid-row-gap, 0) var(--grid-column-gap, 0);
 }
 
 .pp-media-overlay {
@@ -153,19 +167,56 @@
   position: relative;
 }
 
-.pp-if-square-images .pp-feed-item {
-  aspect-ratio: 1;
-}
-.pp-if-square-images .pp-if-img {
-  overflow: hidden;
+.pp-if-video-icon {
   position: absolute;
-  inset: 0;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 2;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
 }
-.pp-if-square-images img {
+.pp-if-video-icon::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 0.15em;
+  border-top: 0.45em solid transparent;
+  border-bottom: 0.45em solid transparent;
+  border-left: 0.75em solid currentcolor;
+}
+
+.pp-instafeed-grid:not(.pp-instafeed-masonry) .pp-feed-item {
+  aspect-ratio: var(--pp-if-aspect-ratio, auto);
+  min-height: 0;
+}
+.pp-instafeed-grid:not(.pp-instafeed-masonry) .pp-if-img {
+  height: 100%;
+  overflow: hidden;
+}
+.pp-instafeed-grid:not(.pp-instafeed-masonry) img {
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
+}
+
+.pp-if-square-images {
+  --pp-if-aspect-ratio: 1 / 1;
 }
 
 .elementor-widget-pp-instafeed .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {

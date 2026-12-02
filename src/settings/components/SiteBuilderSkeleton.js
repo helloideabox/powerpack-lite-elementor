@@ -25,6 +25,7 @@ const boot = window.ppSettingsBootstrap || {};
 
 const GROUP_LABELS = {
 	site: () => __( 'Site', 'powerpack-lite-for-elementor' ),
+	content: () => __( 'Content', 'powerpack-lite-for-elementor' ),
 	woocommerce: () => __( 'WooCommerce', 'powerpack-lite-for-elementor' ),
 };
 
@@ -73,7 +74,7 @@ function NavRow( { label, modifier = '', icon = null, locked = false } ) {
  */
 export default function SiteBuilderSkeleton( { filter = 'all' } ) {
 	const types = boot.siteBuilderTypes || [];
-	const groups = [ 'site', 'woocommerce' ]
+	const groups = [ 'site', 'content', 'woocommerce' ]
 		.map( ( key ) => ( { key, types: types.filter( ( type ) => type.group === key ) } ) )
 		.filter( ( group ) => group.types.length );
 	const grouped = groups.length > 1;

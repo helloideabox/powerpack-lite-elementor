@@ -28,6 +28,10 @@ import {
 	postFeaturedImage,
 	payment,
 	commentAuthorAvatar,
+	postContent,
+	archive,
+	search,
+	error,
 } from '@wordpress/icons';
 
 /**
@@ -75,6 +79,10 @@ export const PANEL_ICONS = {
 export const TEMPLATE_TYPE_ICONS = {
 	header,
 	footer,
+	single: postContent,
+	archive,
+	search_results: search,
+	not_found: error,
 	single_product: postFeaturedImage,
 	product_archive: grid,
 	// No cart in the icon set this build uses; the shop front stands in.

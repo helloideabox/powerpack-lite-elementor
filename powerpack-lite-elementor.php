@@ -73,6 +73,8 @@ require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-widgets-notice.php
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rules.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder.php';
 require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-rest.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-render.php';
+require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-content-preview.php';
 
 if ( is_admin() ) {
 	require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/site-builder/class-pp-site-builder-admin.php';

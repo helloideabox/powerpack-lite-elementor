@@ -24,26 +24,54 @@ class Module extends Module_Base {
 		add_action( 'pre_get_posts', [ $this, 'fix_query_offset' ], 1 );
 		add_filter( 'found_posts', [ $this, 'fix_query_found_posts' ], 1, 2 );
 
-		add_action( 'wp_ajax_pp_get_post', array( $this, 'get_post_data' ) );
-		add_action( 'wp_ajax_nopriv_pp_get_post', array( $this, 'get_post_data' ) );
+		add_action( 'wp_ajax_pp_get_post', [ $this, 'get_post_data' ] );
+		add_action( 'wp_ajax_nopriv_pp_get_post', [ $this, 'get_post_data' ] );
 
 		add_action( 'elementor/frontend/after_register_styles', [ $this, 'register_styles' ] );
 	}
 
+	/**
+	 * Module name.
+	 *
+	 * @access public
+	 *
+	 * @return string
+	 */
 	public function get_name() {
 		return 'pp-posts';
 	}
 
+	/**
+	 * Widgets this module registers.
+	 *
+	 * @access public
+	 *
+	 * @return array Widget class names.
+	 */
 	public function get_widgets() {
 		return [
 			'Posts',
 		];
 	}
 
+	/**
+	 * Add post IDs to the list of posts already shown, for Avoid Duplicates.
+	 *
+	 * @access public
+	 *
+	 * @param array $ids Post IDs.
+	 */
 	public static function add_to_avoid_list( $ids ) {
 		self::$displayed_ids = array_unique( array_merge( self::$displayed_ids, $ids ) );
 	}
 
+	/**
+	 * Post IDs already shown on the page, for Avoid Duplicates.
+	 *
+	 * @access public
+	 *
+	 * @return int[]
+	 */
 	public static function get_avoid_list_ids() {
 		return self::$displayed_ids;
 	}
@@ -83,7 +111,14 @@ class Module extends Module_Base {
 
 		return $found_posts;
 	}
-	
+
+	/**
+	 * AJAX handler for pagination.
+	 *
+	 * Renders the requested page of one widget's posts and sends it back as JSON.
+	 *
+	 * @access public
+	 */
 	public function get_post_data() {
 		check_ajax_referer( 'pp-posts-widget-nonce', 'nonce' );
 

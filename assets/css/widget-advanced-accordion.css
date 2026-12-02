@@ -14,12 +14,6 @@
   display: block;
 }
 
-.pp-advanced-accordion {
-  width: auto;
-  height: auto;
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-}
 .pp-advanced-accordion .pp-accordion-tab-title-wrap {
   margin: 0;
   padding: 0;
@@ -126,7 +120,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pp-advanced-accordion,
   .pp-advanced-accordion .pp-accordion-item,
   .pp-advanced-accordion .pp-accordion-tab-title,
   .pp-advanced-accordion .pp-icon {

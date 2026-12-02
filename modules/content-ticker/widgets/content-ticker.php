@@ -42,6 +42,15 @@ class Content_Ticker extends Powerpack_Widget {
 	public $first_slide_label = '';
 
 	/**
+	 * Posts query render() runs to count the items before any markup is printed,
+	 * read back by render_source_posts().
+	 *
+	 * @since x.x.x
+	 * @var \WP_Query|null
+	 */
+	protected $posts_query = null;
+
+	/**
 	 * Retrieve content ticker widget name.
 	 *
 	 * @access public
@@ -2555,6 +2564,8 @@ class Content_Ticker extends Powerpack_Widget {
 			'offset'              => $settings['offset'],
 			'ignore_sticky_posts' => ( 'yes' === $settings['sticky_posts'] ) ? 0 : 1,
 			'showposts'           => $posts_count,
+			// The ticker never paginates, so the total match count is not needed.
+			'no_found_rows'       => true,
 		];
 
 		// Author Filter

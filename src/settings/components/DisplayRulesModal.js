@@ -6,6 +6,9 @@
  * disabled, so it is clear they exist. A template that already has such a
  * rule, from a site that used Pro, keeps it: the row shows it, marked Pro,
  * and saving sends it back unchanged unless the row is removed.
+ *
+ * A type that belongs on one page, such as 404 Page, has no rules to edit:
+ * the dialog says where it shows, and what Pro adds for it.
  */
 
 import { __, sprintf } from '@wordpress/i18n';
@@ -19,13 +22,17 @@ let sequence = 0;
 
 const toRow = ( rule ) => ( { key: ++sequence, rule } );
 
-export default function DisplayRulesModal( { template, typeLabel, onClose, onSaved } ) {
-	const [ groups, setGroups ] = useState( null );
-	const [ rows, setRows ] = useState( null );
+export default function DisplayRulesModal( { template, typeLabel, fixedRule = null, onClose, onSaved } ) {
+	const [ groups, setGroups ] = useState( fixedRule ? [] : null );
+	const [ rows, setRows ] = useState( fixedRule ? { include: [], exclude: [] } : null );
 	const [ saving, setSaving ] = useState( false );
 	const [ error, setError ] = useState( null );
 
 	useEffect( () => {
+		if ( fixedRule ) {
+			return;
+		}
+
 		fetchRuleOptions( template.type )
 			.then( ( response ) => {
 				setGroups( response.groups );
@@ -49,14 +56,25 @@ export default function DisplayRulesModal( { template, typeLabel, onClose, onSav
 	const remove = ( list, key ) =>
 		setRows( ( previous ) => ( { ...previous, [ list ]: previous[ list ].filter( ( row ) => row.key !== key ) } ) );
 
-	// Excluding the entire site would hide the template everywhere, so a new exclusion starts narrower.
+	/*
+	 * Excluding the entire site would hide the template everywhere, so a new
+	 * exclusion starts narrower. A type that takes neither, such as Archive,
+	 * starts on the first rule it does take.
+	 */
+	const firstOffered = ( preferred ) => {
+		if ( options.some( ( o ) => o.value === preferred && ! o.pro ) ) {
+			return preferred;
+		}
+
+		const offered = options.find( ( o ) => ! o.pro ) || options[ 0 ];
+
+		return offered ? offered.value : preferred;
+	};
+
 	const add = ( list ) =>
 		setRows( ( previous ) => ( {
 			...previous,
-			[ list ]: [
-				...previous[ list ],
-				toRow( 'include' === list || ! options.some( ( o ) => o.value === 'singular/page' ) ? 'entire_site' : 'singular/page' ),
-			],
+			[ list ]: [ ...previous[ list ], toRow( firstOffered( 'include' === list ? 'entire_site' : 'singular/page' ) ) ],
 		} ) );
 
 	const save = ( event ) => {
@@ -83,7 +101,8 @@ export default function DisplayRulesModal( { template, typeLabel, onClose, onSav
 			{ description && <p className="pp-sb-rule-help">{ description }</p> }
 
 			{ rows[ list ].map( ( row, index ) => {
-				const listed = options.some( ( item ) => item.value === row.rule );
+				const option = options.find( ( item ) => item.value === row.rule );
+				const listed = !! option;
 				const isKept = kept.includes( row.rule );
 
 				return (
@@ -134,6 +153,12 @@ export default function DisplayRulesModal( { template, typeLabel, onClose, onSav
 							label={ __( 'Remove rule', 'powerpack-lite-for-elementor' ) }
 							onClick={ () => remove( list, row.key ) }
 						/>
+
+						{ 'include' === list && option && option.warning && (
+							<Notice status="warning" isDismissible={ false } className="pp-sb-rule-warning">
+								{ option.warning }
+							</Notice>
+						) }
 					</div>
 				);
 			} ) }
@@ -165,40 +190,66 @@ export default function DisplayRulesModal( { template, typeLabel, onClose, onSav
 				! error && <Spinner />
 			) : (
 				<form onSubmit={ save }>
-					<p className="pp-sb-modal-note">
-						{ sprintf(
-							/* translators: %s: template type, e.g. "header" */
-							__( 'Choose where this %s shows. Exclusions always win over inclusions.', 'powerpack-lite-for-elementor' ),
-							typeLabel.toLowerCase()
-						) }
-					</p>
+					{ fixedRule ? (
+						<p className="pp-sb-modal-note">
+							{ sprintf(
+								/* translators: 1: page, e.g. "404 page", 2: template type, e.g. "404 Page" */
+								__(
+									'Shows on the %1$s. When more than one active %2$s template could show there, the most recently modified one is used.',
+									'powerpack-lite-for-elementor'
+								),
+								template.labels[ fixedRule ] || fixedRule,
+								typeLabel
+							) }
+						</p>
+					) : (
+						<>
+							<p className="pp-sb-modal-note">
+								{ sprintf(
+									/* translators: %s: template type, e.g. "header" */
+									__( 'Choose where this %s shows. Exclusions always win over inclusions.', 'powerpack-lite-for-elementor' ),
+									typeLabel.toLowerCase()
+								) }
+							</p>
 
-					{ renderGroup(
-						'include',
-						__( 'Show on', 'powerpack-lite-for-elementor' ),
-						__( '+ Add rule', 'powerpack-lite-for-elementor' ),
-						rows.include.length ? null : __( 'With no rules here the template shows nowhere.', 'powerpack-lite-for-elementor' )
+							{ renderGroup(
+								'include',
+								__( 'Show on', 'powerpack-lite-for-elementor' ),
+								__( '+ Add rule', 'powerpack-lite-for-elementor' ),
+								rows.include.length ? null : __( 'With no rules here the template shows nowhere.', 'powerpack-lite-for-elementor' )
+							) }
+							{ renderGroup( 'exclude', __( 'Don’t show on', 'powerpack-lite-for-elementor' ), __( '+ Add exclusion', 'powerpack-lite-for-elementor' ) ) }
+						</>
 					) }
-					{ renderGroup( 'exclude', __( 'Don’t show on', 'powerpack-lite-for-elementor' ), __( '+ Add exclusion', 'powerpack-lite-for-elementor' ) ) }
 
 					<p className="pp-sb-rules-pro">
 						<span className="pp-sb-pro">{ __( 'Pro', 'powerpack-lite-for-elementor' ) }</span>{ ' ' }
-						{ __(
-							'Show a template on a single page, post, category or author, and set a priority for when two templates match.',
-							'powerpack-lite-for-elementor'
-						) }{ ' ' }
+						{ fixedRule
+							? __( 'Set a priority for when two templates match.', 'powerpack-lite-for-elementor' )
+							: __(
+									'Show a template on a single page, post, category or author, and set a priority for when two templates match.',
+									'powerpack-lite-for-elementor'
+							  ) }{ ' ' }
 						<a href={ upgradeUrl( 'site-builder-rules' ) } target="_blank" rel="noopener noreferrer">
 							{ __( 'Upgrade to Pro', 'powerpack-lite-for-elementor' ) }
 						</a>
 					</p>
 
 					<div className="pp-sb-modal-actions">
-						<Button variant="tertiary" onClick={ onClose } disabled={ saving }>
-							{ __( 'Cancel', 'powerpack-lite-for-elementor' ) }
-						</Button>
-						<Button variant="primary" type="submit" disabled={ saving }>
-							{ saving ? <Spinner /> : __( 'Save rules', 'powerpack-lite-for-elementor' ) }
-						</Button>
+						{ fixedRule ? (
+							<Button variant="primary" onClick={ onClose }>
+								{ __( 'Close', 'powerpack-lite-for-elementor' ) }
+							</Button>
+						) : (
+							<>
+								<Button variant="tertiary" onClick={ onClose } disabled={ saving }>
+									{ __( 'Cancel', 'powerpack-lite-for-elementor' ) }
+								</Button>
+								<Button variant="primary" type="submit" disabled={ saving }>
+									{ saving ? <Spinner /> : __( 'Save rules', 'powerpack-lite-for-elementor' ) }
+								</Button>
+							</>
+						) }
 					</div>
 				</form>
 			) }

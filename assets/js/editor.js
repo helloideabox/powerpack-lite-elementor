@@ -242,4 +242,28 @@
 
 	// Add Control Handlers
 	elementor.addControlView( 'pp-query', ControlQuery );
+
+	/**
+	 * Site Builder preview: the Apply & Preview button in a content template's
+	 * Preview settings saves them and reloads the preview with what they pick.
+	 *
+	 * The event name is PowerPack Pro's, which shares the document controls.
+	 *
+	 * @since x.x.x
+	 */
+	var onApplyPreview = function() {
+		$e.run( 'document/save/auto', {
+			force: true,
+			onSuccess: function onSuccess() {
+				elementor.reloadPreview();
+			}
+		} );
+	};
+
+	elementor.on( 'document:loaded', function() {
+		elementor.channels.editor.on( 'ppWooBuilder:ApplyPreview', onApplyPreview );
+	} );
+	elementor.on( 'document:unload', function() {
+		elementor.channels.editor.off( 'ppWooBuilder:ApplyPreview', onApplyPreview );
+	} );
 } )( elementor, jQuery, window );

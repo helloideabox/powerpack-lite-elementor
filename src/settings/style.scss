@@ -3572,6 +3572,9 @@ input.pp-sb-name-input[type="text"] {
 .pp-sb-rule {
 	display: flex;
 
+	// The fields grow from nothing, so they never wrap; only a warning does.
+	flex-wrap: wrap;
+
 	// Top-aligned so a picker's help line hangs below the row instead of pushing the select off centre.
 	align-items: flex-start;
 	gap: 8px;
@@ -3587,9 +3590,14 @@ input.pp-sb-name-input[type="text"] {
 		margin-top: 4px;
 	}
 
-	@media (max-width: 600px) {
-		flex-wrap: wrap;
+	// A rule's warning takes a line of its own under the fields.
+	> .pp-sb-rule-warning {
+		flex: 1 0 100%;
 	}
+}
+
+.pp-sb-rule-warning {
+	margin: 0;
 }
 
 /* Locked: what PowerPack Pro adds ------------------------------------------ */

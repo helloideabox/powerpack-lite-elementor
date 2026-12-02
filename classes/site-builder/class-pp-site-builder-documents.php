@@ -57,6 +57,157 @@ abstract class PP_Site_Builder_Document extends Document {
 }
 
 /**
+ * PP_Site_Builder_Page_Document
+ *
+ * A template that lays out a whole page rather than a part of one: the
+ * content types. Each takes its type and names from
+ * PP_Site_Builder::get_type_definitions(), so a subclass only says which
+ * template type it edits and what the editor previews it with.
+ *
+ * The section and control names are PowerPack Pro's, so a template keeps
+ * its layout and preview settings across an upgrade or a downgrade.
+ *
+ * @since x.x.x
+ */
+abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
+
+	/**
+	 * Template type this document edits.
+	 *
+	 * @since x.x.x
+	 */
+	const TEMPLATE_TYPE = '';
+
+	/**
+	 * Document type.
+	 *
+	 * @since x.x.x
+	 * @return string
+	 */
+	public static function get_type() {
+		return PP_Site_Builder::get_document_type( static::TEMPLATE_TYPE );
+	}
+
+	/**
+	 * Document title.
+	 *
+	 * @since x.x.x
+	 * @return string
+	 */
+	public static function get_title() {
+		return static::name( 'label' );
+	}
+
+	/**
+	 * Document plural title.
+	 *
+	 * @since x.x.x
+	 * @return string
+	 */
+	public static function get_plural_title() {
+		return static::name( 'plural' );
+	}
+
+	/**
+	 * Page layout, and what the editor previews the template with.
+	 *
+	 * Registered ahead of the document's own settings so they open first.
+	 *
+	 * @since x.x.x
+	 * @return void
+	 */
+	protected function register_controls() {
+		$layouts = PP_Site_Builder::get_layouts( static::TEMPLATE_TYPE );
+		$labels  = [
+			'theme'      => esc_html__( 'Theme', 'powerpack-lite-for-elementor' ),
+			'full_width' => esc_html__( 'Full width', 'powerpack-lite-for-elementor' ),
+			'canvas'     => esc_html__( 'Canvas', 'powerpack-lite-for-elementor' ),
+		];
+
+		$this->start_controls_section( 'pp_store_layout', [
+			'label' => esc_html__( 'Layout', 'powerpack-lite-for-elementor' ),
+			'tab'   => Controls_Manager::TAB_SETTINGS,
+		] );
+
+		$this->add_control( 'pp_page_layout', [
+			'label'       => esc_html__( 'Page Layout', 'powerpack-lite-for-elementor' ),
+			'type'        => Controls_Manager::SELECT,
+			'default'     => $layouts[0],
+			'options'     => array_intersect_key( $labels, array_flip( $layouts ) ),
+			'description' => in_array( 'theme', $layouts, true )
+				? esc_html__( 'Theme keeps the theme\'s own page around the template. Full width keeps only its header and footer. Canvas shows the template alone.', 'powerpack-lite-for-elementor' )
+				: esc_html__( 'Full width keeps the site\'s header and footer around the template. Canvas shows the template alone.', 'powerpack-lite-for-elementor' ),
+		] );
+
+		$this->end_controls_section();
+
+		static::register_preview_section( $this );
+
+		parent::register_controls();
+	}
+
+	/**
+	 * Add the Preview section to a document.
+	 *
+	 * @since x.x.x
+	 * @param \Elementor\Core\Base\Document $document Document to add it to.
+	 * @return void
+	 */
+	public static function register_preview_section( $document ) {
+		$controls = static::preview_controls();
+
+		if ( ! $controls ) {
+			return;
+		}
+
+		$document->start_controls_section( 'pp_store_preview', [
+			'label' => esc_html__( 'Preview', 'powerpack-lite-for-elementor' ),
+			'tab'   => Controls_Manager::TAB_SETTINGS,
+		] );
+
+		foreach ( $controls as $control ) {
+			$document->add_control( $control['name'], $control['control'] );
+		}
+
+		// Pro's event name, which assets/js/editor.js listens for in both plugins.
+		$document->add_control( 'pp_store_apply_preview', [
+			'type'        => Controls_Manager::BUTTON,
+			'text'        => esc_html__( 'Apply & Preview', 'powerpack-lite-for-elementor' ),
+			'label_block' => true,
+			'show_label'  => false,
+			'separator'   => 'none',
+			'event'       => 'ppWooBuilder:ApplyPreview',
+		] );
+
+		$document->end_controls_section();
+	}
+
+	/**
+	 * The controls that pick what the editor previews, in order.
+	 *
+	 * @since x.x.x
+	 * @return array[] Each with a control name and its arguments.
+	 */
+	protected static function preview_controls() {
+		return [];
+	}
+
+	/**
+	 * A name from the type definition, as Elementor shows it.
+	 *
+	 * @since x.x.x
+	 * @param string $key 'label' or 'plural'.
+	 * @return string
+	 */
+	protected static function name( $key ) {
+		$definition = PP_Site_Builder::get_type_definition( static::TEMPLATE_TYPE );
+
+		/* translators: %s: template type, e.g. "Single" */
+		return $definition ? esc_html( sprintf( __( 'PowerPack %s', 'powerpack-lite-for-elementor' ), $definition[ $key ] ) ) : '';
+	}
+}
+
+/**
  * PP_Site_Builder_Header_Document
  *
  * @since 3.2.0

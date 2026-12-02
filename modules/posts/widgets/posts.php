@@ -87,40 +87,40 @@ class Posts extends Posts_Base {
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_skin_field',
-			array(
+			[
 				'label' => esc_html__( 'Layout', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'skin_notice',
-			array(
+			[
 				'label'           => '',
 				'type'            => Controls_Manager::RAW_HTML,
 				'raw'             => PP_Helper::get_pro_feature_notice(
 					esc_html__( 'This skin is available in PowerPack Pro.', 'powerpack-lite-for-elementor' )
 				),
 				'content_classes' => 'upgrade-powerpack-notice elementor-panel-alert elementor-panel-alert-info',
-				'condition'       => array(
+				'condition'       => [
 					'_skin!' => 'classic',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'posts_per_page',
-			array(
+			[
 				'label'     => esc_html__( 'Posts Per Page', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 6,
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
 
-		$this->register_query_section_controls( array(), 'posts', '', 'yes' );
+		$this->register_query_section_controls( [], 'posts', '', 'yes' );
 	}
 }

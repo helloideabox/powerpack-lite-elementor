@@ -2,7 +2,7 @@
 namespace PowerpackElementsLite\Classes;
 
 /**
- * Site Builder: header and footer templates with display rules.
+ * Site Builder: header, footer and content templates with display rules.
  *
  * Templates are posts of their own type. Which template a request gets is
  * decided from an index of every published template, kept in one autoloaded
@@ -41,6 +41,16 @@ final class PP_Site_Builder {
 	 * @since 3.2.0
 	 */
 	const DEFAULT_PRIORITY = 10;
+
+	/**
+	 * Page layouts a page template can choose.
+	 *
+	 * theme: inside the theme's own page. full_width: the theme's header and
+	 * footer around the template alone. canvas: the template alone.
+	 *
+	 * @since x.x.x
+	 */
+	const LAYOUTS = [ 'theme', 'full_width', 'canvas' ];
 
 	/**
 	 * Template resolved for each type on this request.
@@ -106,8 +116,24 @@ final class PP_Site_Builder {
 	 * - document, class: the Elementor document type and its class.
 	 * - location: the Elementor Pro Theme Builder location it competes with,
 	 *   so PowerPack steps aside where Elementor Pro already supplies one.
-	 * - group: 'site' or 'woocommerce', for sorting types on screen.
+	 * - rules: which display rules it takes. 'all' for anywhere on the site;
+	 *   'single' and 'archive' for the content types, which never reach the
+	 *   shop. Optional; 'all' when left out.
+	 * - fixed_rule: for a template that belongs on one page, such as the
+	 *   404 page, the only rule it takes, set for it when it is created.
+	 * - group: 'site' or 'content', for sorting types on screen. Pro adds
+	 *   'woocommerce'.
 	 * - default_rule: the rule the Add New dialog suggests for a new template.
+	 * - layouts: the page layouts its Layout setting offers, first is the
+	 *   default. Optional; every layout when left out.
+	 * - rule_warnings: optional map of rule to a warning shown when someone
+	 *   picks it, for a rule that is allowed but easy to regret.
+	 * - multiple_places: optional, true for a type the Add New dialog lets
+	 *   start in several places at once, such as a Single template for posts
+	 *   and pages.
+	 *
+	 * The keys, document types and rules are PowerPack Pro's, so a template
+	 * made here is the same template there.
 	 *
 	 * @since 3.2.0
 	 * @return array Map of type slug to definition.
@@ -136,6 +162,65 @@ final class PP_Site_Builder {
 			],
 		];
 
+		/*
+		 * Content types replace the theme's whole template for a kind of page,
+		 * inside the theme's header and footer or on a blank canvas. There is
+		 * no "inside the theme's page" layout: the theme would print its own
+		 * title, meta and comments around the template's.
+		 */
+		$content = [
+			'single'         => [
+				'label'           => __( 'Single', 'powerpack-lite-for-elementor' ),
+				'plural'          => __( 'Single', 'powerpack-lite-for-elementor' ),
+				'description'     => __( 'Lays out single posts, pages and custom post types, for every item of a type.', 'powerpack-lite-for-elementor' ),
+				'document'        => 'pp-single',
+				'class'           => 'PP_Site_Builder_Single_Document',
+				'location'        => 'single',
+				'rules'           => 'single',
+				'default_rule'    => 'singular/post',
+				'multiple_places' => true,
+				'rule_warnings'   => [
+					'singular/page' => __( 'Every page will be shown inside this template, including pages you designed with Elementor, such as your front page. Exclude the pages that should keep their own design.', 'powerpack-lite-for-elementor' ),
+				],
+			],
+			'archive'        => [
+				'label'        => __( 'Archive', 'powerpack-lite-for-elementor' ),
+				'plural'       => __( 'Archives', 'powerpack-lite-for-elementor' ),
+				'description'  => __( 'Lays out the blog page and post archives such as categories, tags, authors and dates.', 'powerpack-lite-for-elementor' ),
+				'document'     => 'pp-archive',
+				'class'        => 'PP_Site_Builder_Archive_Document',
+				'location'     => 'archive',
+				'rules'        => 'archive',
+				'default_rule' => 'archive',
+			],
+			'search_results' => [
+				'label'       => __( 'Search Results', 'powerpack-lite-for-elementor' ),
+				'plural'      => __( 'Search Results', 'powerpack-lite-for-elementor' ),
+				'description' => __( 'Lays out the search results page.', 'powerpack-lite-for-elementor' ),
+				'document'    => 'pp-search-results',
+				'class'       => 'PP_Site_Builder_Search_Results_Document',
+				'location'    => 'archive',
+				'fixed_rule'  => 'search',
+			],
+			'not_found'      => [
+				'label'       => __( '404 Page', 'powerpack-lite-for-elementor' ),
+				'plural'      => __( '404 Page', 'powerpack-lite-for-elementor' ),
+				'description' => __( 'Replaces the page shown when a link leads nowhere.', 'powerpack-lite-for-elementor' ),
+				'document'    => 'pp-not-found',
+				'class'       => 'PP_Site_Builder_Not_Found_Document',
+				'location'    => 'single',
+				'fixed_rule'  => 'not_found',
+			],
+		];
+
+		foreach ( $content as $key => $definition ) {
+			$types[ $key ] = $definition + [
+				'group'   => 'content',
+				'rules'   => 'all',
+				'layouts' => [ 'full_width', 'canvas' ],
+			];
+		}
+
 		/**
 		 * Filter the Site Builder template types.
 		 *
@@ -159,6 +244,50 @@ final class PP_Site_Builder {
 	}
 
 	/**
+	 * The page layouts a template type offers, its default first.
+	 *
+	 * @since x.x.x
+	 * @param string $type Template type.
+	 * @return string[]
+	 */
+	public static function get_layouts( $type ) {
+		$definition = self::get_type_definition( $type );
+		$layouts    = $definition && ! empty( $definition['layouts'] ) ? array_values( array_intersect( (array) $definition['layouts'], self::LAYOUTS ) ) : [];
+
+		return $layouts ? $layouts : self::LAYOUTS;
+	}
+
+	/**
+	 * A template's page layout, from its Elementor document settings.
+	 *
+	 * A layout its type does not offer, or none, gives the type's default.
+	 *
+	 * @since x.x.x
+	 * @param int $template_id Template post ID.
+	 * @return string One of LAYOUTS.
+	 */
+	public static function get_layout( $template_id ) {
+		$layouts  = self::get_layouts( get_post_meta( $template_id, self::META_TYPE, true ) );
+		$settings = get_post_meta( $template_id, '_elementor_page_settings', true );
+		$layout   = is_array( $settings ) && ! empty( $settings['pp_page_layout'] ) ? $settings['pp_page_layout'] : '';
+
+		return in_array( $layout, $layouts, true ) ? $layout : $layouts[0];
+	}
+
+	/**
+	 * Whether WooCommerce is active.
+	 *
+	 * Its products, shop and store pages belong to the store templates
+	 * PowerPack Pro adds, so the content types leave them alone here too.
+	 *
+	 * @since x.x.x
+	 * @return bool
+	 */
+	public static function has_woocommerce() {
+		return class_exists( '\WooCommerce' );
+	}
+
+	/**
 	 * The template types PowerPack Pro adds, shown on the Site Builder screen
 	 * as locked so it is clear what upgrading brings.
 	 *
@@ -169,7 +298,7 @@ final class PP_Site_Builder {
 	 * @return array[] List of [ 'value', 'label', 'plural', 'group', 'description' ].
 	 */
 	public static function get_pro_types() {
-		if ( ! class_exists( '\WooCommerce' ) ) {
+		if ( ! self::has_woocommerce() ) {
 			return [];
 		}
 
@@ -219,13 +348,146 @@ final class PP_Site_Builder {
 	/**
 	 * Whether a template type takes a display rule.
 	 *
+	 * The same answer PowerPack Pro gives, rules for one post or term
+	 * included: whether Lite lets someone add those is is_pro_rule()'s
+	 * question, not this one's. A 404 template on a blog post would never
+	 * show, so this is checked when rules are saved, not only hidden in the
+	 * picker.
+	 *
 	 * @since 3.2.0
 	 * @param string $type Template type.
 	 * @param string $rule Rule path.
 	 * @return bool
 	 */
 	public static function rule_allowed( $type, $rule ) {
-		return null !== self::get_type_definition( $type ) && '' !== $rule;
+		$definition = self::get_type_definition( $type );
+
+		if ( ! $definition || '' === $rule ) {
+			return false;
+		}
+
+		if ( ! empty( $definition['fixed_rule'] ) ) {
+			return $rule === $definition['fixed_rule'];
+		}
+
+		switch ( isset( $definition['rules'] ) ? $definition['rules'] : 'all' ) {
+			case 'single':
+				return self::single_rule_allowed( $rule );
+
+			case 'archive':
+				return self::archive_rule_allowed( $rule );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether a Single template takes a rule.
+	 *
+	 * Each post type has to be named: there is no "all singular", because
+	 * that would reach every page, and pages are often designed in Elementor
+	 * on their own. Pages can still be picked, with a warning (see the type's
+	 * rule_warnings). Products are left to the store templates. The front
+	 * page is allowed so a static front page can be included or, more often,
+	 * excluded.
+	 *
+	 * @since x.x.x
+	 * @param string $rule Rule path.
+	 * @return bool
+	 */
+	private static function single_rule_allowed( $rule ) {
+		if ( 'front_page' === $rule ) {
+			return true;
+		}
+
+		if ( preg_match( '#^singular/([a-z0-9_\-]+)(/\d+)?$#', $rule, $match ) ) {
+			return ! self::is_store_post_type( $match[1] );
+		}
+
+		if ( preg_match( '#^singular_in/([a-z0-9_\-]+)/\d+$#', $rule, $match ) ) {
+			return ! self::is_store_taxonomy( $match[1] );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether an Archive template takes a rule.
+	 *
+	 * Every archive but the shop's, which belongs to the store templates.
+	 *
+	 * @since x.x.x
+	 * @param string $rule Rule path.
+	 * @return bool
+	 */
+	private static function archive_rule_allowed( $rule ) {
+		if ( in_array( $rule, [ 'blog', 'archive', 'archive/author', 'archive/date', 'archive/taxonomy' ], true ) ) {
+			return true;
+		}
+
+		if ( preg_match( '#^archive/taxonomy/([a-z0-9_\-]+)(/\d+)?$#', $rule, $match ) ) {
+			return ! self::is_store_taxonomy( $match[1] );
+		}
+
+		if ( preg_match( '#^archive/([a-z0-9_\-]+)$#', $rule, $match ) ) {
+			return ! self::is_store_post_type( $match[1] );
+		}
+
+		return false;
+	}
+
+	/**
+	 * Post types a Single template can lay out, keyed by name.
+	 *
+	 * Public ones, less media, Elementor's own templates and landing pages,
+	 * Site Builder templates, and the store's products.
+	 *
+	 * @since x.x.x
+	 * @return \WP_Post_Type[]
+	 */
+	public static function get_content_post_types() {
+		$post_types = get_post_types( [ 'public' => true ], 'objects' );
+
+		unset( $post_types['attachment'], $post_types['elementor_library'], $post_types['e-landing-page'], $post_types[ self::POST_TYPE ] );
+
+		foreach ( array_keys( $post_types ) as $name ) {
+			if ( self::is_store_post_type( $name ) ) {
+				unset( $post_types[ $name ] );
+			}
+		}
+
+		return $post_types;
+	}
+
+	/**
+	 * Whether a post type belongs to the store templates, not the content ones.
+	 *
+	 * @since x.x.x
+	 * @param string $post_type Post type.
+	 * @return bool
+	 */
+	public static function is_store_post_type( $post_type ) {
+		return self::has_woocommerce() && 'product' === $post_type;
+	}
+
+	/**
+	 * Whether a taxonomy files products and nothing else.
+	 *
+	 * A taxonomy shared with posts stays open to the content types, since
+	 * their posts still need a layout.
+	 *
+	 * @since x.x.x
+	 * @param string $taxonomy Taxonomy.
+	 * @return bool
+	 */
+	public static function is_store_taxonomy( $taxonomy ) {
+		if ( ! self::has_woocommerce() ) {
+			return false;
+		}
+
+		$object = get_taxonomy( $taxonomy );
+
+		return $object && [ 'product' ] === array_values( (array) $object->object_type );
 	}
 
 	/**
@@ -384,6 +646,7 @@ final class PP_Site_Builder {
 	 */
 	public static function register_documents( $documents_manager ) {
 		require_once __DIR__ . '/class-pp-site-builder-documents.php';
+		require_once __DIR__ . '/class-pp-site-builder-content-documents.php';
 
 		foreach ( self::get_type_definitions() as $definition ) {
 			$class = __NAMESPACE__ . '\\' . $definition['class'];

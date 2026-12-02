@@ -38,6 +38,15 @@ abstract class Posts_Base extends Powerpack_Widget {
 		return 'eicon-posts-group power-pack-admin-icon';
 	}
 
+	/**
+	 * Retrieve the list of scripts the widget depends on.
+	 *
+	 * Only the scripts the saved settings need, or all of them in the editor.
+	 *
+	 * @access public
+	 *
+	 * @return array Script handles.
+	 */
 	public function get_script_depends() {
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 			return [
@@ -66,7 +75,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 	}
 
 	/**
-	 * Retrieve the list of styles the offcanvas content widget depended on.
+	 * Retrieve the list of styles the widget depends on.
 	 *
 	 * Used to set styles dependencies required to run the widget.
 	 *
@@ -93,6 +102,15 @@ abstract class Posts_Base extends Powerpack_Widget {
 		return $styles;
 	}
 
+	/**
+	 * Whether Elementor wraps the widget in its inner container.
+	 *
+	 * Not with the optimized markup experiment on, where the widget's own markup is enough.
+	 *
+	 * @access public
+	 *
+	 * @return bool
+	 */
 	public function has_widget_inner_wrapper(): bool {
 		return ! PP_Helper::is_feature_active( 'e_optimized_markup' );
 	}
@@ -104,7 +122,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 	 *
 	 * @access protected
 	 */
-	public function register_query_section_controls( $condition = array(), $widget_type = 'posts', $old_code = '', $advanced_controls = 'no' ) {
+	public function register_query_section_controls( $condition = [], $widget_type = 'posts', $old_code = '', $advanced_controls = 'no' ) {
 		$post_types = PP_Posts_Helper::get_post_types();
 
 		/**
@@ -112,23 +130,23 @@ abstract class Posts_Base extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_query',
-			array(
+			[
 				'label'     => esc_html__( 'Query', 'powerpack-lite-for-elementor' ),
 				'condition' => $condition,
-			)
+			]
 		);
 
 		$this->add_control(
 			'query_type',
-			array(
+			[
 				'label'       => esc_html__( 'Query Type', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'custom',
-				'options'     => array(
+				'options'     => [
 					'main'   => esc_html__( 'Main Query', 'powerpack-lite-for-elementor' ),
 					'custom' => esc_html__( 'Custom Query', 'powerpack-lite-for-elementor' ),
-				),
-			)
+				],
+			]
 		);
 
 		$post_types            = PP_Posts_Helper::get_post_types();
@@ -136,16 +154,16 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 		$this->add_control(
 			'post_type',
-			array(
+			[
 				'label'     => esc_html__( 'Post Type', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
 				'options'   => $post_types,
 				'default'   => 'post',
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
-				),
+				],
 
-			)
+			]
 		);
 
 		foreach ( $post_types as $post_type_slug => $post_type_label ) {
@@ -158,7 +176,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 					$terms = PP_Posts_Helper::get_tax_terms( $index );
 
-					$tax_terms = array();
+					$tax_terms = [];
 
 					if ( ! empty( $terms ) ) {
 
@@ -182,43 +200,43 @@ abstract class Posts_Base extends Powerpack_Widget {
 						// Taxonomy filter type.
 						$this->add_control(
 							$index . '_' . $post_type_slug . '_filter_type',
-							array(
+							[
 								/* translators: %s Label */
 								'label'       => sprintf( esc_html__( '%s Filter Type', 'powerpack-lite-for-elementor' ), $tax->label ),
 								'type'        => Controls_Manager::SELECT,
 								'default'     => 'IN',
 								'label_block' => true,
-								'options'     => array(
+								'options'     => [
 									/* translators: %s label */
 									'IN'     => sprintf( esc_html__( 'Include %s', 'powerpack-lite-for-elementor' ), $tax->label ),
 									/* translators: %s label */
 									'NOT IN' => sprintf( esc_html__( 'Exclude %s', 'powerpack-lite-for-elementor' ), $tax->label ),
-								),
+								],
 								'separator'   => 'before',
-								'condition'   => array(
+								'condition'   => [
 									'query_type' => 'custom',
 									'post_type'  => $post_type_slug,
-								),
-							)
+								],
+							]
 						);
 
 						$this->add_control(
 							$tax_control_key,
-							array(
+							[
 								'label'        => $tax->label,
 								'type'         => 'pp-query',
 								'post_type'    => $post_type_slug,
-								'options'      => array(),
+								'options'      => [],
 								'label_block'  => true,
 								'multiple'     => true,
 								'query_type'   => 'terms',
 								'object_type'  => $index,
 								'include_type' => true,
-								'condition'    => array(
+								'condition'    => [
 									'query_type' => 'custom',
 									'post_type'  => $post_type_slug,
-								),
-							)
+								],
+							]
 						);
 
 					}
@@ -228,64 +246,64 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 		$this->add_control(
 			'author_filter_type',
-			array(
+			[
 				'label'       => esc_html__( 'Authors Filter Type', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'author__in',
 				'label_block' => true,
 				'separator'   => 'before',
-				'options'     => array(
+				'options'     => [
 					'author__in'     => esc_html__( 'Include Authors', 'powerpack-lite-for-elementor' ),
 					'author__not_in' => esc_html__( 'Exclude Authors', 'powerpack-lite-for-elementor' ),
-				),
-				'condition'   => array(
+				],
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type!' => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'authors',
-			array(
+			[
 				'label'       => esc_html__( 'Authors', 'powerpack-lite-for-elementor' ),
 				'type'        => 'pp-query',
 				'label_block' => true,
 				'multiple'    => true,
 				'query_type'  => 'authors',
-				'condition'   => array(
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type!' => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		foreach ( $post_types as $post_type_slug => $post_type_label ) {
 			$this->add_control(
 				$post_type_slug . '_filter_type',
-				array(
+				[
 					/* translators: %s: post type label */
 					'label'       => sprintf( esc_html__( '%s Filter Type', 'powerpack-lite-for-elementor' ), $post_type_label ),
 					'type'        => Controls_Manager::SELECT,
 					'default'     => 'post__not_in',
 					'label_block' => true,
 					'separator'   => 'before',
-					'options'     => array(
+					'options'     => [
 						/* translators: %s: post type label */
 						'post__in'     => sprintf( esc_html__( 'Include %s', 'powerpack-lite-for-elementor' ), $post_type_label ),
 						/* translators: %s: post type label */
 						'post__not_in' => sprintf( esc_html__( 'Exclude %s', 'powerpack-lite-for-elementor' ), $post_type_label ),
-					),
-					'condition'   => array(
+					],
+					'condition'   => [
 						'query_type' => 'custom',
 						'post_type'  => $post_type_slug,
-					),
-				)
+					],
+				]
 			);
 
 			$this->add_control(
 				$post_type_slug . '_filter',
-				array(
+				[
 					/* translators: %s Label */
 					'label'       => $post_type_label,
 					'type'        => 'pp-query',
@@ -294,107 +312,107 @@ abstract class Posts_Base extends Powerpack_Widget {
 					'label_block' => true,
 					'query_type'  => 'posts',
 					'object_type' => $post_type_slug,
-					'condition'   => array(
+					'condition'   => [
 						'query_type' => 'custom',
 						'post_type'  => $post_type_slug,
-					),
-				)
+					],
+				]
 			);
 		}
 
 		$taxonomy   = PP_Posts_Helper::get_post_taxonomies( $post_type_slug );
-		$taxonomies = array();
+		$taxonomies = [];
 		foreach ( $taxonomy as $index => $tax ) {
 			$taxonomies[ $tax->name ] = $tax->label;
 		}
 
 		$this->start_controls_tabs(
 			'tabs_related',
-			array(
-				'condition' => array(
+			[
+				'condition' => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->start_controls_tab(
 			'tab_related_include',
-			array(
+			[
 				'label'     => esc_html__( 'Include', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'related_include_by',
-			array(
+			[
 				'label'       => esc_html__( 'Include By', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT2,
 				'default'     => '',
 				'label_block' => true,
 				'multiple'    => true,
-				'options'     => array(
+				'options'     => [
 					'terms'   => esc_html__( 'Term', 'powerpack-lite-for-elementor' ),
 					'authors' => esc_html__( 'Author', 'powerpack-lite-for-elementor' ),
-				),
-				'condition'   => array(
+				],
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'related_filter_include',
-			array(
+			[
 				'label'       => esc_html__( 'Term', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT2,
 				'default'     => '',
 				'label_block' => true,
 				'multiple'    => true,
 				'options'     => PP_Posts_Helper::get_taxonomies_options(),
-				'condition'   => array(
+				'condition'   => [
 					'query_type'         => 'custom',
 					'post_type'          => 'related',
 					'related_include_by' => 'terms',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'tab_related_exclude',
-			array(
+			[
 				'label'     => esc_html__( 'Exclude', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'related_exclude_by',
-			array(
+			[
 				'label'       => esc_html__( 'Exclude By', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT2,
 				'default'     => '',
 				'label_block' => true,
 				'multiple'    => true,
-				'options'     => array(
+				'options'     => [
 					'current_post' => esc_html__( 'Current Post', 'powerpack-lite-for-elementor' ),
 					'authors'      => esc_html__( 'Author', 'powerpack-lite-for-elementor' ),
-				),
-				'condition'   => array(
+				],
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
@@ -402,30 +420,30 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 		$this->add_control(
 			'related_fallback',
-			array(
+			[
 				'label'       => esc_html__( 'Fallback', 'powerpack-lite-for-elementor' ),
 				'description' => esc_html__( 'Displayed if no relevant results are found.', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => array(
+				'options'     => [
 					'none'   => esc_html__( 'None', 'powerpack-lite-for-elementor' ),
 					'recent' => esc_html__( 'Recent Posts', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'     => 'none',
 				'label_block' => false,
 				'separator'   => 'before',
-				'condition'   => array(
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type'  => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'select_date',
-			array(
+			[
 				'label'       => esc_html__( 'Date', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => array(
+				'options'     => [
 					'anytime' => esc_html__( 'All', 'powerpack-lite-for-elementor' ),
 					'today'   => esc_html__( 'Past Day', 'powerpack-lite-for-elementor' ),
 					'week'    => esc_html__( 'Past Week', 'powerpack-lite-for-elementor' ),
@@ -433,72 +451,72 @@ abstract class Posts_Base extends Powerpack_Widget {
 					'quarter' => esc_html__( 'Past Quarter', 'powerpack-lite-for-elementor' ),
 					'year'    => esc_html__( 'Past Year', 'powerpack-lite-for-elementor' ),
 					'exact'   => esc_html__( 'Custom', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'     => 'anytime',
 				'label_block' => false,
 				'multiple'    => false,
 				'separator'   => 'before',
-				'condition'   => array(
+				'condition'   => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'date_before',
-			array(
+			[
 				'label'       => esc_html__( 'Before', 'powerpack-lite-for-elementor' ),
 				'description' => esc_html__( 'Setting a ‘Before’ date will show all the posts published until the chosen date (inclusive).', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::DATE_TIME,
 				'label_block' => false,
 				'multiple'    => false,
 				'placeholder' => esc_html__( 'Choose', 'powerpack-lite-for-elementor' ),
-				'condition'   => array(
+				'condition'   => [
 					'query_type'  => 'custom',
 					'select_date' => 'exact',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'date_after',
-			array(
+			[
 				'label'       => esc_html__( 'After', 'powerpack-lite-for-elementor' ),
 				'description' => esc_html__( 'Setting an ‘After’ date will show all the posts published since the chosen date (inclusive).', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::DATE_TIME,
 				'label_block' => false,
 				'multiple'    => false,
 				'placeholder' => esc_html__( 'Choose', 'powerpack-lite-for-elementor' ),
-				'condition'   => array(
+				'condition'   => [
 					'query_type'  => 'custom',
 					'select_date' => 'exact',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'order',
-			array(
+			[
 				'label'     => esc_html__( 'Order', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
+				'options'   => [
 					'DESC' => esc_html__( 'Descending', 'powerpack-lite-for-elementor' ),
 					'ASC'  => esc_html__( 'Ascending', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'   => 'DESC',
 				'separator' => 'before',
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'orderby',
-			array(
+			[
 				'label'     => esc_html__( 'Order By', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
+				'options'   => [
 					'date'          => esc_html__( 'Date', 'powerpack-lite-for-elementor' ),
 					'modified'      => esc_html__( 'Last Modified Date', 'powerpack-lite-for-elementor' ),
 					'rand'          => esc_html__( 'Random', 'powerpack-lite-for-elementor' ),
@@ -508,17 +526,17 @@ abstract class Posts_Base extends Powerpack_Widget {
 					'author'        => esc_html__( 'Post Author', 'powerpack-lite-for-elementor' ),
 					'menu_order'    => esc_html__( 'Menu Order', 'powerpack-lite-for-elementor' ),
 					'relevance'     => esc_html__( 'Relevance', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'   => 'date',
-				'condition' => array(
+				'condition' => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'sticky_posts',
-			array(
+			[
 				'label'        => esc_html__( 'Sticky Posts', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
@@ -526,46 +544,46 @@ abstract class Posts_Base extends Powerpack_Widget {
 				'label_off'    => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
 				'separator'    => 'before',
-				'condition'    => array(
+				'condition'    => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'all_sticky_posts',
-			array(
+			[
 				'label'        => esc_html__( 'Show Only Sticky Posts', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'label_on'     => esc_html__( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-				'condition'    => array(
+				'condition'    => [
 					'query_type'   => 'custom',
 					'sticky_posts' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'offset',
-			array(
+			[
 				'label'       => esc_html__( 'Offset', 'powerpack-lite-for-elementor' ),
 				'description' => esc_html__( 'Use this setting to skip this number of initial posts', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => '',
 				'min'         => 0,
-				'condition'   => array(
+				'condition'   => [
 					'query_type' => 'custom',
 					'post_type!' => 'related',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'exclude_current',
-			array(
+			[
 				'label'        => esc_html__( 'Exclude Current Post', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Yes', 'powerpack-lite-for-elementor' ),
@@ -573,10 +591,10 @@ abstract class Posts_Base extends Powerpack_Widget {
 				'return_value' => 'yes',
 				'default'      => '',
 				'description'  => esc_html__( 'Enable this option to remove current post from the query.', 'powerpack-lite-for-elementor' ),
-				'condition'    => array(
+				'condition'    => [
 					'query_type' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
@@ -586,15 +604,15 @@ abstract class Posts_Base extends Powerpack_Widget {
 				'type'        => Controls_Manager::SWITCHER,
 				'default'     => '',
 				'description' => esc_html__( 'Set to Yes to avoid duplicate posts from showing up on the page. This only affects the frontend.', 'powerpack-lite-for-elementor' ),
-				'condition'   => array(
+				'condition'   => [
 					'query_type' => 'custom',
-				),
+				],
 			]
 		);
 
 		$this->add_control(
 			'query_id',
-			array(
+			[
 				'label'       => esc_html__( 'Query ID', 'powerpack-lite-for-elementor' ),
 				'description' => esc_html__( 'Give your Query a custom unique id to allow server side filtering', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::TEXT,
@@ -603,39 +621,39 @@ abstract class Posts_Base extends Powerpack_Widget {
 					'active' => false,
 				],
 				'separator'   => 'before',
-			)
+			]
 		);
 
 		if ( 'yes' === $advanced_controls ) {
 			$this->add_control(
 				'heading_nothing_found',
-				array(
+				[
 					'label'     => esc_html__( 'If Nothing Found!', 'powerpack-lite-for-elementor' ),
 					'type'      => Controls_Manager::HEADING,
 					'separator' => 'before',
-				)
+				]
 			);
 
 			$this->add_control(
 				'nothing_found_message',
-				array(
+				[
 					'label'   => esc_html__( 'Nothing Found Message', 'powerpack-lite-for-elementor' ),
 					'type'    => Controls_Manager::TEXTAREA,
 					'rows'    => 3,
 					'default' => esc_html__( 'It seems we can\'t find what you\'re looking for.', 'powerpack-lite-for-elementor' ),
-				)
+				]
 			);
 
 			$this->add_control(
 				'show_search_form',
-				array(
+				[
 					'label'        => esc_html__( 'Show Search Form', 'powerpack-lite-for-elementor' ),
 					'type'         => Controls_Manager::SWITCHER,
 					'label_on'     => esc_html__( 'Yes', 'powerpack-lite-for-elementor' ),
 					'label_off'    => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
 					'return_value' => 'yes',
 					'default'      => '',
-				)
+				]
 			);
 		}
 
@@ -653,9 +671,9 @@ abstract class Posts_Base extends Powerpack_Widget {
 		$settings  = $this->get_settings_for_display();
 		$paged     = ( 'yes' === $paged_args ) ? $this->get_paged() : '';
 		$tax_count = 0;
-		$post__not_in = array();
+		$post__not_in = [];
 
-		$settings['post_type'] = PP_Posts_Helper::sanitize_post_type( $settings['post_type'], array( 'related' ) );
+		$settings['post_type'] = PP_Posts_Helper::sanitize_post_type( $settings['post_type'], [ 'related' ] );
 
 		if ( 'main' === $settings['query_type'] ) {
 			$current_query_vars = $GLOBALS['wp_query']->query_vars;
@@ -664,21 +682,21 @@ abstract class Posts_Base extends Powerpack_Widget {
 				"ppe_{$widget_type}_query_args",
 				"powerpack_elements_{$widget_type}_query_args",
 				$current_query_vars,
-				array( $settings ),
+				[ $settings ],
 				'2.9.10'
 			);
 		}
 
-		$query_args = array(
-			'post_status'         => array( 'publish' ),
+		$query_args = [
+			'post_status'         => [ 'publish' ],
 			'orderby'             => $settings['orderby'],
 			'order'               => $settings['order'],
 			'ignore_sticky_posts' => ( 'yes' === $settings['sticky_posts'] ) ? 0 : 1,
 			'posts_per_page'      => -1,
-		);
+		];
 
 		if ( 'attachment' === $settings['post_type'] ) {
-			$query_args['post_status'] = array( 'inherit' );
+			$query_args['post_status'] = [ 'inherit' ];
 		}
 
 		if ( ! $posts_count ) {
@@ -694,7 +712,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 		if ( 'related' === $settings['post_type'] ) {
 
 			$related_terms = $settings['related_filter_include'];
-			$post_terms    = wp_get_object_terms( get_the_ID(), $settings['related_filter_include'], array( 'fields' => 'ids' ) );
+			$post_terms    = wp_get_object_terms( get_the_ID(), $settings['related_filter_include'], [ 'fields' => 'ids' ] );
 
 			// Query Arguments.
 			$query_args['post_type'] = get_post_type();
@@ -709,11 +727,11 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 						foreach ( $related_terms as $index => $tax ) {
 
-							$query_args['tax_query'][] = array(
+							$query_args['tax_query'][] = [
 								'taxonomy' => $tax,
 								'field'    => 'term_id',
 								'terms'    => $post_terms,
-							);
+							];
 
 						}
 					}
@@ -723,7 +741,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 			if ( ! empty( $settings['related_exclude_by'] ) ) {
 				if ( in_array( 'current_post', $settings['related_exclude_by'], true ) ) {
 					//$query_args['post__not_in'] = array( get_the_ID() );
-					$post__not_in = array( get_the_ID() );
+					$post__not_in = [ get_the_ID() ];
 				}
 
 				if ( in_array( 'authors', $settings['related_exclude_by'], true ) ) {
@@ -735,14 +753,14 @@ abstract class Posts_Base extends Powerpack_Widget {
 				$query = $this->get_query();
 
 				if ( ! $query->found_posts ) {
-					$query_args = array(
-						'post_status'         => array( 'publish' ),
+					$query_args = [
+						'post_status'         => [ 'publish' ],
 						'post_type'           => get_post_type(),
 						'orderby'             => $settings['orderby'],
 						'order'               => $settings['order'],
 						'ignore_sticky_posts' => ( 'yes' === $settings['sticky_posts'] ) ? 0 : 1,
 						'showposts'           => $posts_per_page,
-					);
+					];
 				}
 			}
 		} else {
@@ -762,7 +780,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 			// Author Filter.
 			if ( ! empty( $settings['authors'] ) ) {
-				$author_filter_type = in_array( $settings['author_filter_type'], array( 'author__in', 'author__not_in' ), true ) ? $settings['author_filter_type'] : 'author__in';
+				$author_filter_type = in_array( $settings['author_filter_type'], [ 'author__in', 'author__not_in' ], true ) ? $settings['author_filter_type'] : 'author__in';
 
 				$query_args[ $author_filter_type ] = array_map( 'absint', (array) $settings['authors'] );
 			}
@@ -808,12 +826,12 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 						$operator = $settings[ $index . '_' . $post_type . '_filter_type' ];
 
-						$query_args['tax_query'][] = array(
+						$query_args['tax_query'][] = [
 							'taxonomy' => $index,
 							'field'    => 'term_id',
 							'terms'    => $settings[ $tax_control_key ],
 							'operator' => $operator,
-						);
+						];
 
 						switch ( $index ) {
 							case 'category':
@@ -865,12 +883,12 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 							$operator = $settings[ $index . '_' . $post_type . '_filter_type' ];
 
-							$query_args['tax_query'][] = array(
+							$query_args['tax_query'][] = [
 								'taxonomy' => $index,
 								'field'    => 'term_id',
 								'terms'    => $settings[ $tax_control_key ],
 								'operator' => $operator,
-							);
+							];
 
 							switch ( $index ) {
 								case 'category':
@@ -923,7 +941,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 		if ( 'anytime' !== $settings['select_date'] ) {
 			$select_date = $settings['select_date'];
 			if ( ! empty( $select_date ) ) {
-				$date_query = array();
+				$date_query = [];
 				if ( 'today' === $select_date ) {
 					$date_query['after'] = '-1 day';
 				} elseif ( 'week' === $select_date ) {
@@ -977,7 +995,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 			"ppe_{$widget_type}_query_args",
 			"powerpack_elements_{$widget_type}_query_args",
 			$query_args,
-			array( $settings ),
+			[ $settings ],
 			'2.9.10'
 		);
 	}
@@ -1012,7 +1030,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 		$query_id = $settings['query_id'];
 
 		if ( ! empty( $query_id ) ) {
-			add_action( 'pre_get_posts', array( $this, 'pre_get_posts_query_filter' ) );
+			add_action( 'pre_get_posts', [ $this, 'pre_get_posts_query_filter' ] );
 		}
 		$query_args = $this->query_posts_args( $filter, $taxonomy, $search, '', 'yes', $widget_type, $old_code, $posts_count_var, $posts_count );
 
@@ -1026,7 +1044,7 @@ abstract class Posts_Base extends Powerpack_Widget {
 
 		$this->query = new \WP_Query( $query_args );
 
-		remove_action( 'pre_get_posts', array( $this, 'pre_get_posts_query_filter' ) );
+		remove_action( 'pre_get_posts', [ $this, 'pre_get_posts_query_filter' ] );
 		remove_action( 'pre_get_posts', [ $this, 'fix_query_offset' ], 1 );
 		remove_filter( 'found_posts', [ $this, 'fix_query_found_posts' ], 1 );
 
@@ -1038,11 +1056,11 @@ abstract class Posts_Base extends Powerpack_Widget {
 		$query_id = $settings['query_id'];
 
 		if ( ! empty( $query_id ) ) {
-			add_action( 'pre_get_posts', array( $this, 'pre_get_posts_query_filter' ) );
+			add_action( 'pre_get_posts', [ $this, 'pre_get_posts_query_filter' ] );
 		}
 		$query_filter_args   = $this->query_posts_args( $filter, $taxonomy, $search, 'yes', 'yes' );
 		$this->query_filters = new \WP_Query( $query_filter_args );
-		remove_action( 'pre_get_posts', array( $this, 'pre_get_posts_query_filter' ) );
+		remove_action( 'pre_get_posts', [ $this, 'pre_get_posts_query_filter' ] );
 	}
 
 	/**
@@ -1137,17 +1155,30 @@ abstract class Posts_Base extends Powerpack_Widget {
 		}
 	}
 
+	/**
+	 * Build the previous and next page links.
+	 *
+	 * @access public
+	 *
+	 * @param int|null $page_limit Last page to link to. Default: the query's page count.
+	 *
+	 * @return array HTML for the 'prev' and 'next' links.
+	 */
 	public function get_posts_nav_link( $page_limit = null ) {
 		if ( ! $page_limit ) {
 			$page_limit = $this->query->max_num_pages;
 		}
 
-		$return = array();
+		$return = [];
 
 		$paged = $this->get_paged();
 
 		$link_template     = '<a class="page-numbers %s" href="%s">%s</a>';
 		$disabled_template = '<span class="page-numbers %s">%s</span>';
+
+		// The labels are editor text that may hold HTML; the result is printed by the caller.
+		$prev_label = wp_kses_post( $this->get_settings( 'pagination_prev_label' ) );
+		$next_label = wp_kses_post( $this->get_settings( 'pagination_next_label' ) );
 
 		if ( $paged > 1 ) {
 			$next_page = intval( $paged ) - 1;
@@ -1155,22 +1186,31 @@ abstract class Posts_Base extends Powerpack_Widget {
 				$next_page = 1;
 			}
 
-			$return['prev'] = sprintf( $link_template, 'prev', $this->get_wp_link_page( $next_page ), $this->get_settings( 'pagination_prev_label' ) );
+			$return['prev'] = sprintf( $link_template, 'prev', esc_url( $this->get_wp_link_page( $next_page ) ), $prev_label );
 		} else {
-			$return['prev'] = sprintf( $disabled_template, 'prev', $this->get_settings( 'pagination_prev_label' ) );
+			$return['prev'] = sprintf( $disabled_template, 'prev', $prev_label );
 		}
 
 		$next_page = intval( $paged ) + 1;
 
 		if ( $next_page <= $page_limit ) {
-			$return['next'] = sprintf( $link_template, 'next', $this->get_wp_link_page( $next_page ), $this->get_settings( 'pagination_next_label' ) );
+			$return['next'] = sprintf( $link_template, 'next', esc_url( $this->get_wp_link_page( $next_page ) ), $next_label );
 		} else {
-			$return['next'] = sprintf( $disabled_template, 'next', $this->get_settings( 'pagination_next_label' ) );
+			$return['next'] = sprintf( $disabled_template, 'next', $next_label );
 		}
 
 		return $return;
 	}
 
+	/**
+	 * URL of a page of the current singular post, built as _wp_link_page() does.
+	 *
+	 * @access private
+	 *
+	 * @param int $i Page number.
+	 *
+	 * @return string URL.
+	 */
 	private function get_wp_link_page( $i ) {
 		if ( ! is_singular() || is_front_page() ) {
 			return get_pagenum_link( $i );
@@ -1179,11 +1219,11 @@ abstract class Posts_Base extends Powerpack_Widget {
 		// Based on wp-includes/post-template.php:957 `_wp_link_page`.
 		global $wp_rewrite;
 		$post       = get_post();
-		$query_args = array();
+		$query_args = [];
 		$url        = get_permalink();
 
 		if ( $i > 1 ) {
-			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status, array( 'draft', 'pending' ), true ) ) {
+			if ( '' === get_option( 'permalink_structure' ) || in_array( $post->post_status, [ 'draft', 'pending' ], true ) ) {
 				$url = add_query_arg( 'page', $i, $url );
 			} elseif ( get_option( 'show_on_front' ) === 'page' && (int) get_option( 'page_on_front' ) === $post->ID ) {
 				$url = trailingslashit( $url ) . user_trailingslashit( "$wp_rewrite->pagination_base/" . $i, 'single_paged' );
