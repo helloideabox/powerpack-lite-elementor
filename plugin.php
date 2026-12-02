@@ -830,6 +830,10 @@ class PowerpackLitePlugin {
 	}
 
 	public function elementor_init() {
+		// Elementor 4 styles for templates embedded by PowerPack widgets.
+		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/class-pp-atomic-template-styles.php';
+		Classes\PP_Atomic_Template_Styles::init();
+
 		$this->modules_manager = new Modules_Manager();
 		$this->_extensions_manager = new Extensions_Manager();
 	}

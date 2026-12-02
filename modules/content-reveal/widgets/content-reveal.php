@@ -3,6 +3,7 @@ namespace PowerpackElementsLite\Modules\ContentReveal\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
+use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -1043,6 +1044,8 @@ class Content_Reveal extends Powerpack_Widget {
 				if ( ! $template_id || 'elementor_library' !== get_post_type( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
 					return '';
 				}
+
+				PP_Atomic_Template_Styles::ensure_styles( $template_id );
 
 				$output = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id );
 				break;

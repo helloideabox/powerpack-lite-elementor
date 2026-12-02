@@ -164,6 +164,14 @@ final class PP_Header_Footer {
 			return;
 		}
 
+		// Elementor 4 loads V4 element styles only for posts announced before it enqueues
+		// its styles, which happens once, in the call below.
+		foreach ( [ self::$header, self::$footer ] as $post_id ) {
+			if ( $post_id ) {
+				do_action( 'elementor/post/render', $post_id );
+			}
+		}
+
 		self::$elementor_instance->frontend->enqueue_styles();
 
 		foreach ( [ self::$header, self::$footer ] as $post_id ) {

@@ -1,3 +1,9 @@
+== 3.2.3 ==
+Release date: TBD
+
+* Fix: Advanced Accordion, Content Reveal, Posts - Saved templates and posts built with Elementor 4 elements showed without their styles. They are now styled on the page, and in the editor as soon as a template is picked
+* Fix: Site Builder - Headers and footers built with Elementor 4 elements showed without their styles
+
 == 3.2.2 ==
 Release date: November 26, 2026
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Team Member Image Width fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.

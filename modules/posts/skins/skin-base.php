@@ -3,6 +3,7 @@ namespace PowerpackElementsLite\Modules\Posts\Skins;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
+use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 use PowerpackElementsLite\Classes\PP_Config;
 use PowerpackElementsLite\Modules\Posts\Module;
 use PowerpackElementsLite\Classes\PP_Posts_Helper;
@@ -4699,6 +4700,8 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			$editor->set_edit_mode( false );
 
 			// Print manually (and don't use `the_content()`) because it's within another `the_content` filter, and the Elementor filter has been removed to avoid recursion.
+			PP_Atomic_Template_Styles::ensure_styles( $post->ID );
+
 			$content = PP_Helper::elementor()->frontend->get_builder_content( $post->ID, $with_css );
 
 			PP_Helper::elementor()->frontend->remove_content_filter();

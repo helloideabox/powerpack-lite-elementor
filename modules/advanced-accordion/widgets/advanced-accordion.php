@@ -9,6 +9,7 @@ namespace PowerpackElementsLite\Modules\AdvancedAccordion\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
+use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -1459,6 +1460,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 					return '';
 				}
 
+				PP_Atomic_Template_Styles::ensure_styles( $tab['saved_section'] );
+
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_section'] );
 				break;
 
@@ -1467,6 +1470,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 					return '';
 				}
 
+				PP_Atomic_Template_Styles::ensure_styles( $tab['templates'] );
+
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['templates'] );
 				break;
 
@@ -1474,6 +1479,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 				if ( 'publish' !== get_post_status( $tab['saved_widget'] ) ) {
 					return '';
 				}
+
+				PP_Atomic_Template_Styles::ensure_styles( $tab['saved_widget'] );
 
 				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_widget'] );
 				break;
