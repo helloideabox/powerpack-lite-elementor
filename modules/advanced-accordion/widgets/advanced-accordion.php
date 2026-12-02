@@ -9,7 +9,6 @@ namespace PowerpackElementsLite\Modules\AdvancedAccordion\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
-use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -376,7 +375,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 					'accordion_tab_id',
 					[
 						'label'                 => esc_html__( 'Custom CSS ID', 'powerpack-lite-for-elementor' ),
-						'description'           => esc_html__( 'This CSS ID will be applied to ID attribute of this tab in HTML. It should only contain dashes, underscores, letters or numbers. No spaces. Also make sure to use different ID for each tab.', 'powerpack-lite-for-elementor' ),
+						'description'           => esc_html__( 'This CSS ID will be applied to ID attribute of this tab in HTML. It should only contain dashes, underscores, letters or numbers. No spaces. It must be unique on the page, so use a different ID for each tab and in each widget.', 'powerpack-lite-for-elementor' ),
 						'type'                  => Controls_Manager::TEXT,
 						'label_block'           => true,
 						'default'               => '',
@@ -585,7 +584,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 			'custom_id_prefix',
 			[
 				'label'       => esc_html__( 'Custom ID Prefix', 'powerpack-lite-for-elementor' ),
-				'description' => esc_html__( 'A prefix that will be applied to ID attribute of tabs in HTML. For example, prefix "mytab" will be applied as "mytab-1", "mytab-2" in ID attribute of Tab 1 and Tab 2 respectively. It should only contain dashes, underscores, letters or numbers. No spaces.', 'powerpack-lite-for-elementor' ),
+				'description' => esc_html__( 'A prefix that will be applied to ID attribute of tabs in HTML. For example, prefix "mytab" will be applied as "mytab-1", "mytab-2" in ID attribute of Tab 1 and Tab 2 respectively. It should only contain dashes, underscores, letters or numbers. No spaces. Use a prefix no other widget on the page uses, or the IDs will clash.', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default'     => '',
@@ -633,7 +632,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 				],
 				'size_units'            => [ 'px', 'em', 'rem', 'custom' ],
 				'selectors'             => [
-					'{{WRAPPER}} .pp-accordion-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .pp-accordion-item:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1172,17 +1171,20 @@ class Advanced_Accordion extends Powerpack_Widget {
 			[
 				'label'   => esc_html__( 'Horizontal Alignment', 'powerpack-lite-for-elementor' ),
 				'type'    => Controls_Manager::CHOOSE,
+				// The values are historical: 'left' means Start and 'right' means End. The
+				// layout CSS is logical and mirrors on its own in RTL, so only the panel
+				// icons follow the direction; the default is End in every locale.
 				'options' => [
 					'left'  => [
 						'title' => esc_html__( 'Start', 'powerpack-lite-for-elementor' ),
-						'icon' => 'eicon-h-align-left',
+						'icon'  => is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					],
 					'right' => [
 						'title' => esc_html__( 'End', 'powerpack-lite-for-elementor' ),
-						'icon' => 'eicon-h-align-right',
+						'icon'  => is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					],
 				],
-				'default' => is_rtl() ? 'left' : 'right',
+				'default' => 'right',
 				'toggle'  => false,
 			]
 		);
@@ -1342,8 +1344,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors' => [
-					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title:hover .pp-accordion-toggle-icon' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title:hover .pp-accordion-toggle-icon svg' => 'fill: {{VALUE}};',
 				],
 			]
 		);
@@ -1355,7 +1357,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors' => [
-					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title:hover .pp-accordion-toggle-icon' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1367,7 +1369,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 				'type'                  => Controls_Manager::COLOR,
 				'default'               => '',
 				'selectors' => [
-					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-item:hover .pp-accordion-tab-title .pp-accordion-toggle-icon' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .pp-advanced-accordion .pp-accordion-tab-title:hover .pp-accordion-toggle-icon' => 'border-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1452,37 +1454,21 @@ class Advanced_Accordion extends Powerpack_Widget {
 				break;
 
 			case 'image':
-				$output = '<div class="pp-accordion-preview-image">' . Group_Control_Image_Size::get_attachment_image_html( $tab, 'image', 'image' ) . '</div>';
+				if ( ! empty( $tab['image']['url'] ) ) {
+					$output = Group_Control_Image_Size::get_attachment_image_html( $tab, 'image', 'image' );
+				}
 				break;
 
 			case 'section':
-				if ( 'publish' !== get_post_status( $tab['saved_section'] ) ) {
-					return '';
-				}
-
-				PP_Atomic_Template_Styles::ensure_styles( $tab['saved_section'] );
-
-				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_section'] );
+				$output = $this->get_saved_content( $tab['saved_section'] );
 				break;
 
 			case 'template':
-				if ( 'publish' !== get_post_status( $tab['templates'] ) ) {
-					return '';
-				}
-
-				PP_Atomic_Template_Styles::ensure_styles( $tab['templates'] );
-
-				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['templates'] );
+				$output = $this->get_saved_content( $tab['templates'] );
 				break;
 
 			case 'widget':
-				if ( 'publish' !== get_post_status( $tab['saved_widget'] ) ) {
-					return '';
-				}
-
-				PP_Atomic_Template_Styles::ensure_styles( $tab['saved_widget'] );
-
-				$output = PP_Helper::elementor()->frontend->get_builder_content_for_display( $tab['saved_widget'] );
+				$output = $this->get_saved_content( $tab['saved_widget'] );
 				break;
 
 			default:
@@ -1526,9 +1512,8 @@ class Advanced_Accordion extends Powerpack_Widget {
 		$has_toggle_active_icon = ! empty( $settings['toggle_icon_active'] ) || ! empty( $settings['select_toggle_icon_active']['value'] );
 
 		$this->add_render_attribute( 'accordion', [
-			'class'             => [ 'pp-advanced-accordion', 'pp-toggle-icon-align-' . $settings['toggle_icon_align'] ],
-			'id'                => 'pp-advanced-accordion-' . $this->get_id(),
-			'data-accordion-id' => $this->get_id(),
+			'class' => [ 'pp-advanced-accordion', 'pp-toggle-icon-align-' . $settings['toggle_icon_align'] ],
+			'id'    => 'pp-advanced-accordion-' . $this->get_id(),
 		] );
 		?>
 		<div <?php $this->print_render_attribute_string( 'accordion' ); ?>>
@@ -1553,8 +1538,17 @@ class Advanced_Accordion extends Powerpack_Widget {
 				$tab_title_class   = [ 'pp-accordion-tab-title' ];
 				$tab_content_class = [ 'pp-accordion-tab-content' ];
 
+				// Kept as a class on the panel: it used to be a wrapper div around the image.
+				if ( 'image' === $tab['content_type'] ) {
+					$tab_content_class[] = 'pp-accordion-preview-image';
+				}
+
 				if ( 'yes' === $tab['accordion_tab_default_active'] ) {
-					$tab_class[]   = 'pp-accordion-item-active';
+					$tab_class[]         = 'pp-accordion-item-active';
+					// The open-state classes the script would add, emitted up front so the
+					// Active title and toggle colours paint on load, not after JS runs.
+					$tab_title_class[]   = 'pp-accordion-tab-active';
+					$tab_title_class[]   = 'pp-accordion-tab-show';
 					$tab_title_class[]   = 'pp-accordion-tab-active-default';
 					$tab_content_class[] = 'pp-accordion-tab-active-default';
 				}
@@ -1646,7 +1640,7 @@ class Advanced_Accordion extends Powerpack_Widget {
 									<?php echo wp_kses_post( $tab['tab_title'] ); ?>
 								</span>
 							</span>
-							<?php if ( 'yes' === $settings['toggle_icon_show'] ) { ?>
+							<?php if ( 'yes' === $settings['toggle_icon_show'] && ( $has_toggle_icon || $has_toggle_active_icon ) ) { ?>
 								<span class="pp-accordion-toggle-icon" aria-hidden="true">
 									<?php if ( $has_toggle_icon ) { ?>
 										<span class="pp-accordion-toggle-icon-close pp-icon">

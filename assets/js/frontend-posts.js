@@ -105,6 +105,33 @@
 				if ( 'yes' === this.$element.find( '.pp-posts' ).data( 'equal-height' ) ) {
 					this.setEqualHeight();
 				}
+
+				this.cleanLoopClones();
+
+				// Swiper rebuilds the clones when a breakpoint changes the loop.
+				this.swiper.on( 'breakpoint', () => this.cleanLoopClones() );
+			}
+
+			/**
+			 * Swiper's loop clones copy each slide whole, ids included, so every title id
+			 * appeared twice. The clones' articles keep aria-labelledby, which still names
+			 * them by the original title.
+			 *
+			 * @since x.x.x
+			 */
+			cleanLoopClones() {
+				this.elements.$swiperContainer.find( '.swiper-slide-duplicate [id]' ).removeAttr( 'id' );
+			}
+
+			/**
+			 * Name the posts tabpanel by the filter tab now selected.
+			 *
+			 * @since x.x.x
+			 */
+			labelPanelBy( tab ) {
+				if ( tab && tab.id && 'tabpanel' === this.elements.$postsContainer.attr( 'role' ) ) {
+					this.elements.$postsContainer.attr( 'aria-labelledby', tab.id );
+				}
 			}
 
 			getLayout() {
@@ -259,6 +286,11 @@
 					this.masonry.destroy();
 				}
 
+				// Window handlers outlive the widget's markup, so remove them explicitly.
+				if ( this.eventNamespace ) {
+					$( window ).off( this.eventNamespace );
+				}
+
 				// Takes down the Swiper and the carousel's handlers.
 				super.onDestroy();
 			}
@@ -269,6 +301,7 @@
 				this.elements.$filters.find( '.pp-post-filter' ).off( 'click' ).on( 'click', function() {
 					$(this).siblings().removeClass( 'pp-filter-current' ).attr( 'aria-selected', 'false' ).attr( 'tabindex', '-1' );
 					$(this).addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' ).attr( 'tabindex', '0' );
+					self.labelPanelBy( this );
 
 					// The name only: leave out the count and its screen-reader text.
 					const filterText = $(this).clone().children().remove().end().text().trim();
@@ -286,7 +319,7 @@
 							currFilter = self.elements.$filtersDropdown.find('li[data-filter="' + currFilterUpdate + '"]');
 
 						currFilter.siblings().removeClass( 'pp-filter-current' ).attr( 'aria-selected', 'false' ).attr( 'tabindex', '-1' );
-						currFilter.addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' ).attr( 'tabindex', '0' );
+						currFilter.addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' );
 						self.setDropdownLabel( $(this) );
 					}
 
@@ -402,8 +435,8 @@
 				});
 
 				this.elements.$filtersDropdown.find( '.pp-post-filters-dropdown-item' ).off( 'click' ).on( 'click', function() {
-					$(this).siblings().removeClass( 'pp-filter-current' ).attr( 'aria-selected', 'false' ).attr( 'tabindex', '-1' );
-					$(this).addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' ).attr( 'tabindex', '0' );
+					$(this).siblings().removeClass( 'pp-filter-current' ).attr( 'aria-selected', 'false' );
+					$(this).addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' );
 
 					self.setDropdownLabel( $(this) );
 
@@ -420,6 +453,10 @@
 					currFilter.siblings().removeClass( 'pp-filter-current' ).attr( 'aria-selected', 'false' ).attr( 'tabindex', '-1' );
 					currFilter.addClass( 'pp-filter-current' ).attr( 'aria-selected', 'true' ).attr( 'tabindex', '0' );
 
+					if ( currFilter.length ) {
+						self.labelPanelBy( currFilter[0] );
+					}
+
 					if ( self.elements.$couponsContainer.length > 0 ) {
 						self.postsFilterAjax( self, $(this), 'coupon' );
 					} else {
@@ -431,8 +468,8 @@
 					// Trigger filter by hash parameter in URL.
 					this.initFiltersOnHashChange(self);
 
-					// Trigger filter on hash change in URL.
-					$(window).on( 'hashchange', function() {
+					// Trigger filter on hash change in URL. Namespaced per instance so onDestroy() can remove it.
+					$(window).off( 'hashchange' + this.getEventNamespace() ).on( 'hashchange' + this.getEventNamespace(), function() {
 						this.initFiltersOnHashChange(self);
 					}.bind(this) );
 				}
@@ -467,27 +504,21 @@
 					}
 				});
 
-				if ( 'instant' == searchAction ) {
-					this.$element.find('.pp-search-form-input').keyup( debounce(function () {
+				// Wait for a pause in typing, so instant search sends one request rather than one per key.
+				const debounce = ( callback, threshold = 100 ) => {
+					let timeout;
+
+					return function debounced( ...args ) {
+						clearTimeout( timeout );
+						timeout = setTimeout( () => callback.apply( this, args ), threshold );
+					};
+				};
+
+				if ( 'instant' === searchAction ) {
+					searchInput.on( 'keyup', debounce( function () {
 						self.postsSearchAjax( self );
-					}) );
-
-					// debounce so filtering doesn't happen every millisecond
-					function debounce(pp, threshold) {
-						let timeout;
-						threshold = threshold || 100;
-						return function debounced() {
-							clearTimeout(timeout);
-							let args = arguments;
-							let _this = this;
-
-							function delayed() {
-								pp.apply(_this, args);
-							}
-							timeout = setTimeout(delayed, threshold);
-						};
-					}
-				} else if ( 'button-click' == searchAction ) {
+					} ) );
+				} else if ( 'button-click' === searchAction ) {
 					this.$element.find( '.pp-search-form-submit' ).on( 'click', function() {
 						self.postsSearchAjax( self );
 					});
@@ -497,7 +528,12 @@
 			initNumberedPagination() {
 				const self = this;
 
-				$('body').on( 'click', '.pp-posts-pagination-ajax .page-numbers', function(e) {
+				/*
+				 * Delegated from this widget, not from <body>: a body handler per instance made every
+				 * paginated widget on the page fetch a page whenever any one of them was clicked, and
+				 * each editor re-render added another.
+				 */
+				this.$element.off( 'click.ppPagination' ).on( 'click.ppPagination', '.pp-posts-pagination-ajax .page-numbers', function(e) {
 					const $posts_scope = $(this).closest( '.elementor-widget-pp-posts' ),
 						$coupon_scope  = $(this).closest( '.elementor-widget-pp-coupons' );
 
@@ -512,7 +548,7 @@
 						pageID = container.data('page');
 					}
 
-					if ( 'main' == container.data( 'query-type' ) ) {
+					if ( 'main' === container.data( 'query-type' ) ) {
 						return;
 					}
 
@@ -554,7 +590,7 @@
 
 						$('html, body').animate({
 							scrollTop: ( ( $scope.find( '.pp-posts-container' ).offset().top ) - 30 )
-						}, 'slow');
+						}, self.prefersReducedMotion() ? 0 : 'slow');
 					}
 
 					self.callAjax( self, $args );
@@ -582,16 +618,17 @@
 
 					e.preventDefault();
 
+					let $scope = ( $coupon_scope.length > 0 ) ? $coupon_scope : $posts_scope,
+						loader = $scope.find( '.pp-posts-loader' );
+
+					// The editor previews the loader only; it never fetches the next page.
 					if ( elementorFrontend.isEditMode() ) {
 						loader.show();
-						coupon_loader.show();
 
 						return false;
 					}
 
-					let $scope    = ( $coupon_scope.length > 0 ) ? $coupon_scope : $posts_scope,
-						loader    = $scope.find( '.pp-posts-loader' ),
-						pageCount = self.getPostsCount(),
+					let pageCount = self.getPostsCount(),
 						category  = $scope.find( '.pp-filter-current' ).data( 'filter' ),
 						taxonomy  = $scope.find( '.pp-filter-current' ).data( 'taxonomy' ),
 						pageID    = $scope.find( '.pp-posts' ).data('page');
@@ -618,7 +655,7 @@
 
 					self.total = $scope.find( '.pp-posts-pagination' ).data( 'total' );
 
-					if ( true == self.loadStatus ) {
+					if ( true === self.loadStatus ) {
 						if ( pageCount < self.total ) {
 							loader.show();
 							$(this).hide();
@@ -638,24 +675,39 @@
 				this.loadStatus = true;
 
 				if ( this.elements.$postsContainer.hasClass( 'pp-posts-infinite-scroll' ) || this.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' ) ) {
-					let windowHeight50 = jQuery(window).outerHeight() / 1.25;
+					const isCoupons = this.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' );
+					const $container = this.$element;
+					const $wrapper = isCoupons ? this.elements.$couponsGrid : this.elements.$posts;
+					const itemSelector = isCoupons ? '.pp-coupon' : '.pp-post';
+					const $window = $( window );
+					let ticking = false;
 
-					$(window).scroll( function () {
-						if ( elementorFrontend.isEditMode() ) {
-							loader.show();
-							return false;
+					const checkScroll = () => {
+						ticking = false;
+
+						// Cheap checks first: nothing to measure while a page is loading or all pages are in.
+						if ( true !== self.loadStatus ) {
+							return;
 						}
 
-						let $container = self.$element,
-							$wrapper   = self.elements.$posts,
-							$lastItem  = $container.find( '.pp-post:last' );
+						self.total = $container.find( '.pp-posts-pagination' ).data( 'total' );
 
-						if ( self.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' ) ) {
-							$wrapper   = self.elements.$couponsGrid,
-							$lastItem  = $container.find( '.pp-coupon:last' );
+						if ( count >= self.total ) {
+							return;
 						}
 
-						let $args = {
+						const $lastItem = $wrapper.find( itemSelector ).last();
+
+						if ( ! $lastItem.length ) {
+							return;
+						}
+
+						// Load once the last item's top is within 80% of the viewport height.
+						if ( ( $window.scrollTop() + ( $window.outerHeight() / 1.25 ) ) < $lastItem.offset().top ) {
+							return;
+						}
+
+						const $args = {
 							'page_id':     $wrapper.data('page'),
 							'widget_id':   self.getID(),
 							'filter':      $container.find( '.pp-filter-current' ).data( 'filter' ),
@@ -664,27 +716,49 @@
 							'ajax_for':    ''
 						};
 
-						self.total = $container.find( '.pp-posts-pagination' ).data( 'total' );
+						if ( isCoupons ) {
+							$args.ajax_for = 'coupon';
+						} else {
+							$args.skin = $container.find( '.pp-posts' ).data( 'skin' );
+						}
 
-						if ( ( $(window).scrollTop() + windowHeight50 ) >= ( $lastItem.offset().top ) ) {
+						loader.show();
+						self.callAjax( self, $args, true );
+						count++;
+						self.loadStatus = false;
+					};
 
-							if ( self.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' ) ) {
-								$args.ajax_for = 'coupon';
-							} else {
-								$args.skin = $container.find( '.pp-posts' ).data( 'skin' );
-							}
+					/*
+					 * At most one measurement per frame, namespaced per instance so onDestroy() can unbind
+					 * it. Before, every scroll event re-queried the DOM and read layout, and the handler
+					 * outlived the widget in the editor.
+					 */
+					$window.off( 'scroll' + this.getEventNamespace() ).on( 'scroll' + this.getEventNamespace(), () => {
+						if ( elementorFrontend.isEditMode() ) {
+							loader.show();
+							return;
+						}
 
-							if ( true == self.loadStatus ) {
-								if ( count < self.total ) {
-									loader.show();
-									self.callAjax( self, $args, true );
-									count++;
-									self.loadStatus = false;
-								}
-							}
+						if ( ! ticking ) {
+							ticking = true;
+							window.requestAnimationFrame( checkScroll );
 						}
 					} );
 				}
+			}
+
+			/**
+			 * Event namespace unique to this handler instance, for handlers bound outside the widget.
+			 *
+			 * @since x.x.x
+			 */
+			getEventNamespace() {
+				if ( ! this.eventNamespace ) {
+					PostsWidget.instanceCount = ( PostsWidget.instanceCount || 0 ) + 1;
+					this.eventNamespace = '.ppPosts' + PostsWidget.instanceCount;
+				}
+
+				return this.eventNamespace;
 			}
 
 			postsFilterAjax( self, $this, $coupon ) {
@@ -759,15 +833,15 @@
 						}
 
 						const countBefore = sel.children( '.pp-coupon' ).length;
-						let not_found = $container.find( '.pp-posts-empty' );
 
-						not_found.remove();
+						// Replace any previous "nothing found" message with this response's, which is empty when posts were found.
+						$container.find( '.pp-posts-empty' ).remove();
 
-						if ( $(not_found).length == 0 ) {
-							$(data.data.not_found).insertBefore(sel);
+						if ( data.data.not_found ) {
+							$( data.data.not_found ).insertBefore( sel );
 						}
 
-						if ( true == $append ) {
+						if ( true === $append ) {
 							let html_str = data.data.html;
 							sel.append( html_str );
 						} else {
@@ -778,7 +852,7 @@
 
 						//	Complete the process 'loadStatus'
 						self.loadStatus = true;
-						if ( true == $append ) {
+						if ( true === $append ) {
 							loader.hide();
 							$container.find( '.pp-post-load-more' ).show();
 						}
@@ -788,7 +862,7 @@
 						if ( 'coupon' !== $obj.ajax_for ) {
 							let layout = $container.find( '.pp-posts' ).data( 'layout' );
 
-							if ( 'masonry' == layout && self.masonry ) {
+							if ( 'masonry' === layout && self.masonry ) {
 								$container.imagesLoaded( function() {
 									self.masonry.setReady();
 									self.masonry.layout();
@@ -798,7 +872,7 @@
 
 						$count = $count + 1;
 
-						if ( $count == self.total ) {
+						if ( $count === self.total ) {
 							$container.find( '.pp-post-load-more' ).hide();
 						}
 

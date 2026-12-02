@@ -1363,7 +1363,7 @@ class Buttons extends Powerpack_Widget {
 								} elseif ( 'image' === $item['pp_icon_type'] ) {
 									if ( ! empty( $item['icon_img']['url'] ) ) { ?>
 										<span class="pp-button-icon pp-button-icon-image" aria-hidden="true">
-											<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $item, 'icon_img', 'icon_img' ) ); ?>
+											<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $item, 'icon_img', 'icon_img' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image(). ?>
 										</span>
 										<?php
 									}

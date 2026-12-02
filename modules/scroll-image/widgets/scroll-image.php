@@ -542,7 +542,7 @@ class Scroll_Image extends Powerpack_Widget {
 					<?php if ( ! empty( $link_url ) ) { ?>
 						<a <?php $this->print_render_attribute_string( 'link' ); ?>></a>
 					<?php } ?>
-					<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings ) ); ?>
+					<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image(). ?>
 				</div>
 			</div>
 		</div>

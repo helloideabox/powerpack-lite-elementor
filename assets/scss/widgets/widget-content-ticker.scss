@@ -59,6 +59,7 @@
     align-items: center;
     padding: 10px 15px;
     position: relative;
+    min-width: var(--pp-content-ticker-heading-min-width, auto);
 }
 
 .pp-content-ticker-heading-icon {
@@ -83,6 +84,7 @@
             border-inline-start-color: #333;
             top: 50%;
             transform: translateY(-50%);
+            display: var(--pp-content-ticker-heading-arrow, block);
         }
     }
 }
@@ -121,6 +123,7 @@
     }
 }
 
+// On the slide itself since x.x.x, which was a block holding a single wrapper div.
 .pp-content-ticker-content {
     display: flex;
     align-items: center;
@@ -143,6 +146,7 @@
 .pp-content-ticker-navigation {
     display: flex;
     align-items: center;
+    justify-content: var(--pp-content-ticker-nav-justify, normal);
     padding-inline-start: 10px;
     padding-inline-end: 10px;
 
@@ -203,22 +207,28 @@
     }
 }
 
+// The Layout control sets flex-direction on the container (which outranks these
+// selectors) and the --pp-content-ticker-* variables, at the site's own breakpoints.
+// Each var() fallback is the behaviour for pages whose CSS predates that control:
+// inline above 767px (the rules further up), stacked below it (these). min-width, not
+// width, so a stacked header fills the row whatever its Width is set to, without the
+// !important that overrode Width on mobile.
 @media only screen and (max-width: 767px) {
-
-	.pp-content-ticker-heading {
-		width: 100% !important;
-	}
-
-	.pp-content-ticker-heading-arrow .pp-content-ticker-heading::after {
-		display: none;
-	}
 
 	.pp-content-ticker-container {
 		flex-direction: column;
 	}
 
+	.pp-content-ticker-heading {
+		min-width: var(--pp-content-ticker-heading-min-width, 100%);
+	}
+
+	.pp-content-ticker-heading-arrow .pp-content-ticker-heading::after {
+		display: var(--pp-content-ticker-heading-arrow, none);
+	}
+
 	.pp-content-ticker-navigation {
-		justify-content: center;
+		justify-content: var(--pp-content-ticker-nav-justify, center);
 	}
 }
 

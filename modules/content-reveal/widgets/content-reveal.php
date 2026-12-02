@@ -3,7 +3,6 @@ namespace PowerpackElementsLite\Modules\ContentReveal\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Helper;
-use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 
 // Elementor Classes
 use Elementor\Controls_Manager;
@@ -1038,16 +1037,7 @@ class Content_Reveal extends Powerpack_Widget {
 				break;
 
 			case 'template':
-				// Resolve the translation first, then check the template that will actually render.
-				$template_id = absint( apply_filters( 'wpml_object_id', absint( $settings['template'] ), 'elementor_library', true ) );
-
-				if ( ! $template_id || 'elementor_library' !== get_post_type( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
-					return '';
-				}
-
-				PP_Atomic_Template_Styles::ensure_styles( $template_id );
-
-				$output = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id );
+				$output = $this->get_saved_content( $settings['template'] );
 				break;
 
 			default:

@@ -1185,7 +1185,7 @@ class Divider extends Powerpack_Widget {
 								<span <?php $this->print_render_attribute_string( 'divider-content' ); ?>>
 									<?php
 									if ( $image['url'] ) {
-										echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'divider_image' ) );
+										echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'divider_image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image().
 									}
 									?>
 								</span>

@@ -29,6 +29,28 @@
 				if ( this.hasEqualHeight() ) {
 					this.setEqualHeight();
 				}
+
+				// The ticker prints ids on its slides that loop clones would duplicate.
+				if ( 'pp-content-ticker' === this.getWidgetType() ) {
+					this.cleanLoopClones();
+
+					// Swiper rebuilds the clones when a breakpoint changes the loop.
+					this.swiper.on( 'breakpoint', () => this.cleanLoopClones() );
+				}
+			}
+
+			/**
+			 * Swiper's loop clones copy each slide whole, ids included, so every ticker
+			 * title and meta id appeared twice on the page. The clones' title links also
+			 * pointed aria-describedby at the original's meta, so that goes too.
+			 *
+			 * @since x.x.x
+			 */
+			cleanLoopClones() {
+				const $clones = this.elements.$swiperContainer.find( '.swiper-slide-duplicate' );
+
+				$clones.find( '[id]' ).removeAttr( 'id' );
+				$clones.find( '[aria-describedby]' ).removeAttr( 'aria-describedby' );
 			}
 
 			onCarouselSlideChange() {

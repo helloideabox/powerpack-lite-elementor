@@ -3186,7 +3186,7 @@ class Pricing_Table extends Powerpack_Widget {
 								<?php $image = $settings['icon_image'];
 								if ( $image['url'] ) { ?>
 									<span class="pp-pricing-table-icon pp-pricing-table-icon-image">
-										<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'icon_image' ) ); ?>
+										<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'icon_image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image(). ?>
 									</span>
 								<?php } ?>
 							<?php } ?>

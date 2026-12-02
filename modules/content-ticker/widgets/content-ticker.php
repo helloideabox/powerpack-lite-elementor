@@ -96,10 +96,10 @@ class Content_Ticker extends Powerpack_Widget {
 	 * @return array Widget scripts dependencies.
 	 */
 	public function get_script_depends() {
-		return array(
+		return [
 			'swiper',
 			'pp-carousel',
-		);
+		];
 	}
 
 	/**
@@ -155,86 +155,115 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_general',
-			array(
+			[
 				'label' => __( 'General', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'source',
-			array(
+			[
 				'label'   => __( 'Source', 'powerpack-lite-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'options' => [
 					'custom' => __( 'Custom', 'powerpack-lite-for-elementor' ),
 					'posts'  => __( 'Posts', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default' => 'posts',
-			)
+			]
 		);
 
 		$this->add_control(
 			'link_type',
-			array(
+			[
 				'label'   => __( 'Link Type', 'powerpack-lite-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'options' => [
 					''      => __( 'None', 'powerpack-lite-for-elementor' ),
 					'title' => __( 'Title', 'powerpack-lite-for-elementor' ),
 					'image' => __( 'Image', 'powerpack-lite-for-elementor' ),
 					'both'  => __( 'Title + Image', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default' => '',
-			)
+			]
 		);
 
 		$this->add_control(
 			'posts_count',
-			array(
+			[
 				'label'     => __( 'Posts Count', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 4,
-				'condition' => array(
+				'min'       => 1,
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_image',
-			array(
+			[
 				'label'        => __( 'Post Image', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'show',
 				'label_on'     => __( 'Show', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'Hide', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'show',
-				'condition'    => array(
+				'condition'    => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Image_Size::get_type(),
-			array(
+			[
 				'name'      => 'image_size',
 				'label'     => __( 'Image Size', 'powerpack-lite-for-elementor' ),
 				'default'   => 'medium_large',
-				'condition' => array(
+				'condition' => [
 					'source'     => 'posts',
 					'post_image' => 'show',
-				),
-			)
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'layout',
+			[
+				'label'                => __( 'Layout', 'powerpack-lite-for-elementor' ),
+				'type'                 => Controls_Manager::CHOOSE,
+				'options'              => [
+					'row'    => [
+						'title' => __( 'Inline', 'powerpack-lite-for-elementor' ),
+						'icon'  => is_rtl() ? 'eicon-arrow-left' : 'eicon-arrow-right',
+					],
+					'column' => [
+						'title' => __( 'Stacked', 'powerpack-lite-for-elementor' ),
+						'icon'  => 'eicon-arrow-down',
+					],
+				],
+				'default'              => 'row',
+				'mobile_default'       => 'column',
+				'toggle'               => false,
+				'selectors_dictionary' => [
+					'row'    => 'flex-direction: row; --pp-content-ticker-heading-min-width: auto; --pp-content-ticker-heading-arrow: block; --pp-content-ticker-nav-justify: normal;',
+					'column' => 'flex-direction: column; --pp-content-ticker-heading-min-width: 100%; --pp-content-ticker-heading-arrow: none; --pp-content-ticker-nav-justify: center;',
+				],
+				'selectors'            => [
+					'{{WRAPPER}} .pp-content-ticker-container' => '{{VALUE}}',
+				],
+			]
 		);
 
 		$this->add_control(
 			'title_html_tag',
-			array(
+			[
 				'label'   => __( 'Title HTML Tag', 'powerpack-lite-for-elementor' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h3',
-				'options' => array(
+				'options' => [
 					'h1'   => __( 'H1', 'powerpack-lite-for-elementor' ),
 					'h2'   => __( 'H2', 'powerpack-lite-for-elementor' ),
 					'h3'   => __( 'H3', 'powerpack-lite-for-elementor' ),
@@ -244,8 +273,8 @@ class Content_Ticker extends Powerpack_Widget {
 					'div'  => __( 'div', 'powerpack-lite-for-elementor' ),
 					'span' => __( 'span', 'powerpack-lite-for-elementor' ),
 					'p'    => __( 'p', 'powerpack-lite-for-elementor' ),
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -262,17 +291,17 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_post_meta',
-			array(
+			[
 				'label'     => __( 'Post Meta', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_meta',
-			array(
+			[
 				'label'              => __( 'Post Meta', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => '',
@@ -280,150 +309,151 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_off'          => __( 'Hide', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_date',
-			array(
+			[
 				'label'              => __( 'Date', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => '',
 				'label_on'           => __( 'Show', 'powerpack-lite-for-elementor' ),
 				'label_off'          => __( 'Hide', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
-				'condition'          => array(
+				'condition'          => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_time',
-			array(
+			[
 				'label'              => __( 'Time', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => '',
 				'label_on'           => __( 'Show', 'powerpack-lite-for-elementor' ),
 				'label_off'          => __( 'Hide', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
-				'condition'          => array(
+				'condition'          => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'datetime_separator',
-			array(
+			[
 				'label'       => __( 'Date Time Separator', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => false,
 				'default'     => 'at',
-				'condition'          => array(
+				'condition'   => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+					'post_time' => 'yes',
+				],
+			]
 		);
 
 		$this->add_control(
 			'datetime_icon',
-			array(
+			[
 				'label'            => __( 'Date Time Icon', 'powerpack-lite-for-elementor' ),
 				'type'             => Controls_Manager::ICONS,
 				'label_block'      => false,
 				'skin'             => 'inline',
-				'default'          => array(
+				'default'          => [
 					'value'   => 'fas fa-calendar-alt',
 					'library' => 'fa-solid',
-				),
-				'recommended'     => array(
-					'fa-regular' => array(
+				],
+				'recommended'     => [
+					'fa-regular' => [
 						'calendar',
 						'calendar-alt',
 						'calendar-check',
 						'calendar-day',
 						'clock',
-					),
-					'fa-solid'   => array(
+					],
+					'fa-solid'   => [
 						'calendar',
 						'calendar-alt',
 						'calendar-check',
 						'clock',
-					),
-				),
-				'conditions'       => array(
+					],
+				],
+				'conditions'       => [
 					'relation' => 'and',
-					'terms'    => array(
-						array(
+					'terms'    => [
+						[
 							'name'     => 'source',
 							'operator' => '==',
 							'value'    => 'posts',
-						),
-						array(
+						],
+						[
 							'name'     => 'post_meta',
 							'operator' => '==',
 							'value'    => 'yes',
-						),
-						array(
+						],
+						[
 							'relation' => 'or',
-							'terms'    => array(
-								array(
+							'terms'    => [
+								[
 									'name'     => 'post_date',
 									'operator' => '==',
 									'value'    => 'yes',
-								),
-								array(
+								],
+								[
 									'name'     => 'post_time',
 									'operator' => '==',
 									'value'    => 'yes',
-								),
-							),
-						),
-					),
-				),
-			)
+								],
+							],
+						],
+					],
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_author',
-			array(
+			[
 				'label'              => __( 'Author', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => 'yes',
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'select_author_icon',
-			array(
+			[
 				'label'            => __( 'Author Icon', 'powerpack-lite-for-elementor' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'author_icon',
 				'label_block'      => false,
 				'skin'             => 'inline',
-				'default'          => array(
+				'default'          => [
 					'value'   => 'fas fa-user',
 					'library' => 'fa-solid',
-				),
-				'recommended'     => array(
-					'fa-regular' => array(
+				],
+				'recommended'     => [
+					'fa-regular' => [
 						'user',
 						'user-circle',
-					),
-					'fa-solid'   => array(
+					],
+					'fa-solid'   => [
 						'user',
 						'user-alt',
 						'user-check',
@@ -433,60 +463,60 @@ class Content_Ticker extends Powerpack_Widget {
 						'user-nurse',
 						'user-secret',
 						'user-tie',
-					),
-				),
-				'condition'        => array(
+					],
+				],
+				'condition'        => [
 					'source'      => 'posts',
 					'post_author' => 'yes',
 					'post_meta'   => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_category',
-			array(
+			[
 				'label'              => __( 'Category', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => 'yes',
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'select_category_icon',
-			array(
+			[
 				'label'            => __( 'Category Icon', 'powerpack-lite-for-elementor' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'category_icon',
 				'label_block'      => false,
 				'skin'             => 'inline',
-				'default'          => array(
+				'default'          => [
 					'value'   => 'fas fa-folder-open',
 					'library' => 'fa-solid',
-				),
-				'recommended'     => array(
-					'fa-regular' => array(
+				],
+				'recommended'     => [
+					'fa-regular' => [
 						'folder',
 						'folder-open',
-					),
-					'fa-solid'   => array(
+					],
+					'fa-solid'   => [
 						'folder',
 						'folder-open',
 						'tag',
-					),
-				),
-				'condition'        => array(
+					],
+				],
+				'condition'        => [
 					'source'        => 'posts',
 					'post_category' => 'yes',
 					'post_meta'     => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -503,102 +533,102 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_ticker_items',
-			array(
+			[
 				'label'     => __( 'Ticker Items', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'source' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$repeater = new Repeater();
 
 		$repeater->start_controls_tabs( 'ticker_items_tabs' );
 
-		$repeater->start_controls_tab( 'tab_ticker_items_content', array( 'label' => __( 'Content', 'powerpack-lite-for-elementor' ) ) );
+		$repeater->start_controls_tab( 'tab_ticker_items_content', [ 'label' => __( 'Content', 'powerpack-lite-for-elementor' ) ] );
 
 			$repeater->add_control(
 				'ticker_title',
-				array(
+				[
 					'label'       => __( 'Title', 'powerpack-lite-for-elementor' ),
 					'type'        => Controls_Manager::TEXT,
 					'label_block' => false,
 					'default'     => '',
-				)
+				]
 			);
 
 			$repeater->add_control(
 				'link',
-				array(
+				[
 					'label'       => __( 'Link', 'powerpack-lite-for-elementor' ),
 					'type'        => Controls_Manager::URL,
-					'dynamic'     => array(
+					'dynamic'     => [
 						'active'     => true,
-						'categories' => array(
+						'categories' => [
 							TagsModule::POST_META_CATEGORY,
 							TagsModule::URL_CATEGORY,
-						),
-					),
+						],
+					],
 					'placeholder' => 'https://www.your-link.com',
-					'default'     => array(
+					'default'     => [
 						'url' => '',
-					),
-				)
+					],
+				]
 			);
 
 		$repeater->end_controls_tab();
 
-		$repeater->start_controls_tab( 'tab_ticker_items_image', array( 'label' => __( 'Image', 'powerpack-lite-for-elementor' ) ) );
+		$repeater->start_controls_tab( 'tab_ticker_items_image', [ 'label' => __( 'Image', 'powerpack-lite-for-elementor' ) ] );
 
 		$repeater->add_control(
 			'ticker_image',
-			array(
+			[
 				'label'        => __( 'Show Image', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-			)
+			]
 		);
 
 		$repeater->add_control(
 			'image',
-			array(
+			[
 				'label'      => __( 'Choose Image', 'powerpack-lite-for-elementor' ),
 				'type'       => \Elementor\Controls_Manager::MEDIA,
-				'default'    => array(
+				'default'    => [
 					'url' => \Elementor\Utils::get_placeholder_image_src(),
-				),
-				'conditions' => array(
-					'terms' => array(
-						array(
+				],
+				'conditions' => [
+					'terms' => [
+						[
 							'name'     => 'ticker_image',
 							'operator' => '==',
 							'value'    => 'yes',
-						),
-					),
-				),
-			)
+						],
+					],
+				],
+			]
 		);
 
 		$repeater->add_group_control(
 			Group_Control_Image_Size::get_type(),
-			array(
+			[
 				'name'       => 'image',
-				'exclude'    => array( 'custom' ),
-				'include'    => array(),
+				'exclude'    => [ 'custom' ],
+				'include'    => [],
 				'default'    => 'large',
-				'conditions' => array(
-					'terms' => array(
-						array(
+				'conditions' => [
+					'terms' => [
+						[
 							'name'     => 'ticker_image',
 							'operator' => '==',
 							'value'    => 'yes',
-						),
-					),
-				),
-			)
+						],
+					],
+				],
+			]
 		);
 
 		$repeater->end_controls_tab();
@@ -607,29 +637,29 @@ class Content_Ticker extends Powerpack_Widget {
 
 		$this->add_control(
 			'items',
-			array(
+			[
 				'label'       => '',
 				'type'        => Controls_Manager::REPEATER,
-				'default'     => array(
-					array(
+				'default'     => [
+					[
 						'ticker_title' => __( 'Content Ticker Item 1', 'powerpack-lite-for-elementor' ),
-					),
-					array(
+					],
+					[
 						'ticker_title' => __( 'Content Ticker Item 2', 'powerpack-lite-for-elementor' ),
-					),
-					array(
+					],
+					[
 						'ticker_title' => __( 'Content Ticker Item 3', 'powerpack-lite-for-elementor' ),
-					),
-					array(
+					],
+					[
 						'ticker_title' => __( 'Content Ticker Item 4', 'powerpack-lite-for-elementor' ),
-					),
-				),
+					],
+				],
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{{ ticker_title }}}',
-				'condition'   => array(
+				'condition'   => [
 					'source' => 'custom',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -646,25 +676,25 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_post_query',
-			array(
+			[
 				'label'     => __( 'Query', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'post_type',
-			array(
+			[
 				'label'     => __( 'Post Type', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
 				'options'   => PP_Posts_Helper::get_post_types(),
 				'default'   => 'post',
-				'condition' => array(
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$post_types = PP_Posts_Helper::get_post_types();
@@ -679,7 +709,7 @@ class Content_Ticker extends Powerpack_Widget {
 
 					$terms = get_terms( $index );
 
-					$tax_terms = array();
+					$tax_terms = [];
 
 					if ( ! empty( $terms ) ) {
 
@@ -699,24 +729,24 @@ class Content_Ticker extends Powerpack_Widget {
 						// Taxonomy filter type
 						$this->add_control(
 							$index . '_' . $post_type_slug . '_filter_type',
-							array(
+							[
 								/* translators: %s Label */
 								'label'       => sprintf( __( '%s Filter Type', 'powerpack-lite-for-elementor' ), $tax->label ),
 								'type'        => Controls_Manager::SELECT,
 								'default'     => 'IN',
 								'label_block' => true,
-								'options'     => array(
+								'options'     => [
 									/* translators: %s label */
 									'IN'     => sprintf( __( 'Include %s', 'powerpack-lite-for-elementor' ), $tax->label ),
 									/* translators: %s label */
 									'NOT IN' => sprintf( __( 'Exclude %s', 'powerpack-lite-for-elementor' ), $tax->label ),
-								),
+								],
 								'separator'   => 'before',
-								'condition'   => array(
+								'condition'   => [
 									'source'    => 'posts',
 									'post_type' => $post_type_slug,
-								),
-							)
+								],
+							]
 						);
 
 						// Add control for all taxonomies.
@@ -739,21 +769,21 @@ class Content_Ticker extends Powerpack_Widget {
 
 						$this->add_control(
 							$tax_control_key,
-							array(
+							[
 								'label'        => $tax->label,
 								'type'         => 'pp-query',
 								'post_type'    => $post_type_slug,
-								'options'      => array(),
+								'options'      => [],
 								'label_block'  => true,
 								'multiple'     => true,
 								'query_type'   => 'terms',
 								'object_type'  => $index,
 								'include_type' => true,
-								'condition'    => array(
+								'condition'    => [
 									'source'    => 'posts',
 									'post_type' => $post_type_slug,
-								),
-							)
+								],
+							]
 						);
 
 					}
@@ -763,34 +793,34 @@ class Content_Ticker extends Powerpack_Widget {
 
 		$this->add_control(
 			'author_filter_type',
-			array(
+			[
 				'label'       => __( 'Authors Filter Type', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'author__in',
 				'label_block' => true,
 				'separator'   => 'before',
-				'options'     => array(
+				'options'     => [
 					'author__in'     => __( 'Include Authors', 'powerpack-lite-for-elementor' ),
 					'author__not_in' => __( 'Exclude Authors', 'powerpack-lite-for-elementor' ),
-				),
-				'condition'   => array(
+				],
+				'condition'   => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'authors',
-			array(
+			[
 				'label'       => __( 'Authors', 'powerpack-lite-for-elementor' ),
 				'type'        => 'pp-query',
 				'label_block' => true,
 				'multiple'    => true,
 				'query_type'  => 'authors',
-				'condition'   => array(
+				'condition'   => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$post_types = PP_Posts_Helper::get_post_types();
@@ -807,7 +837,7 @@ class Content_Ticker extends Powerpack_Widget {
 
 			$this->add_control(
 				$post_type_slug . '_filter_type',
-				array(
+				[
 					'label'       => sprintf(
 						/* translators: %s: Post type label. */
 						esc_html__( '%s Filter Type', 'powerpack-lite-for-elementor' ),
@@ -817,7 +847,7 @@ class Content_Ticker extends Powerpack_Widget {
 					'default'     => 'post__not_in',
 					'label_block' => true,
 					'separator'   => 'before',
-					'options'     => array(
+					'options'     => [
 						'post__in'     => sprintf(
 							/* translators: %s: Post type label. */
 							esc_html__( 'Include %s', 'powerpack-lite-for-elementor' ),
@@ -828,12 +858,12 @@ class Content_Ticker extends Powerpack_Widget {
 							esc_html__( 'Exclude %s', 'powerpack-lite-for-elementor' ),
 							esc_html( $post_type_label )
 						),
-					),
-					'condition'   => array(
+					],
+					'condition'   => [
 						'source'    => 'posts',
 						'post_type' => $post_type_slug,
-					),
-				)
+					],
+				]
 			);
 
 			// $this->add_control(
@@ -855,7 +885,7 @@ class Content_Ticker extends Powerpack_Widget {
 
 			$this->add_control(
 				$posts_control_key,
-				array(
+				[
 					/* translators: %s Label */
 					'label'       => $post_type_label,
 					'type'        => 'pp-query',
@@ -864,20 +894,20 @@ class Content_Ticker extends Powerpack_Widget {
 					'label_block' => true,
 					'query_type'  => 'posts',
 					'object_type' => $post_type_slug,
-					'condition'   => array(
+					'condition'   => [
 						'source'    => 'posts',
 						'post_type' => $post_type_slug,
-					),
-				)
+					],
+				]
 			);
 		}
 
 		$this->add_control(
 			'select_date',
-			array(
+			[
 				'label'       => __( 'Date', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => array(
+				'options'     => [
 					'anytime' => __( 'All', 'powerpack-lite-for-elementor' ),
 					'today'   => __( 'Past Day', 'powerpack-lite-for-elementor' ),
 					'week'    => __( 'Past Week', 'powerpack-lite-for-elementor' ),
@@ -885,72 +915,72 @@ class Content_Ticker extends Powerpack_Widget {
 					'quarter' => __( 'Past Quarter', 'powerpack-lite-for-elementor' ),
 					'year'    => __( 'Past Year', 'powerpack-lite-for-elementor' ),
 					'exact'   => __( 'Custom', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'     => 'anytime',
 				'label_block' => false,
 				'multiple'    => false,
 				'separator'   => 'before',
-				'condition'   => array(
+				'condition'   => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'date_before',
-			array(
+			[
 				'label'       => __( 'Before', 'powerpack-lite-for-elementor' ),
 				'description' => __( 'Setting a ‘Before’ date will show all the posts published until the chosen date (inclusive).', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::DATE_TIME,
 				'label_block' => false,
 				'multiple'    => false,
 				'placeholder' => __( 'Choose', 'powerpack-lite-for-elementor' ),
-				'condition'   => array(
+				'condition'   => [
 					'source'      => 'posts',
 					'select_date' => 'exact',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'date_after',
-			array(
+			[
 				'label'       => __( 'After', 'powerpack-lite-for-elementor' ),
 				'description' => __( 'Setting an ‘After’ date will show all the posts published since the chosen date (inclusive).', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::DATE_TIME,
 				'label_block' => false,
 				'multiple'    => false,
 				'placeholder' => __( 'Choose', 'powerpack-lite-for-elementor' ),
-				'condition'   => array(
+				'condition'   => [
 					'source'      => 'posts',
 					'select_date' => 'exact',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'order',
-			array(
+			[
 				'label'     => __( 'Order', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
+				'options'   => [
 					'DESC' => __( 'Descending', 'powerpack-lite-for-elementor' ),
 					'ASC'  => __( 'Ascending', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'   => 'DESC',
 				'separator' => 'before',
-				'condition' => array(
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'orderby',
-			array(
+			[
 				'label'     => __( 'Order By', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::SELECT,
-				'options'   => array(
+				'options'   => [
 					'date'          => __( 'Date', 'powerpack-lite-for-elementor' ),
 					'modified'      => __( 'Last Modified Date', 'powerpack-lite-for-elementor' ),
 					'rand'          => __( 'Random', 'powerpack-lite-for-elementor' ),
@@ -958,17 +988,17 @@ class Content_Ticker extends Powerpack_Widget {
 					'title'         => __( 'Title', 'powerpack-lite-for-elementor' ),
 					'ID'            => __( 'Post ID', 'powerpack-lite-for-elementor' ),
 					'author'        => __( 'Post Author', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'default'   => 'date',
-				'condition' => array(
+				'condition' => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'sticky_posts',
-			array(
+			[
 				'label'        => __( 'Sticky Posts', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
@@ -976,40 +1006,40 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
 				'separator'    => 'before',
-				'condition'    => array(
+				'condition'    => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'all_sticky_posts',
-			array(
+			[
 				'label'        => __( 'Show Only Sticky Posts', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-				'condition'    => array(
+				'condition'    => [
 					'source'       => 'posts',
 					'sticky_posts' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'offset',
-			array(
+			[
 				'label'       => __( 'Offset', 'powerpack-lite-for-elementor' ),
 				'description' => __( 'Use this setting to skip this number of initial posts', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => '',
 				'separator'   => 'before',
-				'condition'   => array(
+				'condition'   => [
 					'source' => 'posts',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -1026,85 +1056,90 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_heading',
-			array(
+			[
 				'label' => __( 'Header', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'show_heading',
-			array(
+			[
 				'label'        => __( 'Show Heading', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-			)
+			]
 		);
 
 		$this->add_control(
 			'heading',
-			array(
+			[
 				'label'     => __( 'Heading Text', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => __( 'Trending Now', 'powerpack-lite-for-elementor' ),
-				'condition' => array(
+				'condition' => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'selected_icon',
-			array(
+			[
 				'label'            => __( 'Icon', 'powerpack-lite-for-elementor' ),
 				'type'             => Controls_Manager::ICONS,
 				'fa4compatibility' => 'heading_icon',
-				'default'          => array(
+				'default'          => [
 					'value'   => 'fas fa-bolt',
 					'library' => 'fa-solid',
-				),
-				'condition'        => array(
+				],
+				'condition'        => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_icon_position',
-			array(
+			[
 				'label'       => __( 'Icon Position', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::CHOOSE,
 				'label_block' => false,
 				'toggle'      => false,
 				'default'     => 'left',
-				'options'     => array(
-					'left'  => array(
-						'title' => __( 'Left', 'powerpack-lite-for-elementor' ),
-						'icon'  => 'eicon-h-align-left',
-					),
-					'right' => array(
-						'title' => __( 'Right', 'powerpack-lite-for-elementor' ),
-						'icon'  => 'eicon-h-align-right',
-					),
-				),
-			)
+				// 'left' and 'right' put the icon before and after the text, which flips on
+				// RTL sites, so they are offered as Before and After and the icons swap.
+				'options'     => [
+					'left'  => [
+						'title' => __( 'Before', 'powerpack-lite-for-elementor' ),
+						'icon'  => is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
+					],
+					'right' => [
+						'title' => __( 'After', 'powerpack-lite-for-elementor' ),
+						'icon'  => is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
+					],
+				],
+				'condition'   => [
+					'show_heading' => 'yes',
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_arrow',
-			array(
+			[
 				'label'        => __( 'Arrow', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-				'condition'    => array(
+				'condition'    => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -1121,46 +1156,46 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_additional_options',
-			array(
+			[
 				'label' => __( 'Ticker Settings', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'ticker_effect',
-			array(
+			[
 				'label'       => __( 'Effect', 'powerpack-lite-for-elementor' ),
 				'description' => __( 'Sets transition effect', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'fade',
-				'options'     => array(
+				'options'     => [
 					'slide' => __( 'Slide', 'powerpack-lite-for-elementor' ),
 					'fade'  => __( 'Fade', 'powerpack-lite-for-elementor' ),
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'slider_speed',
-			array(
+			[
 				'label'       => __( 'Slider Speed', 'powerpack-lite-for-elementor' ),
 				'description' => __( 'Duration of transition between slides (in ms)', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::SLIDER,
-				'default'     => array( 'size' => 400 ),
-				'range'       => array(
-					'px' => array(
+				'default'     => [ 'size' => 400 ],
+				'range'       => [
+					'px' => [
 						'min'  => 100,
 						'max'  => 3000,
 						'step' => 1,
-					),
-				),
+					],
+				],
 				'size_units'  => '',
-			)
+			]
 		);
 
 		$this->add_control(
 			'autoplay',
-			array(
+			[
 				'label'              => __( 'Autoplay', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => 'yes',
@@ -1168,12 +1203,12 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_off'          => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-			)
+			]
 		);
 
 		$this->add_control(
 			'pause_on_interaction',
-			array(
+			[
 				'label'        => __( 'Pause on Interaction', 'powerpack-lite-for-elementor' ),
 				'description'  => __( 'Disables autoplay completely on first interaction with the carousel.', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
@@ -1181,15 +1216,15 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-				'condition'    => array(
+				'condition'    => [
 					'autoplay' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'autoplay_speed',
-			array(
+			[
 				'label'              => __( 'Autoplay Speed', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::NUMBER,
 				'default'            => 3000,
@@ -1197,15 +1232,15 @@ class Content_Ticker extends Powerpack_Widget {
 				'max'                => 5000,
 				'step'               => 1,
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'autoplay' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'loop',
-			array(
+			[
 				'label'              => __( 'Infinite Loop', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => 'yes',
@@ -1213,12 +1248,12 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_off'          => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-			)
+			]
 		);
 
 		$this->add_control(
 			'grab_cursor',
-			array(
+			[
 				'label'              => __( 'Grab Cursor', 'powerpack-lite-for-elementor' ),
 				'description'        => __( 'Shows grab cursor when you hover over the slider', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
@@ -1227,28 +1262,28 @@ class Content_Ticker extends Powerpack_Widget {
 				'label_off'          => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-			)
+			]
 		);
 
 		$this->add_control(
 			'navigation_heading',
-			array(
+			[
 				'label'     => __( 'Navigation', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
-			)
+			]
 		);
 
 		$this->add_control(
 			'arrows',
-			array(
+			[
 				'label'        => __( 'Arrows', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => 'yes',
 				'label_on'     => __( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => __( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
-			)
+			]
 		);
 
 		$this->end_controls_section();
@@ -1266,126 +1301,132 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_heading_style',
-			array(
+			[
 				'label'     => __( 'Header', 'powerpack-lite-for-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
+				'condition' => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
+
+		// The saved 'left' and 'right' print flex-start and flex-end, which follow the
+		// writing direction, so they are offered as Start and End and the icons swap on
+		// RTL sites. The saved values stay as they are, so existing pages don't change.
+		$start_icon = is_rtl() ? 'eicon-text-align-right' : 'eicon-text-align-left';
+		$end_icon   = is_rtl() ? 'eicon-text-align-left' : 'eicon-text-align-right';
 
 		$this->add_control(
 			'heading_alignment',
-			array(
+			[
 				'label'     => __( 'Alignment', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::CHOOSE,
-				'options'   => array(
-					'left'   => array(
-						'title' => __( 'Left', 'powerpack-lite-for-elementor' ),
-						'icon'  => 'eicon-text-lign-left',
-					),
-					'center' => array(
+				'options'   => [
+					'left'   => [
+						'title' => __( 'Start', 'powerpack-lite-for-elementor' ),
+						'icon'  => $start_icon,
+					],
+					'center' => [
 						'title' => __( 'Center', 'powerpack-lite-for-elementor' ),
-						'icon'  => 'eicon-text-lign-center',
-					),
-					'right'  => array(
-						'title' => __( 'Right', 'powerpack-lite-for-elementor' ),
-						'icon'  => 'eicon-text-lign-right',
-					),
-				),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'right'  => [
+						'title' => __( 'End', 'powerpack-lite-for-elementor' ),
+						'icon'  => $end_icon,
+					],
+				],
 				'default'   => 'left',
 				'prefix_class' => 'pp-content-ticker-heading-',
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'heading_padding',
-			array(
+			[
 				'label'      => __( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-heading' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_bg',
-			array(
+			[
 				'label'     => __( 'Background Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-heading' => 'background-color: {{VALUE}}',
-					'{{WRAPPER}} .pp-content-ticker-heading:after' => 'border-left-color: {{VALUE}}',
-				),
-				'condition' => array(
+					'{{WRAPPER}} .pp-content-ticker-heading:after' => 'border-inline-start-color: {{VALUE}}',
+				],
+				'condition' => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_color',
-			array(
+			[
 				'label'     => __( 'Text Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-heading' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .pp-content-ticker-heading .pp-icon svg' => 'fill: {{VALUE}}',
-				),
-				'condition' => array(
+				],
+				'condition' => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			array(
+			[
 				'name'        => 'heading_border',
 				'label'       => __( 'Border', 'powerpack-lite-for-elementor' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .pp-content-ticker-heading',
-				'condition'   => array(
+				'condition'   => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			array(
+			[
 				'name'     => 'heading_typography',
 				'label'    => __( 'Typography', 'powerpack-lite-for-elementor' ),
 				'selector' => '{{WRAPPER}} .pp-content-ticker-heading',
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'heading_width',
-			array(
+			[
 				'label'      => __( 'Width', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'range'      => array(
-					'px' => array(
+				'range'      => [
+					'px' => [
 						'min'  => 20,
 						'max'  => 500,
 						'step' => 1,
-					),
-				),
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
+					],
+				],
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-heading' => 'width: {{SIZE}}{{UNIT}};',
-				),
-				'condition'  => array(
+				],
+				'condition'  => [
 					'show_heading' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -1402,233 +1443,235 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_content_ticker_style',
-			array(
+			[
 				'label' => __( 'Content', 'powerpack-lite-for-elementor' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'content_padding',
-			array(
+			[
 				'label'      => __( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->start_controls_tabs( 'content_tabs' );
 
-		$this->start_controls_tab( 'tab_content_normal', array( 'label' => __( 'Normal', 'powerpack-lite-for-elementor' ) ) );
+		$this->start_controls_tab( 'tab_content_normal', [ 'label' => __( 'Normal', 'powerpack-lite-for-elementor' ) ] );
 
 		$this->add_control(
 			'content_bg',
-			array(
+			[
 				'label'     => __( 'Background Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-container' => 'background-color: {{VALUE}}',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			array(
+			[
 				'name'        => 'content_border',
 				'label'       => __( 'Border', 'powerpack-lite-for-elementor' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .pp-content-ticker-container',
-			)
+			]
 		);
 
 		$this->add_control(
 			'content_border_radius',
-			array(
+			[
 				'label'      => __( 'Border Radius', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-container' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_title',
-			array(
+			[
 				'label'     => __( 'Title', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
-			)
+			]
 		);
 
 		$this->add_control(
 			'title_text_color',
-			array(
+			[
 				'label'     => __( 'Text Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-item-title' => 'color: {{VALUE}}',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			array(
+			[
 				'name'     => 'title_typography',
 				'label'    => __( 'Typography', 'powerpack-lite-for-elementor' ),
 				'selector' => '{{WRAPPER}} .pp-content-ticker-item-title',
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'title_margin_bottom',
-			array(
+			[
 				'label'      => __( 'Bottom Spacing', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'range'      => array(
-					'px' => array(
+				'range'      => [
+					'px' => [
 						'min'  => 0,
 						'max'  => 100,
 						'step' => 1,
-					),
-				),
-				'size_units' => array( 'px' ),
-				'selectors'  => array(
+					],
+				],
+				'size_units' => [ 'px' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-item-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'heading_meta',
-			array(
+			[
 				'label'     => __( 'Post Meta', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
-				'condition' => array(
+				'condition' => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'meta_color',
-			array(
+			[
 				'label'     => __( 'Text Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-meta' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .pp-content-ticker-meta .pp-icon svg' => 'fill: {{VALUE}}',
-				),
-				'condition' => array(
+				],
+				'condition' => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			array(
+			[
 				'name'      => 'meta_typography',
 				'label'     => __( 'Typography', 'powerpack-lite-for-elementor' ),
 				'selector'  => '{{WRAPPER}} .pp-content-ticker-meta',
-				'condition' => array(
+				'condition' => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'meta_items_spacing',
-			array(
-				'label'     => __( 'Items Spacing', 'powerpack-lite-for-elementor' ),
-				'type'      => Controls_Manager::SLIDER,
-				'default'   => array(
+			[
+				'label'      => __( 'Items Spacing', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
+				'default'    => [
 					'size' => '',
-				),
-				'range'     => array(
-					'px' => array(
+				],
+				'range'      => [
+					'px' => [
 						'min' => 0,
 						'max' => 100,
-					),
-				),
-				'selectors' => array(
-					'{{WRAPPER}} .pp-content-ticker-meta > span:not(:last-child)'   => 'margin-right: {{SIZE}}px;',
-				),
-				'condition' => array(
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .pp-content-ticker-meta > span:not(:last-child)' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+				],
+				'condition'  => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
 
-		$this->start_controls_tab( 'tab_content_hover', array( 'label' => __( 'Hover', 'powerpack-lite-for-elementor' ) ) );
+		$this->start_controls_tab( 'tab_content_hover', [ 'label' => __( 'Hover', 'powerpack-lite-for-elementor' ) ] );
 
 		$this->add_control(
 			'content_bg_hover',
-			array(
+			[
 				'label'     => __( 'Background Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-container:hover' => 'background-color: {{VALUE}}',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'content_border_color_hover',
-			array(
+			[
 				'label'     => __( 'Border Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-container:hover' => 'border-color: {{VALUE}}',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'content_title_color_hover',
-			array(
+			[
 				'label'     => __( 'Title Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-item-title:hover' => 'color: {{VALUE}}',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'meta_color_hover',
-			array(
+			[
 				'label'     => __( 'Post Meta Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-content-ticker-meta > span:hover' => 'color: {{VALUE}}',
-				),
-				'condition' => array(
+					'{{WRAPPER}} .pp-content-ticker-meta > span:hover .pp-icon svg' => 'fill: {{VALUE}}',
+				],
+				'condition' => [
 					'source'    => 'posts',
 					'post_meta' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
@@ -1649,70 +1692,70 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_image_style',
-			array(
+			[
 				'label' => __( 'Image', 'powerpack-lite-for-elementor' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
-			)
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			array(
+			[
 				'name'        => 'image_border',
 				'label'       => __( 'Border', 'powerpack-lite-for-elementor' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .pp-content-ticker-image',
-			)
+			]
 		);
 
 		$this->add_control(
 			'image_border_radius',
-			array(
+			[
 				'label'      => __( 'Border Radius', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .pp-content-ticker-image, {{WRAPPER}} .pp-content-ticker-image:after, {{WRAPPER}} .pp-content-ticker-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
+					'{{WRAPPER}} .pp-content-ticker-image, {{WRAPPER}} .pp-content-ticker-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
 		);
 
 		$this->add_responsive_control(
 			'image_width',
-			array(
+			[
 				'label'      => __( 'Width', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'range'      => array(
-					'px' => array(
+				'range'      => [
+					'px' => [
 						'min'  => 0,
 						'max'  => 500,
 						'step' => 1,
-					),
-				),
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
+					],
+				],
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-content-ticker-image' => 'width: {{SIZE}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_responsive_control(
 			'image_margin',
-			array(
+			[
 				'label'       => __( 'Margin', 'powerpack-lite-for-elementor' ),
 				'type'        => Controls_Manager::DIMENSIONS,
-				'size_units'  => array( 'px', '%' ),
-				'placeholder' => array(
+				'size_units'  => [ 'px', '%' ],
+				'placeholder' => [
 					'top'    => '',
 					'right'  => '',
 					'bottom' => '',
 					'left'   => '',
-				),
-				'selectors'   => array(
+				],
+				'selectors'   => [
 					'{{WRAPPER}} .pp-content-ticker-image' => 'margin-top: {{TOP}}{{UNIT}}; margin-left: {{LEFT}}{{UNIT}}; margin-right: {{RIGHT}}{{UNIT}}; margin-bottom: {{BOTTOM}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -1730,35 +1773,35 @@ class Content_Ticker extends Powerpack_Widget {
 		 */
 		$this->start_controls_section(
 			'section_arrows_style',
-			array(
+			[
 				'label'     => __( 'Arrows', 'powerpack-lite-for-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => array(
+				'condition' => [
 					'arrows' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'select_arrow',
-			array(
+			[
 				'label'                  => __( 'Choose Arrow', 'powerpack-lite-for-elementor' ),
 				'type'                   => Controls_Manager::ICONS,
 				'fa4compatibility'       => 'arrow',
 				'label_block'            => false,
-				'default'                => array(
+				'default'                => [
 					'value'   => 'fas fa-angle-right',
 					'library' => 'fa-solid',
-				),
+				],
 				'skin'                   => 'inline',
 				'exclude_inline_options' => 'svg',
-				'recommended'            => array(
-					'fa-regular' => array(
+				'recommended'            => [
+					'fa-regular' => [
 						'arrow-alt-circle-right',
 						'caret-square-right',
 						'hand-point-right',
-					),
-					'fa-solid'   => array(
+					],
+					'fa-solid'   => [
 						'angle-right',
 						'angle-double-right',
 						'chevron-right',
@@ -1771,130 +1814,131 @@ class Content_Ticker extends Powerpack_Widget {
 						'arrow-alt-circle-right',
 						'toggle-right',
 						'hand-point-right',
-					),
-				),
-			)
+					],
+				],
+			]
 		);
 
 		$this->add_responsive_control(
 			'arrows_size',
-			array(
+			[
 				'label'      => __( 'Arrows Size', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'default'    => array( 'size' => '22' ),
-				'range'      => array(
-					'px' => array(
+				'default'    => [ 'size' => '22' ],
+				'range'      => [
+					'px' => [
 						'min'  => 15,
 						'max'  => 100,
 						'step' => 1,
-					),
-				),
-				'size_units' => array( 'px' ),
-				'selectors'  => array(
+					],
+				],
+				'size_units' => [ 'px' ],
+				'selectors'  => [
 					'{{WRAPPER}} .elementor-swiper-button' => 'font-size: {{SIZE}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->start_controls_tabs( 'tabs_arrows_style' );
 
 		$this->start_controls_tab(
 			'tab_arrows_normal',
-			array(
+			[
 				'label' => __( 'Normal', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'arrows_bg_color_normal',
-			array(
+			[
 				'label'     => __( 'Background Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .elementor-swiper-button' => 'background-color: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'arrows_color_normal',
-			array(
+			[
 				'label'     => __( 'Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .elementor-swiper-button' => 'color: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			array(
+			[
 				'name'        => 'arrows_border_normal',
 				'label'       => __( 'Border', 'powerpack-lite-for-elementor' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .elementor-swiper-button',
-			)
+			]
 		);
 
 		$this->add_control(
 			'arrows_border_radius_normal',
-			array(
+			[
 				'label'      => __( 'Border Radius', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors'  => [
 					'{{WRAPPER}} .elementor-swiper-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
 			'tab_arrows_hover',
-			array(
+			[
 				'label' => __( 'Hover', 'powerpack-lite-for-elementor' ),
-			)
+			]
 		);
 
 		$this->add_control(
 			'arrows_bg_color_hover',
-			array(
+			[
 				'label'     => __( 'Background Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .elementor-swiper-button:hover' => 'background-color: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->add_control(
 			'arrows_color_hover',
-			array(
+			[
 				'label'     => __( 'Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .elementor-swiper-button:hover' => 'color: {{VALUE}};',
-				),
-			)
+					'{{WRAPPER}} .elementor-swiper-button:hover svg' => 'fill: {{VALUE}};',
+				],
+			]
 		);
 
 		$this->add_control(
 			'arrows_border_color_hover',
-			array(
+			[
 				'label'     => __( 'Border Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .elementor-swiper-button:hover' => 'border-color: {{VALUE}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_tab();
@@ -1903,35 +1947,35 @@ class Content_Ticker extends Powerpack_Widget {
 
 		$this->add_responsive_control(
 			'arrows_spacing',
-			array(
+			[
 				'label'      => __( 'Spacing', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::SLIDER,
-				'default'    => array( 'size' => '' ),
-				'range'      => array(
-					'px' => array(
+				'default'    => [ 'size' => '' ],
+				'range'      => [
+					'px' => [
 						'min'  => 0,
 						'max'  => 100,
 						'step' => 1,
-					),
-				),
-				'size_units' => array( 'px' ),
-				'selectors'  => array(
-					'{{WRAPPER}} .elementor-swiper-button-prev' => 'margin-right: {{SIZE}}{{UNIT}};',
-				),
+					],
+				],
+				'size_units' => [ 'px' ],
+				'selectors'  => [
+					'{{WRAPPER}} .elementor-swiper-button-prev' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+				],
 				'separator'  => 'before',
-			)
+			]
 		);
 
 		$this->add_responsive_control(
 			'arrows_padding',
-			array(
+			[
 				'label'      => __( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
 					'{{WRAPPER}} .elementor-swiper-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-			)
+				],
+			]
 		);
 
 		$this->end_controls_section();
@@ -1944,16 +1988,16 @@ class Content_Ticker extends Powerpack_Widget {
 	 * @access public
 	 */
 	public function slider_settings() {
-		$settings = $this->get_settings();
+		$settings = $this->get_settings_for_display();
 
-		$slider_options = array(
+		$slider_options = [
 			'direction'       => 'horizontal',
 			'speed'           => ( $settings['slider_speed']['size'] ) ? $settings['slider_speed']['size'] : 400,
 			'effect'          => ( $settings['ticker_effect'] ) ? $settings['ticker_effect'] : 'fade',
 			'slides_per_view' => 1,
 			'auto_height'     => false,
 			'loop'            => ( 'yes' === $settings['loop'] ) ? 'yes' : '',
-		);
+		];
 
 		if ( 'yes' === $settings['grab_cursor'] ) {
 			$slider_options['grab_cursor'] = true;
@@ -1981,9 +2025,9 @@ class Content_Ticker extends Powerpack_Widget {
 
 		$this->add_render_attribute(
 			'content-ticker',
-			array(
+			[
 				'data-slider-settings' => wp_json_encode( $slider_options ),
-			)
+			]
 		);
 	}
 
@@ -1995,7 +2039,27 @@ class Content_Ticker extends Powerpack_Widget {
 	 * @access protected
 	 */
 	protected function render() {
-		$settings = $this->get_settings();
+		$settings = $this->get_settings_for_display();
+
+		// Count the items before any markup, so an empty ticker prints nothing at all
+		// rather than an empty carousel landmark, working arrows and "Slide 1 of 0".
+		if ( 'posts' === $settings['source'] ) {
+			$this->posts_query  = new \WP_Query( $this->get_posts_query_arguments() );
+			$this->total_slides = $this->posts_query->post_count;
+			$empty_message      = __( 'No posts match the query settings of this widget.', 'powerpack-lite-for-elementor' );
+		} else {
+			$this->posts_query  = null;
+			$this->total_slides = count( $settings['items'] );
+			$empty_message      = __( 'Add ticker items to show them here.', 'powerpack-lite-for-elementor' );
+		}
+
+		if ( ! $this->total_slides ) {
+			$this->render_editor_placeholder( [
+				'body' => $empty_message,
+			] );
+
+			return;
+		}
 
 		$has_heading = ( 'yes' === $settings['show_heading'] && $settings['heading'] );
 		$heading_id  = 'pp-content-ticker-heading-' . $this->get_id();
@@ -2026,18 +2090,11 @@ class Content_Ticker extends Powerpack_Widget {
 			$this->add_render_attribute( 'content-ticker-container', 'class', 'pp-content-ticker-heading-arrow' );
 		}
 
-		$this->add_render_attribute( 'content-ticker', 'class', array(
-			'pp-content-ticker',
-			'pp-swiper-slider',
-		) );
+		$this->add_render_attribute( 'content-ticker', 'class', [ 'pp-content-ticker', 'pp-swiper-slider' ] );
 
 		$this->slider_settings();
 
-		$this->add_render_attribute( 'content-ticker-wrap', 'class', array(
-			'pp-content-ticker-wrap',
-			'swiper-container-wrap',
-			//'swiper'
-		) );
+		$this->add_render_attribute( 'content-ticker-wrap', 'class', [ 'pp-content-ticker-wrap', 'swiper-container-wrap' ] );
 
 		if ( ! isset( $settings['heading_icon'] ) && ! Icons_Manager::is_migration_allowed() ) {
 			// add old default
@@ -2047,8 +2104,8 @@ class Content_Ticker extends Powerpack_Widget {
 		$has_icon = ! empty( $settings['heading_icon'] );
 
 		if ( $has_icon ) {
-			$this->add_render_attribute( 'i', 'class', $settings['heading_icon'] );
-			$this->add_render_attribute( 'i', 'aria-hidden', 'true' );
+			$this->add_render_attribute( 'heading-icon-i', 'class', $settings['heading_icon'] );
+			$this->add_render_attribute( 'heading-icon-i', 'aria-hidden', 'true' );
 		}
 
 		if ( ! $has_icon && ! empty( $settings['selected_icon']['value'] ) ) {
@@ -2065,23 +2122,23 @@ class Content_Ticker extends Powerpack_Widget {
 							$this->add_render_attribute(
 								'heading-icon',
 								'class',
-								array(
+								[
 									'pp-content-ticker-heading-icon',
 									'pp-icon',
-								)
+								]
 							);
 
 						if ( 'right' === $settings['heading_icon_position'] ) {
 							$this->add_render_attribute( 'heading-icon', 'class', 'pp-content-ticker-heading-icon-' . $settings['heading_icon_position'] );
 						}
 						?>
-						<span <?php echo wp_kses_post( $this->get_render_attribute_string( 'heading-icon' ) ); ?>>
+						<span <?php $this->print_render_attribute_string( 'heading-icon' ); ?>>
 							<?php
 							if ( $is_new || $migrated ) {
-								Icons_Manager::render_icon( $settings['selected_icon'], array( 'aria-hidden' => 'true' ) );
+								Icons_Manager::render_icon( $settings['selected_icon'], [ 'aria-hidden' => 'true' ] );
 							} elseif ( ! empty( $settings['heading_icon'] ) ) {
 								?>
-								<i <?php echo wp_kses_post( $this->get_render_attribute_string( 'i' ) ); ?>></i>
+								<i <?php $this->print_render_attribute_string( 'heading-icon-i' ); ?>></i>
 								<?php
 							}
 							?>
@@ -2092,8 +2149,8 @@ class Content_Ticker extends Powerpack_Widget {
 					</span>
 				</div>
 			<?php } ?>
-			<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'content-ticker-wrap' ) ); ?>>
-				<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'content-ticker' ) ); ?>>
+			<div <?php $this->print_render_attribute_string( 'content-ticker-wrap' ); ?>>
+				<div <?php $this->print_render_attribute_string( 'content-ticker' ); ?>>
 					<div class="swiper-wrapper">
 						<?php
 						if ( 'posts' === $settings['source'] ) {
@@ -2129,7 +2186,7 @@ class Content_Ticker extends Powerpack_Widget {
 	 * @access protected
 	 */
 	protected function render_arrows() {
-		$settings = $this->get_settings();
+		$settings = $this->get_settings_for_display();
 
 		$args = [
 			'classes' => [ 'elementor-icon', 'elementor-swiper-button', 'elementor-swiper-button-{dir}', 'swiper-button-{dir}-{id}' ],
@@ -2151,23 +2208,6 @@ class Content_Ticker extends Powerpack_Widget {
 	}
 
 	/**
-	 * Accessible label for a slide, from the same string Swiper's a11y module is given,
-	 * so the label reads the same before and after the carousel initialises.
-	 *
-	 * @since 3.1.0
-	 * @access protected
-	 *
-	 * @param int $index Position of the slide, counted from 1.
-	 * @param int $total Number of slides.
-	 *
-	 * @return string Unescaped label.
-	 */
-	protected function get_slide_label( $index, $total ) {
-		/* translators: the {{index}} and {{slidesLength}} placeholders are replaced by Swiper */
-		return str_replace( [ '{{index}}', '{{slidesLength}}' ], [ $index, $total ], __( 'Slide {{index}} of {{slidesLength}}', 'powerpack-lite-for-elementor' ) );
-	}
-
-	/**
 	 * Render custom content output on the frontend.
 	 *
 	 * Written in PHP and used to generate the final HTML.
@@ -2178,8 +2218,6 @@ class Content_Ticker extends Powerpack_Widget {
 		$settings = $this->get_settings_for_display();
 
 		$i = 1;
-
-		$this->total_slides = count( $settings['items'] );
 
 		foreach ( $settings['items'] as $index => $item ) {
 			$item_key   = $this->get_repeater_setting_key( 'item', 'items', $index );
@@ -2198,72 +2236,67 @@ class Content_Ticker extends Powerpack_Widget {
 						'pp-content-ticker-item',
 						'swiper-slide',
 						'elementor-repeater-item-' . esc_attr( $item['_id'] ),
+						'pp-content-ticker-content',
 					],
 					'role'                 => 'group',
 					'aria-roledescription' => __( 'slide', 'powerpack-lite-for-elementor' ),
-					'aria-label'           => $this->get_slide_label( $index + 1, $this->total_slides ),
+					'aria-label'           => PP_Helper::get_slide_label( $index + 1, $this->total_slides ),
 					// Read by the carousel script to name the item in the slide status.
 					'data-image-label'     => $item_label,
 				]
 			);
 
-			if ( '' !== $settings['link_type'] ) {
+			$this->add_render_attribute( $title_key, 'class', 'pp-content-ticker-item-title' );
+
+			if ( '' !== $settings['link_type'] && ! empty( $item['link']['url'] ) ) {
 				$this->add_link_attributes( $link_key, $item['link'] );
 			}
 			?>
 			<div <?php $this->print_render_attribute_string( $item_key ); ?>>
-				<div class="pp-content-ticker-content">
-					<?php if ( 'yes' === $item['ticker_image'] && '' !== $item['image']['url'] ) { ?>
-						<div class="pp-content-ticker-image">
-							<?php
-							if ( ( 'image' === $settings['link_type'] || 'both' === $settings['link_type'] ) && '' !== $item['link']['url'] ) {
-								$img_link_key = 'img-link-' . $index;
-								$this->add_link_attributes( $img_link_key, $item['link'] );
+				<?php if ( 'yes' === $item['ticker_image'] && ! empty( $item['image']['url'] ) ) { ?>
+					<div class="pp-content-ticker-image">
+						<?php
+						if ( ( 'image' === $settings['link_type'] || 'both' === $settings['link_type'] ) && ! empty( $item['link']['url'] ) ) {
+							$img_link_key = 'img-link-' . $index;
+							$this->add_link_attributes( $img_link_key, $item['link'] );
 
-								// With Title + Image both links go to the same place, so the image link
-								// is left out of the tab order and the accessibility tree.
-								if ( 'both' === $settings['link_type'] ) {
-									$this->add_render_attribute( $img_link_key, 'aria-hidden', 'true' );
-									$this->add_render_attribute( $img_link_key, 'tabindex', '-1' );
-								} else {
-									$this->add_render_attribute( $img_link_key, 'aria-label', '' !== $item_label ? $item_label : __( 'View item', 'powerpack-lite-for-elementor' ) );
-								}
-								?>
-								<a <?php $this->print_render_attribute_string( $img_link_key ); ?>>
-									<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $item ) ); ?>
-								</a>
-								<?php
+							// With Title + Image both links go to the same place, so the image link
+							// is left out of the tab order and the accessibility tree.
+							if ( 'both' === $settings['link_type'] ) {
+								$this->add_render_attribute( $img_link_key, 'aria-hidden', 'true' );
+								$this->add_render_attribute( $img_link_key, 'tabindex', '-1' );
 							} else {
-								echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $item ) );
+								// The plain-text title: markup the title field allows would otherwise be read out.
+								$this->add_render_attribute( $img_link_key, 'aria-label', '' !== $item_label ? $item_label : __( 'View item', 'powerpack-lite-for-elementor' ) );
 							}
 							?>
-						</div>
-					<?php } ?>
-					<?php
-					if ( '' !== $item['ticker_title'] ) {
-						$title_tag = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
-
-						$this->add_render_attribute(
-							$title_key,
-							[
-								'class' => 'pp-content-ticker-item-title',
-								'id'    => 'pp-content-ticker-item-title-' . $this->get_id() . '-' . $index,
-							]
-						);
-						?>
-						<<?php echo esc_html( $title_tag ); ?> <?php $this->print_render_attribute_string( $title_key ); ?>>
-						<?php if ( ( 'title' === $settings['link_type'] || 'both' === $settings['link_type'] ) && ! empty( $item['link']['url'] ) ) : ?>
-							<a <?php $this->print_render_attribute_string( $link_key ); ?>>
-								<?php echo esc_html( $item['ticker_title'] ); ?>
+							<a <?php $this->print_render_attribute_string( $img_link_key ); ?>>
+								<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by kses_image(). ?>
 							</a>
-						<?php else : ?>
-							<?php echo wp_kses_post( $item['ticker_title'] ); ?>
-						<?php endif; ?>
-						</<?php echo esc_html( $title_tag ); ?>>
-						<?php
-					}
+							<?php
+						} else {
+							echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $item ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by kses_image().
+						}
+						?>
+					</div>
+				<?php } ?>
+				<?php
+				if ( '' !== $item['ticker_title'] ) {
+					$title_tag      = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
+					$has_title_link = ( ( 'title' === $settings['link_type'] || 'both' === $settings['link_type'] ) && ! empty( $item['link']['url'] ) );
 					?>
-				</div>
+					<<?php echo esc_html( $title_tag ); ?> <?php $this->print_render_attribute_string( $title_key ); ?>>
+						<?php
+						if ( $has_title_link ) {
+							?><a <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo wp_kses_post( $item['ticker_title'] ); ?></a><?php
+						} else {
+							echo wp_kses_post( $item['ticker_title'] );
+						}
+						?>
+					</<?php echo esc_html( $title_tag ); ?>>
+					<?php
+				}
+				?>
 			</div>
 			<?php
 			$i++;
@@ -2273,223 +2306,233 @@ class Content_Ticker extends Powerpack_Widget {
 	/**
 	 * Render posts output on the frontend.
 	 *
-	 * Written in PHP and used to generate the final HTML.
+	 * Written in PHP and used to generate the final HTML. Reads the query render()
+	 * already ran, so the item count is known before any markup is printed.
 	 *
 	 * @access protected
 	 */
 	protected function render_source_posts() {
-		$settings = $this->get_settings();
+		$settings    = $this->get_settings_for_display();
+		$posts_query = $this->posts_query;
+
+		if ( ! $posts_query instanceof \WP_Query ) {
+			return;
+		}
 
 		$i = 1;
 
-		// Author Icon
-		if ( ! isset( $settings['author_icon'] ) && ! Icons_Manager::is_migration_allowed() ) {
-			// add old default
-			$settings['author_icon'] = 'fa fa-user';
+		// Each item looks up its featured image's attachment and metadata; prime
+		// those caches in one go rather than with queries per item. An attachment
+		// query's own posts are the images, so its caches are already primed.
+		if ( 'show' === $settings['post_image'] && 'attachment' !== $settings['post_type'] ) {
+			update_post_thumbnail_cache( $posts_query );
 		}
 
-		$has_author_icon = ! empty( $settings['author_icon'] );
+		while ( $posts_query->have_posts() ) :
+			$posts_query->the_post();
 
-		if ( $has_author_icon ) {
-			$this->add_render_attribute( 'i', 'class', $settings['author_icon'] );
-			$this->add_render_attribute( 'i', 'aria-hidden', 'true' );
-		}
+			$item_key   = 'content-ticker-item' . $i;
+			$image_html = '';
 
-		if ( ! $has_author_icon && ! empty( $settings['select_author_icon']['value'] ) ) {
-			$has_author_icon = true;
-		}
-		$migrated_author_icon = isset( $settings['__fa4_migrated']['select_author_icon'] );
-		$is_new_author_icon   = ! isset( $settings['author_icon'] ) && Icons_Manager::is_migration_allowed();
-
-		// Category Icon
-		if ( ! isset( $settings['category_icon'] ) && ! Icons_Manager::is_migration_allowed() ) {
-			// add old default
-			$settings['category_icon'] = 'fa fa-folder-open';
-		}
-
-		$has_category_icon = ! empty( $settings['category_icon'] );
-
-		if ( $has_category_icon ) {
-			$this->add_render_attribute( 'i', 'class', $settings['category_icon'] );
-			$this->add_render_attribute( 'i', 'aria-hidden', 'true' );
-		}
-
-		if ( ! $has_category_icon && ! empty( $settings['select_category_icon']['value'] ) ) {
-			$has_category_icon = true;
-		}
-		$migrated_category_icon = isset( $settings['__fa4_migrated']['select_category_icon'] );
-		$is_new_category_icon   = ! isset( $settings['category_icon'] ) && Icons_Manager::is_migration_allowed();
-
-		// Query Arguments
-		$args        = $this->get_posts_query_arguments();
-		$posts_query = new \WP_Query( $args );
-
-		if ( $posts_query->have_posts() ) :
-			while ( $posts_query->have_posts() ) :
-				$posts_query->the_post();
-
-				$item_key = 'content-ticker-item' . $i;
-				$post_type_name = $settings['post_type'];
-
-				if ( has_post_thumbnail() || 'attachment' === $post_type_name ) {
-
-					if ( 'attachment' === $post_type_name ) {
-						$image_id = get_the_ID();
-					} else {
-						$image_id = get_post_thumbnail_id( get_the_ID() );
-					}
-
-					$thumb_url           = Group_Control_Image_Size::get_attachment_image_src( $image_id, 'image_size', $settings );
-					$image_alt           = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
-					$image_html_settings = array_merge( $settings, [ 'image_size' => [ 'id' => $image_id, 'url' => $thumb_url ] ] );
-				} else {
-					$thumb_url           = '';
-					$image_alt           = '';
-					$image_html_settings = [];
-				}
-
-				$item_label = wp_strip_all_tags( get_the_title() );
-
-				if ( 1 === $i ) {
-					$this->first_slide_label = $item_label;
-				}
-
-				$this->add_render_attribute(
-					$item_key,
-					[
-						'class'                => [
-							'pp-content-ticker-item',
-							'swiper-slide',
-							'pp-content-ticker-item-' . intval( $i ),
-						],
-						'role'                 => 'group',
-						'aria-roledescription' => __( 'slide', 'powerpack-lite-for-elementor' ),
-						'aria-label'           => $this->get_slide_label( $i, $posts_query->post_count ),
-						// Read by the carousel script to name the item in the slide status.
-						'data-image-label'     => $item_label,
-					]
+			// Image Size is conditional on Post Image, so it is only in the display settings while the image shows.
+			if ( 'show' === $settings['post_image'] && ( has_post_thumbnail() || 'attachment' === $settings['post_type'] ) ) {
+				// Elementor resolves the image URL for the chosen size itself, and returns
+				// nothing for an attachment that is not an image.
+				$image_html = Group_Control_Image_Size::get_attachment_image_html(
+					array_merge(
+						$settings,
+						[
+							'image_size' => [
+								'id' => ( 'attachment' === $settings['post_type'] ) ? get_the_ID() : get_post_thumbnail_id(),
+							],
+						]
+					),
+					'image_size'
 				);
-				?>
-				<div <?php $this->print_render_attribute_string( $item_key ); ?>>
-					<div class="pp-content-ticker-content">
-						<?php if ( 'show' === $settings['post_image'] && '' !== $thumb_url ) { ?>
-							<div class="pp-content-ticker-image">
-								<?php
-								if ( 'image' === $settings['link_type'] || 'both' === $settings['link_type'] ) {
-									$is_both = ( 'both' === $settings['link_type'] );
-									?>
-									<a href="<?php echo esc_url( get_permalink() ); ?>"<?php if ( $is_both ) { ?> aria-hidden="true" tabindex="-1"<?php } else { ?> aria-label="<?php echo esc_attr( $item_label ); ?>"<?php } ?>>
-										<?php Group_Control_Image_Size::print_attachment_image_html( $image_html_settings, 'image_size' ); ?>
-									</a>
-									<?php
-								} else {
-									?>
-									<?php Group_Control_Image_Size::print_attachment_image_html( $image_html_settings, 'image_size' ); ?>
-									<?php
-								}
-								?>
-							</div>
-						<?php } ?>
-						<div class="pp-content-ticker-item-title-wrap">
-							<?php
-							$title_tag     = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
-							$post_title_id = 'pp-content-ticker-item-title-' . $this->get_id() . '-' . get_the_ID();
-							$meta_id       = 'pp-content-ticker-meta-' . $this->get_id() . '-' . get_the_ID();
-							$has_meta      = ( 'yes' === $settings['post_meta'] );
-							?>
-							<<?php echo esc_html( $title_tag ); ?> class="pp-content-ticker-item-title" id="<?php echo esc_attr( $post_title_id ); ?>">
-							<?php if ( 'title' === $settings['link_type'] || 'both' === $settings['link_type'] ) : ?>
-								<a href="<?php echo esc_url( get_permalink() ); ?>"<?php if ( $has_meta ) { ?> aria-describedby="<?php echo esc_attr( $meta_id ); ?>"<?php } ?>>
-									<?php echo esc_html( get_the_title() ); ?>
-								</a>
-							<?php else : ?>
-								<?php the_title(); ?>
-							<?php endif; ?>
-							</<?php echo esc_html( $title_tag ); ?>>
-							<?php
-							if ( $has_meta ) { ?>
-								<div class="pp-content-ticker-meta" id="<?php echo esc_attr( $meta_id ); ?>">
-									<?php if ( 'yes' === $settings['post_date'] || 'yes' === $settings['post_time'] ) { ?>
-										<span class="pp-content-ticker-item-datetime">
-											<span class="elementor-screen-only"><?php esc_html_e( 'Published:', 'powerpack-lite-for-elementor' ); ?></span>
-											<?php if ( ! empty( $settings['datetime_icon']['value'] ) ) { ?>
-												<span class="pp-content-ticker-meta-icon pp-icon">
-													<?php Icons_Manager::render_icon( $settings['datetime_icon'], array( 'aria-hidden' => 'true' ) ); ?>
-												</span>
-											<?php } ?>
-											<?php
-											if ( 'yes' === $settings['post_date'] ) {
-												echo esc_html( get_the_date() );
-											}
-											if ( 'yes' === $settings['post_date'] && 'yes' === $settings['post_time'] ) {
-												echo ' ' . esc_html( $settings['datetime_separator'] ) . ' ';
-											}
-											if ( 'yes' === $settings['post_time'] ) {
-												the_time();
-											}
-											?>
-										</span>
-									<?php } ?>
-									<?php if ( 'yes' === $settings['post_author'] ) { ?>
-										<span class="pp-content-author">
-											<?php if ( $has_author_icon ) { ?>
-												<span class="pp-content-ticker-meta-icon pp-icon">
-													<?php
-													if ( $is_new_author_icon || $migrated_author_icon ) {
-														Icons_Manager::render_icon( $settings['select_author_icon'], array( 'aria-hidden' => 'true' ) );
-													} elseif ( ! empty( $settings['author_icon'] ) ) {
-														?>
-														<i <?php echo wp_kses_post( $this->get_render_attribute_string( 'i' ) ); ?>></i>
-														<?php
-													}
-													?>
-												</span>
-											<?php } ?>
-											<span class="elementor-screen-only"><?php esc_html_e( 'Author:', 'powerpack-lite-for-elementor' ); ?></span>
-											<span class="pp-content-ticker-meta-text">
-												<?php echo get_the_author(); ?>
-											</span>
-										</span>
-									<?php } ?>  
-									<?php if ( 'yes' === $settings['post_category'] ) { ?>
-										<span class="pp-post-category">
-												<?php if ( $has_category_icon ) { ?>
-												<span class="pp-content-ticker-meta-icon pp-icon">
-													<?php
-													if ( $is_new_author_icon || $migrated_author_icon ) {
-														Icons_Manager::render_icon( $settings['select_category_icon'], array( 'aria-hidden' => 'true' ) );
-													} elseif ( ! empty( $settings['category_icon'] ) ) {
-														?>
-														<i <?php echo wp_kses_post( $this->get_render_attribute_string( 'i' ) ); ?>></i>
-														<?php
-													}
-													?>
-												</span>
-											<?php } ?>
-											<span class="elementor-screen-only"><?php esc_html_e( 'Category:', 'powerpack-lite-for-elementor' ); ?></span>
-											<span class="pp-content-ticker-meta-text">
-												<?php
-												$category = get_the_category();
-												if ( $category ) {
-													echo esc_attr( $category[0]->name );
-												}
-												?>
-											</span>
-										</span>
-									<?php } ?>  
-								</div>
-							<?php } ?>
-						</div>
-					</div>
-				</div>
-				<?php
-				$i++;
-			endwhile;
-		endif;
+			}
 
-		$this->total_slides = $i - 1;
+			$item_label = wp_strip_all_tags( get_the_title() );
+
+			if ( 1 === $i ) {
+				$this->first_slide_label = $item_label;
+			}
+
+			$this->add_render_attribute(
+				$item_key,
+				[
+					'class'                => [
+						'pp-content-ticker-item',
+						'swiper-slide',
+						'pp-content-ticker-item-' . intval( $i ),
+						'pp-content-ticker-content',
+					],
+					'role'                 => 'group',
+					'aria-roledescription' => __( 'slide', 'powerpack-lite-for-elementor' ),
+					'aria-label'           => PP_Helper::get_slide_label( $i, $this->total_slides ),
+					// Read by the carousel script to name the item in the slide status.
+					'data-image-label'     => $item_label,
+				]
+			);
+			?>
+			<div <?php $this->print_render_attribute_string( $item_key ); ?>>
+				<?php if ( '' !== $image_html ) { ?>
+					<div class="pp-content-ticker-image">
+						<?php
+						if ( 'image' === $settings['link_type'] || 'both' === $settings['link_type'] ) {
+							$img_link_key = 'img-link-' . $i;
+
+							$this->add_render_attribute( $img_link_key, 'href', esc_url( get_permalink() ) );
+
+							if ( 'both' === $settings['link_type'] ) {
+								// The title link next to it already goes to the post.
+								$this->add_render_attribute( $img_link_key, 'aria-hidden', 'true' );
+								$this->add_render_attribute( $img_link_key, 'tabindex', '-1' );
+							} else {
+								// The plain-text title: markup in a post title would otherwise be read out.
+								$this->add_render_attribute( $img_link_key, 'aria-label', '' !== $item_label ? $item_label : __( 'View item', 'powerpack-lite-for-elementor' ) );
+							}
+							?>
+							<a <?php $this->print_render_attribute_string( $img_link_key ); ?>>
+								<?php echo PP_Helper::kses_image( $image_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by kses_image(). ?>
+							</a>
+							<?php
+						} else {
+							echo PP_Helper::kses_image( $image_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by kses_image().
+						}
+						?>
+					</div>
+				<?php } ?>
+				<div class="pp-content-ticker-item-title-wrap">
+					<?php
+					$title_tag      = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
+					$meta_id        = 'pp-content-ticker-meta-' . $this->get_id() . '-' . get_the_ID();
+					$has_meta       = ( 'yes' === $settings['post_meta'] );
+					$has_title_link = ( 'title' === $settings['link_type'] || 'both' === $settings['link_type'] );
+					?>
+					<<?php echo esc_html( $title_tag ); ?> class="pp-content-ticker-item-title">
+						<?php
+						if ( $has_title_link ) {
+							$post_link_key = 'title-link-' . $i;
+							$this->add_render_attribute( $post_link_key, 'href', esc_url( get_permalink() ) );
+							if ( $has_meta ) {
+								$this->add_render_attribute( $post_link_key, 'aria-describedby', $meta_id );
+							}
+							?><a <?php $this->print_render_attribute_string( $post_link_key ); ?>><?php echo wp_kses_post( get_the_title() ); ?></a><?php
+						} else {
+							echo wp_kses_post( get_the_title() );
+						}
+						?>
+					</<?php echo esc_html( $title_tag ); ?>>
+					<?php
+					if ( $has_meta ) {
+						$this->render_post_meta( $meta_id );
+					}
+					?>
+				</div>
+			</div>
+			<?php
+			$i++;
+		endwhile;
 
 		wp_reset_postdata();
+	}
+
+	/**
+	 * Render the meta line (date and time, author, category) of the current post.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param string $meta_id Id of the meta line, which the title link points aria-describedby at.
+	 */
+	protected function render_post_meta( $meta_id ) {
+		$settings = $this->get_settings_for_display();
+		?>
+		<div class="pp-content-ticker-meta" id="<?php echo esc_attr( $meta_id ); ?>">
+			<?php if ( 'yes' === $settings['post_date'] || 'yes' === $settings['post_time'] ) { ?>
+				<span class="pp-content-ticker-item-datetime">
+					<span class="elementor-screen-only"><?php esc_html_e( 'Published:', 'powerpack-lite-for-elementor' ); ?></span>
+					<?php if ( ! empty( $settings['datetime_icon']['value'] ) ) { ?>
+						<span class="pp-content-ticker-meta-icon pp-icon">
+							<?php Icons_Manager::render_icon( $settings['datetime_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+						</span>
+					<?php } ?>
+					<?php
+					if ( 'yes' === $settings['post_date'] ) {
+						echo esc_html( get_the_date() );
+					}
+					if ( 'yes' === $settings['post_date'] && 'yes' === $settings['post_time'] ) {
+						echo ' ' . esc_html( $settings['datetime_separator'] ) . ' ';
+					}
+					if ( 'yes' === $settings['post_time'] ) {
+						the_time();
+					}
+					?>
+				</span>
+			<?php } ?>
+			<?php if ( 'yes' === $settings['post_author'] ) { ?>
+				<span class="pp-content-author">
+					<?php $this->render_meta_icon( 'select_author_icon', 'author_icon', 'fa fa-user' ); ?>
+					<span class="elementor-screen-only"><?php esc_html_e( 'Author:', 'powerpack-lite-for-elementor' ); ?></span>
+					<?php echo esc_html( get_the_author() ); ?>
+				</span>
+			<?php } ?>
+			<?php if ( 'yes' === $settings['post_category'] ) { ?>
+				<span class="pp-post-category">
+					<?php $this->render_meta_icon( 'select_category_icon', 'category_icon', 'fa fa-folder-open' ); ?>
+					<span class="elementor-screen-only"><?php esc_html_e( 'Category:', 'powerpack-lite-for-elementor' ); ?></span>
+					<?php
+					$category = get_the_category();
+					if ( $category ) {
+						echo esc_html( $category[0]->name );
+					}
+					?>
+				</span>
+			<?php } ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render one post meta icon, from its icon control or from the Font Awesome 4
+	 * setting that control migrated from.
+	 *
+	 * Each icon works out its own migration state and prints its own <i>: the author
+	 * and category icons used to share one render attribute key, so every legacy icon
+	 * carried the other's classes as well.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param string $control        Icon control name, e.g. 'select_author_icon'.
+	 * @param string $legacy         Font Awesome 4 setting the control replaced, e.g. 'author_icon'.
+	 * @param string $legacy_default Class that setting defaulted to before the migration.
+	 */
+	protected function render_meta_icon( $control, $legacy, $legacy_default ) {
+		$settings          = $this->get_settings_for_display();
+		$migration_allowed = Icons_Manager::is_migration_allowed();
+		$has_legacy        = isset( $settings[ $legacy ] );
+		$legacy_class      = $has_legacy ? $settings[ $legacy ] : ( $migration_allowed ? '' : $legacy_default );
+		$use_control       = ( ! $has_legacy && $migration_allowed ) || isset( $settings['__fa4_migrated'][ $control ] );
+
+		if ( empty( $legacy_class ) && empty( $settings[ $control ]['value'] ) ) {
+			return;
+		}
+		?>
+		<span class="pp-content-ticker-meta-icon pp-icon">
+			<?php
+			if ( $use_control ) {
+				if ( ! empty( $settings[ $control ]['value'] ) ) {
+					Icons_Manager::render_icon( $settings[ $control ], [ 'aria-hidden' => 'true' ] );
+				}
+			} elseif ( ! empty( $legacy_class ) ) {
+				?>
+				<i class="<?php echo esc_attr( $legacy_class ); ?>" aria-hidden="true"></i>
+				<?php
+			}
+			?>
+		</span>
+		<?php
 	}
 
 	/**
@@ -2504,19 +2547,19 @@ class Content_Ticker extends Powerpack_Widget {
 		$settings['post_type'] = PP_Posts_Helper::sanitize_post_type( $settings['post_type'] );
 
 		// Query Arguments
-		$args = array(
-			'post_status'         => array( 'publish' ),
+		$args = [
+			'post_status'         => [ 'publish' ],
 			'post_type'           => $settings['post_type'],
 			'orderby'             => $settings['orderby'],
 			'order'               => $settings['order'],
 			'offset'              => $settings['offset'],
 			'ignore_sticky_posts' => ( 'yes' === $settings['sticky_posts'] ) ? 0 : 1,
 			'showposts'           => $posts_count,
-		);
+		];
 
 		// Author Filter
 		if ( ! empty( $settings['authors'] ) ) {
-			$author_filter_type = in_array( $settings['author_filter_type'], array( 'author__in', 'author__not_in' ), true ) ? $settings['author_filter_type'] : 'author__in';
+			$author_filter_type = in_array( $settings['author_filter_type'], [ 'author__in', 'author__not_in' ], true ) ? $settings['author_filter_type'] : 'author__in';
 
 			$args[ $author_filter_type ] = array_map( 'absint', (array) $settings['authors'] );
 		}
@@ -2555,12 +2598,12 @@ class Content_Ticker extends Powerpack_Widget {
 
 					$operator = $settings[ $index . '_' . $post_type . '_filter_type' ];
 
-					$args['tax_query'][] = array(
+					$args['tax_query'][] = [
 						'taxonomy' => $index,
 						'field'    => 'term_id',
 						'terms'    => $settings[ $tax_control_key ],
 						'operator' => $operator,
-					);
+					];
 				}
 			}
 		}

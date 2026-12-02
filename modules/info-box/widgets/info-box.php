@@ -1991,7 +1991,7 @@ class Info_Box extends Powerpack_Widget {
 						$image_settings['hover_animation'] = $settings['hover_animation_icon'];
 					}
 
-					echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $image_settings, 'image', 'image' ) );
+					echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $image_settings, 'image', 'image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image().
 				}
 			} elseif ( 'text' === $settings['icon_type'] ) {
 				?>

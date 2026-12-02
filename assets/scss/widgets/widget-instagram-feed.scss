@@ -6,20 +6,42 @@
 .elementor-widget-pp-instafeed .pp-instagram-feed {
     min-height: 2px;
 }
-// Masonry layout — items are absolutely positioned by the instafeed script; the
-// container is sized via an explicit height, so the flow-based negative gutter
-// margin must be neutralised. A CSS-grid fallback keeps the correct column count
-// visible in the brief window before the script runs (e.g. switching to masonry
-// in the editor), instead of collapsing to a single full-width column.
+// Grid and masonry layouts share one CSS grid. Columns and gaps arrive as custom
+// properties from the Grid Columns, Columns Gap and Rows Gap controls. The carousel's
+// swiper-wrapper carries .pp-instafeed-grid too, hence the layout class in front.
+.pp-instagram-feed-grid .pp-instafeed-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--pp-gallery-columns, 5), minmax(0, 1fr));
+    // In masonry the gap is also the pre-script gutter and the source the script
+    // reads back via getComputedStyle().column/row-gap.
+    gap: var(--grid-row-gap, 0) var(--grid-column-gap, 0);
+    // Older page CSS still carries the float layout's negative side margins.
+    margin-inline: 0 !important;
+}
+
+.pp-instagram-feed-grid .pp-instafeed-grid:not(.pp-instafeed-masonry) {
+    // Rows line up on their tallest item; shorter images sit at the top of the row.
+    align-items: start;
+
+    // Page CSS generated before x.x.x built this layout from floats, with a width,
+    // side padding and bottom margin on every item. Elementor keeps serving that
+    // CSS until the page is saved or its files are regenerated, and its selectors
+    // outrank this file, so the leftovers are overridden rather than left to
+    // squeeze items inside their grid cells. Masonry never had them, and its
+    // script sets each item's width inline, so it stays out of this rule.
+    > .pp-feed-item {
+        float: none;
+        width: auto !important;
+        padding-inline: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+// Masonry: the script positions items absolutely and sizes the container with an
+// explicit height. The grid above keeps the column count right in the moment
+// before it runs, e.g. when switching to masonry in the editor.
 .pp-instafeed-grid.pp-instafeed-masonry {
     position: relative;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    display: grid;
-    grid-template-columns: repeat(var(--pp-gallery-columns, 5), 1fr);
-    // Gap doubles as the pre-script gutter (no item padding → no load-in shift)
-    // and the source the script reads back via getComputedStyle().column/row-gap.
-    gap: var(--grid-row-gap, 0) var(--grid-column-gap, 0);
 }
 
 .pp-media-overlay {
@@ -149,16 +171,52 @@
 	position: relative;
 }
 
-.pp-if-square-images {
+// Reel and video marker. A play triangle in the corner, the way Instagram marks
+// them in a profile grid, so it never covers a centred caption. It points right
+// in RTL too, like every media player's play button.
+.pp-if-video-icon {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 10px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.8em;
+	height: 1.8em;
+	border-radius: 50%;
+	background-color: rgba(0, 0, 0, .45);
+	color: #fff;
+	font-size: 14px;
+	line-height: 1;
+	pointer-events: none;
+
+	&::before {
+		content: '';
+		width: 0;
+		height: 0;
+		margin-left: .15em;
+		border-top: .45em solid transparent;
+		border-bottom: .45em solid transparent;
+		border-left: .75em solid currentcolor;
+	}
+}
+
+// Image Aspect Ratio (grid and carousel). The control sets --pp-if-aspect-ratio on
+// .pp-instafeed-grid; unset or "auto" leaves every image its own shape, because
+// the 100% heights below then resolve against an auto height and do nothing.
+.pp-instafeed-grid:not(.pp-instafeed-masonry) {
 
 	.pp-feed-item {
-		aspect-ratio: 1;
+		aspect-ratio: var(--pp-if-aspect-ratio, auto);
+		// An aspect-ratio box otherwise grows to fit its content, so a portrait
+		// image would stretch the cell instead of being cropped to it.
+		min-height: 0;
 	}
 
 	.pp-if-img {
+		height: 100%;
 		overflow: hidden;
-		position: absolute;
-		inset: 0;
 	}
 
 	img {
@@ -166,6 +224,12 @@
 		height: 100%;
 		object-fit: cover;
 	}
+}
+
+// Square Images, replaced by Image Aspect Ratio. Set on the outer wrapper, so any
+// Image Aspect Ratio choice, which lands on .pp-instafeed-grid inside it, wins.
+.pp-if-square-images {
+	--pp-if-aspect-ratio: 1 / 1;
 }
 
 .elementor-widget-pp-instafeed {

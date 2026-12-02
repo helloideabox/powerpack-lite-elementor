@@ -922,6 +922,69 @@ class PP_Helper {
 	}
 
 	/**
+	 * Escape image markup without losing the responsive-image attributes.
+	 *
+	 * wp_kses_post() strips srcset, sizes and decoding from the markup
+	 * wp_get_attachment_image() returns. In page content core puts them back
+	 * (wp_filter_content_tags() runs on the_content after Elementor), but theme
+	 * builder templates, Loop items and AJAX renders never pass through
+	 * the_content, so there the image loses its responsive sources for good.
+	 *
+	 * The allowlist is the one Elementor's
+	 * Group_Control_Image_Size::print_attachment_image_html() uses, the post
+	 * allowlist extended through the same filter, so a site that extends
+	 * Elementor's image tags gets the same result here. On top of it go decoding
+	 * and fetchpriority, which core also adds and Elementor's list leaves out.
+	 * Unlike Elementor's helper this returns the markup, for callers that wrap
+	 * the image in a link first.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param string $html Image markup, e.g. from Group_Control_Image_Size::get_attachment_image_html().
+	 * @return string Escaped markup.
+	 */
+	public static function kses_image( $html ) {
+		$image_tags = [
+			'img' => [
+				'srcset' => true,
+				'sizes'  => true,
+			],
+		];
+
+		/** This filter is documented in elementor/includes/utils.php (Utils::print_wp_kses_extended()). */
+		$image_tags = apply_filters( 'elementor/extended_allowed_html_tags/image', $image_tags ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Elementor's own filter.
+
+		$allowed_html = array_replace_recursive( wp_kses_allowed_html( 'post' ), $image_tags );
+
+		$allowed_html['img']['decoding']      = true;
+		$allowed_html['img']['fetchpriority'] = true;
+
+		return wp_kses( $html, $allowed_html );
+	}
+
+	/**
+	 * Accessible label for one slide, for widgets that print it in PHP.
+	 *
+	 * Built from the msgid Swiper's a11y module is given ('slideLabel' in
+	 * get_carousel_a11y_strings()), so a slide reads the same before and after
+	 * the carousel initialises and translators only see the string once.
+	 *
+	 * The return value is not escaped, so escape it at the point of output.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param int $index Position of the slide, counted from 1.
+	 * @param int $total Number of slides.
+	 * @return string
+	 */
+	public static function get_slide_label( $index, $total ) {
+		/* translators: the {{index}} and {{slidesLength}} placeholders are replaced by Swiper */
+		return str_replace( [ '{{index}}', '{{slidesLength}}' ], [ $index, $total ], __( 'Slide {{index}} of {{slidesLength}}', 'powerpack-lite-for-elementor' ) );
+	}
+
+	/**
 	 * The one definition of the slide status format.
 	 *
 	 * Both the element the widget prints and the script that rewrites it on every

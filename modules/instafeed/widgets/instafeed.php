@@ -36,6 +36,36 @@ class Instafeed extends Powerpack_Widget {
 	const ERROR_CACHE_DURATION = 300;
 
 	/**
+	 * Posts requested per page when the feed is filtered by media type.
+	 *
+	 * @since x.x.x
+	 * @var   int
+	 */
+	const FILTERED_PAGE_SIZE = 50;
+
+	/**
+	 * Most pages requested to fill a feed filtered by media type.
+	 *
+	 * Every request blocks the render, so a filter that matches little of the
+	 * account shows fewer posts rather than walking the whole history.
+	 *
+	 * @since x.x.x
+	 * @var   int
+	 */
+	const MAX_FILTERED_PAGES = 4;
+
+	/**
+	 * Version of the cached feed item format.
+	 *
+	 * Part of the cache key, so a change to the item format is never read back
+	 * from a cache written in the old one.
+	 *
+	 * @since x.x.x
+	 * @var   int
+	 */
+	const CACHE_SCHEMA_VERSION = 2;
+
+	/**
 	 * Instagram Access token.
 	 *
 	 * @since 2.2.4
@@ -215,6 +245,9 @@ class Instafeed extends Powerpack_Widget {
 		/* Style Tab: Images */
 		$this->register_style_images_controls();
 
+		/* Style Tab: Video Icon */
+		$this->register_style_video_icon_controls();
+
 		/* Style Tab: Content */
 		$this->register_style_content_controls();
 
@@ -306,6 +339,22 @@ class Instafeed extends Powerpack_Widget {
 			]
 		);
 
+		$this->add_control(
+			'media_type',
+			[
+				'label'       => esc_html__( 'Media Type', 'powerpack-lite-for-elementor' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'all',
+				'options'     => [
+					'all'    => esc_html__( 'All Posts', 'powerpack-lite-for-elementor' ),
+					'images' => esc_html__( 'Photos Only', 'powerpack-lite-for-elementor' ),
+					'videos' => esc_html__( 'Reels & Videos Only', 'powerpack-lite-for-elementor' ),
+					'reels'  => esc_html__( 'Reels Only', 'powerpack-lite-for-elementor' ),
+				],
+				'description' => esc_html__( 'Photos include carousel posts.', 'powerpack-lite-for-elementor' ),
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -335,17 +384,53 @@ class Instafeed extends Powerpack_Widget {
 			]
 		);
 
+		$this->add_responsive_control(
+			'image_aspect_ratio',
+			[
+				'label'       => esc_html__( 'Image Aspect Ratio', 'powerpack-lite-for-elementor' ),
+				'description' => esc_html__( 'Gives every image the same shape, cropping it to fit. Original keeps each image\'s own shape.', 'powerpack-lite-for-elementor' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => [
+					''       => esc_html__( 'Default', 'powerpack-lite-for-elementor' ),
+					'auto'   => esc_html__( 'Original', 'powerpack-lite-for-elementor' ),
+					'1 / 1'  => esc_html__( '1:1 Square', 'powerpack-lite-for-elementor' ),
+					'4 / 5'  => esc_html__( '4:5 Portrait', 'powerpack-lite-for-elementor' ),
+					'3 / 4'  => esc_html__( '3:4 Portrait', 'powerpack-lite-for-elementor' ),
+					'2 / 3'  => esc_html__( '2:3 Portrait', 'powerpack-lite-for-elementor' ),
+					'9 / 16' => esc_html__( '9:16 Reels', 'powerpack-lite-for-elementor' ),
+					'4 / 3'  => esc_html__( '4:3 Landscape', 'powerpack-lite-for-elementor' ),
+					'3 / 2'  => esc_html__( '3:2 Landscape', 'powerpack-lite-for-elementor' ),
+					'16 / 9' => esc_html__( '16:9 Landscape', 'powerpack-lite-for-elementor' ),
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .pp-instafeed-grid' => '--pp-if-aspect-ratio: {{VALUE}};',
+				],
+				'condition'   => [
+					'feed_layout' => [ 'grid', 'carousel' ],
+				],
+			]
+		);
+
+		/*
+		 * Replaced by Image Aspect Ratio in x.x.x. Kept, and shown only while it is
+		 * on, so widgets saved with it stay square without a resave and the editor
+		 * still shows why. Any Image Aspect Ratio choice overrides it, since that
+		 * sets the ratio on an element closer to the images.
+		 */
 		$this->add_control(
 			'square_images',
 			[
 				'label'        => esc_html__( 'Square Images', 'powerpack-lite-for-elementor' ),
+				'description'  => esc_html__( 'Replaced by Image Aspect Ratio. Turn this off to use the setting above.', 'powerpack-lite-for-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'default'      => '',
 				'label_on'     => esc_html__( 'Yes', 'powerpack-lite-for-elementor' ),
 				'label_off'    => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value' => 'yes',
 				'condition'    => [
-					'feed_layout' => [ 'grid', 'carousel' ],
+					'feed_layout'   => [ 'grid', 'carousel' ],
+					'square_images' => 'yes',
 				],
 			]
 		);
@@ -370,7 +455,6 @@ class Instafeed extends Powerpack_Widget {
 					'8' => esc_html__( '8', 'powerpack-lite-for-elementor' ),
 				],
 				'selectors'      => [
-					'{{WRAPPER}} .pp-instafeed-grid:not(.pp-instafeed-masonry) .pp-feed-item' => 'width: calc( 100% / {{VALUE}} )',
 					'{{WRAPPER}} .pp-instafeed-grid' => '--pp-gallery-columns: {{VALUE}};',
 				],
 				'render_type'    => 'template',
@@ -447,6 +531,19 @@ class Instafeed extends Powerpack_Widget {
 				'condition'    => [
 					'insta_image_popup!' => 'yes',
 				],
+			]
+		);
+
+		$this->add_control(
+			'video_icon',
+			[
+				'label'        => esc_html__( 'Video Icon', 'powerpack-lite-for-elementor' ),
+				'description'  => esc_html__( 'Marks reels and videos with a play icon.', 'powerpack-lite-for-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'label_on'     => esc_html__( 'Show', 'powerpack-lite-for-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'powerpack-lite-for-elementor' ),
+				'return_value' => 'yes',
 			]
 		);
 
@@ -831,8 +928,6 @@ class Instafeed extends Powerpack_Widget {
 				],
 				'selectors'      => [
 					'{{WRAPPER}}' => '--grid-column-gap: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-instafeed-grid:not(.pp-instafeed-masonry) .pp-feed-item' => 'padding-left: calc({{SIZE}}{{UNIT}}/2); padding-right: calc({{SIZE}}{{UNIT}}/2);',
-					'{{WRAPPER}} .pp-instafeed-grid:not(.pp-instafeed-masonry)' => 'margin-left: calc(-{{SIZE}}{{UNIT}}/2); margin-right: calc(-{{SIZE}}{{UNIT}}/2);',
 				],
 				'render_type'    => 'template',
 				'condition'      => [
@@ -864,7 +959,6 @@ class Instafeed extends Powerpack_Widget {
 				],
 				'selectors'      => [
 					'{{WRAPPER}}' => '--grid-row-gap: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .pp-instafeed-grid:not(.pp-instafeed-masonry) .pp-feed-item' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 				'render_type'    => 'template',
 				'condition'      => [
@@ -968,6 +1062,84 @@ class Instafeed extends Powerpack_Widget {
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Style Tab: Video Icon
+	 *
+	 * @since x.x.x
+	 */
+	protected function register_style_video_icon_controls() {
+		$this->start_controls_section(
+			'section_video_icon_style',
+			[
+				'label'     => esc_html__( 'Video Icon', 'powerpack-lite-for-elementor' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'video_icon' => 'yes',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'video_icon_size',
+			[
+				'label'      => esc_html__( 'Size', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
+				'range'      => [
+					'px' => [
+						'min' => 8,
+						'max' => 80,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .pp-if-video-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'video_icon_offset',
+			[
+				'label'      => esc_html__( 'Offset', 'powerpack-lite-for-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem', 'custom' ],
+				'range'      => [
+					'px' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .pp-if-video-icon' => 'top: {{SIZE}}{{UNIT}}; inset-inline-end: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'video_icon_color',
+			[
+				'label'     => esc_html__( 'Color', 'powerpack-lite-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .pp-if-video-icon' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'video_icon_bg_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'powerpack-lite-for-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .pp-if-video-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
 
 		$this->end_controls_section();
 	}
@@ -2117,14 +2289,151 @@ class Instafeed extends Powerpack_Widget {
 
 		$images_count = ! empty( $settings['images_count']['size'] ) ? $settings['images_count']['size'] : 5;
 
+		/*
+		 * With a media type filter, a page sized to the post count would come back
+		 * short whenever the account mixes photos and reels, so ask for a full page
+		 * and trim after filtering.
+		 */
+		if ( 'all' !== $this->get_media_type_filter() ) {
+			$images_count = max( $images_count, self::FILTERED_PAGE_SIZE );
+		}
+
 		$url = $this->get_feed_endpoint();
 		$url = add_query_arg( [
-			'fields'       => 'id,media_type,media_url,thumbnail_url,permalink,caption',
+			'fields'       => 'id,media_type,media_product_type,media_url,thumbnail_url,permalink,caption',
 			'access_token' => $this->get_insta_access_token(),
 			'limit'        => $images_count,
 		], $url );
 
 		return $url;
+	}
+
+	/**
+	 * Media Type control value, falling back to all posts.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @return string One of all, images, videos, reels.
+	 */
+	protected function get_media_type_filter() {
+		$filter = $this->get_settings_for_display( 'media_type' );
+
+		return in_array( $filter, [ 'images', 'videos', 'reels' ], true ) ? $filter : 'all';
+	}
+
+	/**
+	 * Classify a post from the API.
+	 *
+	 * Reels come back from the API as media_type VIDEO; only media_product_type
+	 * tells them apart from other videos.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $post Post from the API.
+	 * @return string One of image, carousel, video, reel.
+	 */
+	protected function get_post_media_type( $post ) {
+		$media_type = ! empty( $post['media_type'] ) ? $post['media_type'] : '';
+
+		if ( 'VIDEO' === $media_type ) {
+			return ( ! empty( $post['media_product_type'] ) && 'REELS' === $post['media_product_type'] ) ? 'reel' : 'video';
+		}
+
+		return 'CAROUSEL_ALBUM' === $media_type ? 'carousel' : 'image';
+	}
+
+	/**
+	 * Whether a post type passes the Media Type control.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param string $type   Type from get_post_media_type().
+	 * @param string $filter Value from get_media_type_filter().
+	 * @return bool
+	 */
+	protected function media_type_matches( $type, $filter ) {
+		switch ( $filter ) {
+			case 'images':
+				return in_array( $type, [ 'image', 'carousel' ], true );
+			case 'videos':
+				return in_array( $type, [ 'video', 'reel' ], true );
+			case 'reels':
+				return 'reel' === $type;
+			default:
+				return true;
+		}
+	}
+
+	/**
+	 * Whether a URL points at a video file.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param string $url URL.
+	 * @return bool
+	 */
+	protected function is_video_file_url( $url ) {
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$type = wp_check_filetype( $path );
+
+		return ! empty( $type['type'] ) && 0 === strpos( $type['type'], 'video/' );
+	}
+
+	/**
+	 * Follow the API's paging until a filtered feed has enough posts.
+	 *
+	 * Only runs with a media type filter, and stops after MAX_FILTERED_PAGES
+	 * requests in all, since each one blocks the render.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param array $response First page from the API.
+	 * @return array The response with the posts of every page fetched in `data`.
+	 */
+	protected function fetch_filtered_pages( $response ) {
+		$filter = $this->get_media_type_filter();
+
+		if ( 'all' === $filter || empty( $response['data'] ) || ! is_array( $response['data'] ) ) {
+			return $response;
+		}
+
+		$settings     = $this->get_settings_for_display();
+		$images_count = ! empty( $settings['images_count']['size'] ) ? absint( $settings['images_count']['size'] ) : 5;
+		$posts        = $response['data'];
+		$paging       = ! empty( $response['paging'] ) ? $response['paging'] : [];
+
+		for ( $page = 1; $page < self::MAX_FILTERED_PAGES; $page++ ) {
+			$matches = 0;
+
+			foreach ( $posts as $post ) {
+				if ( $this->media_type_matches( $this->get_post_media_type( $post ), $filter ) ) {
+					$matches++;
+				}
+			}
+
+			// Paging URLs carry the access token, so only ever send them back to the API host.
+			if ( $matches >= $images_count || empty( $paging['next'] ) || 0 !== strpos( $paging['next'], $this->insta_official_api_url ) ) {
+				break;
+			}
+
+			$next = $this->get_insta_remote( $paging['next'] );
+
+			if ( is_wp_error( $next ) || empty( $next['data'] ) || ! is_array( $next['data'] ) ) {
+				break;
+			}
+
+			$posts  = array_merge( $posts, $next['data'] );
+			$paging = ! empty( $next['paging'] ) ? $next['paging'] : [];
+		}
+
+		$response['data'] = $posts;
+
+		return $response;
 	}
 
 	/**
@@ -2149,16 +2458,49 @@ class Instafeed extends Powerpack_Widget {
 		}
 
 		$return_data  = [];
-		$images_count = ! empty( $settings['images_count']['size'] ) ? $settings['images_count']['size'] : 5;
-		$posts = array_slice( $response_posts, 0, $images_count, true );
+		$images_count = ! empty( $settings['images_count']['size'] ) ? absint( $settings['images_count']['size'] ) : 5;
+		$filter       = $this->get_media_type_filter();
 
-		foreach ( $posts as $post ) {
-			$_post              = [];
+		foreach ( $response_posts as $post ) {
+			if ( count( $return_data ) >= $images_count ) {
+				break;
+			}
 
-			$_post['id']        = $post['id'];
-			$_post['link']      = $post['permalink'];
-			$_post['caption']   = '';
-			$_post['image']     = 'VIDEO' === $post['media_type'] ? $post['thumbnail_url'] : $post['media_url'];
+			$type = $this->get_post_media_type( $post );
+
+			if ( ! $this->media_type_matches( $type, $filter ) ) {
+				continue;
+			}
+
+			$is_video  = in_array( $type, [ 'video', 'reel' ], true );
+			$media_url = ! empty( $post['media_url'] ) ? $post['media_url'] : '';
+			$thumbnail = ! empty( $post['thumbnail_url'] ) ? $post['thumbnail_url'] : '';
+
+			/*
+			 * For a video, media_url is the MP4 and thumbnail_url the cover frame,
+			 * which Instagram can leave out. A carousel whose first slide is a video
+			 * reports that slide's MP4 as its media_url.
+			 */
+			if ( $is_video ) {
+				$image = $thumbnail;
+			} elseif ( '' !== $media_url && ! $this->is_video_file_url( $media_url ) ) {
+				$image = $media_url;
+			} else {
+				$image = $thumbnail;
+			}
+
+			// Nothing to show: an <img> with no src renders as a broken image.
+			if ( '' === $image ) {
+				continue;
+			}
+
+			$_post = [
+				'id'      => ! empty( $post['id'] ) ? $post['id'] : '',
+				'link'    => ! empty( $post['permalink'] ) ? $post['permalink'] : '',
+				'caption' => '',
+				'image'   => $image,
+				'type'    => $type,
+			];
 
 			if ( ! empty( $post['caption'] ) ) {
 				$_post['caption'] = wp_html_excerpt( $post['caption'], $this->get_settings_for_display( 'insta_caption_length' ), '&hellip;' );
@@ -2222,10 +2564,12 @@ class Instafeed extends Powerpack_Widget {
 		 */
 		$token = substr( md5( (string) $this->get_insta_access_token() ), 0, 12 );
 
-		return sprintf( 'ppe_instagram_feed_users_posts_count_%s_caption_%s_token_%s',
+		return sprintf( 'ppe_instagram_feed_users_posts_count_%s_caption_%s_token_%s_media_%s_v%d',
 			$images_count,
 			$insta_caption_length,
-			$token
+			$token,
+			$this->get_media_type_filter(),
+			self::CACHE_SCHEMA_VERSION
 		);
 	}
 
@@ -2391,7 +2735,7 @@ class Instafeed extends Powerpack_Widget {
 			return $response;
 		}
 
-		$data = $this->get_insta_feed_response_data( $response );
+		$data = $this->get_insta_feed_response_data( $this->fetch_filtered_pages( $response ) );
 
 		if ( empty( $data ) ) {
 			set_transient( $error_key, esc_html__( 'No posts found', 'powerpack-lite-for-elementor' ), self::ERROR_CACHE_DURATION );
@@ -2658,6 +3002,16 @@ class Instafeed extends Powerpack_Widget {
 		$has_link      = ( 'yes' === $settings['insta_image_popup'] || 'yes' === $settings['insta_image_link'] );
 		$item_link     = '';
 		$new_tab       = '';
+		$type          = ! empty( $item['type'] ) ? $item['type'] : 'image';
+		$is_video      = in_array( $type, [ 'video', 'reel' ], true );
+
+		/*
+		 * Reels and videos cannot play in the lightbox: Instagram's CDN marks its
+		 * video responses so that a player on another site is blocked, and the
+		 * lightbox would only show the cover image. With Lightbox on they open the
+		 * post on Instagram instead, unless the API sent no permalink.
+		 */
+		$opens_instagram = ( 'yes' === $settings['insta_image_popup'] && $is_video && ! empty( $item['link'] ) );
 
 		/*
 		 * URLs arrive from the Instagram API, so filter protocols at the source
@@ -2681,7 +3035,7 @@ class Instafeed extends Powerpack_Widget {
 			$this->add_render_attribute( $image_key, 'loading', 'lazy' );
 		}
 
-		if ( 'yes' === $settings['insta_image_popup'] ) {
+		if ( 'yes' === $settings['insta_image_popup'] && ! $opens_instagram ) {
 			$item_link = $thumbnail_url;
 
 			$this->add_render_attribute( $link_key, [
@@ -2691,7 +3045,7 @@ class Instafeed extends Powerpack_Widget {
 				// The link opens Elementor's lightbox dialog rather than navigating.
 				'aria-haspopup'                     => 'dialog',
 			] );
-		} elseif ( 'yes' === $settings['insta_image_link'] ) {
+		} elseif ( 'yes' === $settings['insta_image_link'] || $opens_instagram ) {
 			$item_link = $item['link'];
 
 			$this->add_render_attribute( $link_key, [
@@ -2711,12 +3065,18 @@ class Instafeed extends Powerpack_Widget {
 
 			// With no caption the link holds nothing but a decorative image, so it would be announced as its URL.
 			if ( '' === $caption ) {
-				$this->add_render_attribute(
-					$link_key,
-					'aria-label',
+				if ( 'reel' === $type ) {
 					/* translators: %d: position of the post in the feed */
-					sprintf( esc_html__( 'Instagram post %d', 'powerpack-lite-for-elementor' ), $index + 1 )
-				);
+					$label = sprintf( esc_html__( 'Instagram reel %d', 'powerpack-lite-for-elementor' ), $index + 1 );
+				} elseif ( 'video' === $type ) {
+					/* translators: %d: position of the post in the feed */
+					$label = sprintf( esc_html__( 'Instagram video %d', 'powerpack-lite-for-elementor' ), $index + 1 );
+				} else {
+					/* translators: %d: position of the post in the feed */
+					$label = sprintf( esc_html__( 'Instagram post %d', 'powerpack-lite-for-elementor' ), $index + 1 );
+				}
+
+				$this->add_render_attribute( $link_key, 'aria-label', $label );
 			}
 
 			$image_html = '<a ' . $this->get_render_attribute_string( $link_key ) . '>';
@@ -2730,6 +3090,21 @@ class Instafeed extends Powerpack_Widget {
 		}
 		$image_html .= '</div>';
 		$image_html .= '<img ' . $this->get_render_attribute_string( $image_key ) . '/>';
+
+		if ( $is_video ) {
+			if ( 'yes' === $settings['video_icon'] ) {
+				$image_html .= '<span class="pp-if-video-icon" aria-hidden="true"></span>';
+			}
+
+			/*
+			 * The play icon is a picture of the post type, so its words go to screen
+			 * readers separately. Skipped when the link's aria-label already says it.
+			 */
+			if ( ! $has_link || '' !== $caption ) {
+				$image_html .= '<span class="elementor-screen-only">' . ( 'reel' === $type ? esc_html__( 'Reel', 'powerpack-lite-for-elementor' ) : esc_html__( 'Video', 'powerpack-lite-for-elementor' ) ) . '</span>';
+			}
+		}
+
 		$image_html .= $has_link ? $new_tab . '</a>' : '</div>';
 
 		echo wp_kses( $image_html, $this->get_allowed_item_html() );

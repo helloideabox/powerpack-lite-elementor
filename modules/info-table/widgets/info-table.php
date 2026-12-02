@@ -1610,7 +1610,7 @@ class Info_Table extends Powerpack_Widget {
 							<?php } elseif ( 'image' === $settings['icon_type'] ) { ?>
 								<?php
 								if ( ! empty( $settings['image']['url'] ) ) {
-									echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'image' ) );
+									echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image().
 								}
 								?>
 							<?php } elseif ( 'text' === $settings['icon_type'] ) { ?>

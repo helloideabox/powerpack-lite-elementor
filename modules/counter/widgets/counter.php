@@ -1582,7 +1582,7 @@ class Counter extends Powerpack_Widget {
 				?>
 				<span class="pp-counter-icon-wrap" aria-hidden="true">
 					<span class="pp-counter-icon pp-counter-icon-img">
-						<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $image_settings, 'image', 'icon_image' ) ); ?>
+						<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $image_settings, 'image', 'icon_image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image(). ?>
 					</span>
 				</span>
 			<?php }

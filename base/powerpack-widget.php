@@ -9,6 +9,7 @@ namespace PowerpackElementsLite\Base;
 
 use Elementor\Widget_Base;
 use PowerpackElementsLite\Classes\PP_Helper;
+use PowerpackElementsLite\Classes\PP_Atomic_Template_Styles;
 use PowerpackElementsLite\Classes\PP_Admin_Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -203,6 +204,67 @@ abstract class Powerpack_Widget extends Widget_Base {
 				<?php echo esc_html( $args['body'] ); ?>
 			</div>
 		</div><?php
+	}
+
+	/**
+	 * Render a saved section, widget or page template chosen in a widget control.
+	 *
+	 * Only published Elementor library posts are rendered, and the ID is mapped to
+	 * the current language's translation on WPML sites. When nothing can be
+	 * rendered, the editor gets a placeholder so the item is not silently empty.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @param int|string $template_id Saved template ID from the widget settings.
+	 * @return string Rendered template HTML, the editor placeholder, or an empty string.
+	 */
+	protected function get_saved_content( $template_id ) {
+		$template_id = absint( $template_id );
+
+		if ( ! $template_id ) {
+			return $this->get_saved_content_placeholder();
+		}
+
+		// Resolve the translation first, then check the template that will actually render.
+		$template_id = absint( apply_filters( 'wpml_object_id', $template_id, 'elementor_library', true ) );
+
+		if ( ! $template_id || 'elementor_library' !== get_post_type( $template_id ) || 'publish' !== get_post_status( $template_id ) ) {
+			return $this->get_saved_content_placeholder();
+		}
+
+		PP_Atomic_Template_Styles::ensure_styles( $template_id );
+
+		return PP_Helper::elementor()->frontend->get_builder_content_for_display( $template_id );
+	}
+
+	/**
+	 * Editor-only placeholder for an item whose saved content cannot be rendered.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @return string Placeholder HTML in the editor, an empty string elsewhere.
+	 */
+	protected function get_saved_content_placeholder() {
+		if ( ! PP_Helper::elementor()->editor->is_edit_mode() ) {
+			return '';
+		}
+
+		ob_start();
+
+		$this->render_editor_placeholder( [
+			'title' => esc_html__( 'No template selected!', 'powerpack-lite-for-elementor' ),
+			'body'  => esc_html__( 'Choose a published saved section, widget or page template for this item.', 'powerpack-lite-for-elementor' ),
+		] );
+
+		// The placeholder's attributes are keyed per widget, not per item: clear them
+		// so the next empty item does not repeat every class.
+		$this->remove_render_attribute( 'placeholder' );
+		$this->remove_render_attribute( 'placeholder-title' );
+		$this->remove_render_attribute( 'placeholder-content' );
+
+		return ob_get_clean();
 	}
 
 	/**

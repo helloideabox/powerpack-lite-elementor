@@ -46,13 +46,21 @@
 
 			/**
 			 * The panel slide is decorative, so an explicit system-level request for
-			 * reduced motion is always honoured — there is no author opt-out.
+			 * reduced motion is always honoured; there is no author opt-out.
 			 *
 			 * Resolved per interaction rather than once at bind time, so a mid-session
 			 * change to the system setting is picked up.
 			 */
 			getToggleSpeed() {
-				return this.prefersReducedMotion() ? 0 : this.getElementSettings( 'toggle_speed' );
+				if ( this.prefersReducedMotion() ) {
+					return 0;
+				}
+
+				// A cleared field saves "", and jQuery turns any non-number duration into
+				// its 400ms default; fall back to the control's own default instead.
+				const speed = parseInt( this.getElementSettings( 'toggle_speed' ), 10 );
+
+				return isNaN( speed ) || speed < 0 ? 300 : speed;
 			}
 
 			bindEvents() {
@@ -214,7 +222,10 @@
 				}
 
 				try {
-					element = $( location.hash + selectors.title );
+					// Only this instance's own titles. Every accordion on the page runs
+					// this, and the one that owns the target must be the one to act: its
+					// click handler is bound by now, a later widget's may not be yet.
+					element = this.elements.$title.filter( location.hash ).first();
 				} catch ( err ) {
 					return;
 				}
@@ -233,19 +244,27 @@
 					window.history.replaceState( null, '', window.location.pathname + window.location.search );
 				}
 
-				const scrollSpeed = this.prefersReducedMotion() ? 0 : 500;
+				const scrollSpeed = this.prefersReducedMotion() ? 0 : 500,
+					$panels     = item.parent().children( selectors.item ).children( selectors.content );
 
-				$( 'html, body' ).animate( {
-					scrollTop: ( item.offset().top - 50 ) + 'px',
-				}, scrollSpeed, function() {
-					if ( ! item.hasClass( 'pp-accordion-item-active' ) ) {
-						element.trigger( 'click' );
-					}
+				// Open first, scroll once the panels have settled. Scrolling first lands
+				// short: in Accordion mode the click collapses the open panel, and when
+				// that panel sits above the target the target moves up after the scroll.
+				if ( ! item.hasClass( 'pp-accordion-item-active' ) ) {
+					element.trigger( 'click' );
+				}
 
-					// The hash is stripped via replaceState above, so the browser never
-					// moves focus to the fragment target. Do it here, or the next Tab
-					// resumes from the top of the document.
-					element.trigger( 'focus' );
+				$panels.promise().done( () => {
+					// .promise() resolves once for the whole set, where an animate()
+					// callback would run once for html and again for body.
+					$( 'html, body' ).stop().animate( {
+						scrollTop: ( item.offset().top - 50 ) + 'px',
+					}, scrollSpeed ).promise().done( () => {
+						// The hash is stripped via replaceState above, so the browser never
+						// moves focus to the fragment target. Do it here, or the next Tab
+						// resumes from the top of the document. The scroll already placed it.
+						element[ 0 ].focus( { preventScroll: true } );
+					} );
 				} );
 			}
 		}

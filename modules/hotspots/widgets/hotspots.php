@@ -1100,7 +1100,7 @@ class Hotspots extends Powerpack_Widget {
 		<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'container' ) ); ?>>
 			<div class="pp-hot-spot-image">
 				<?php
-				echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings ) );
+				echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image().
 
 				foreach ( $settings['hot_spots'] as $index => $item ) :
 					$hotspot_tag           = 'span';

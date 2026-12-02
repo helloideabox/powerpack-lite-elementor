@@ -1658,7 +1658,7 @@ class Promo_Box extends Powerpack_Widget {
 				<?php } elseif ( 'image' === $settings['icon_type'] ) { ?>
 					<?php if ( ! empty( $settings['icon_image']['url'] ) ) { ?>
 					<span class="pp-promo-box-icon-inner">
-						<?php echo wp_kses_post( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'icon_image' ) ); ?>
+						<?php echo PP_Helper::kses_image( Group_Control_Image_Size::get_attachment_image_html( $settings, 'image', 'icon_image' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by PP_Helper::kses_image(). ?>
 					</span>
 					<?php } ?>
 				<?php } ?>
