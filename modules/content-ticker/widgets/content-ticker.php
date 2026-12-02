@@ -130,6 +130,20 @@ class Content_Ticker extends Powerpack_Widget {
 	}
 
 	/**
+	 * Whether the widget's output can change without the page being saved.
+	 *
+	 * The posts source renders a live query, so Elementor must never cache the markup.
+	 *
+	 * @since x.x.x
+	 * @access protected
+	 *
+	 * @return bool
+	 */
+	protected function is_dynamic_content(): bool {
+		return true;
+	}
+
+	/**
 	 * Register content ticker widget controls.
 	 *
 	 * Adds different input fields to allow the user to change and customize the widget settings.

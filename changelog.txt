@@ -19,6 +19,7 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * Fix: Advanced Accordion - With both toggle icons cleared, an empty toggle icon box was still shown
 * Fix: Content Ticker - The Arrows Hover Color and Post Meta Hover Color options had no effect on SVG icons
 * Fix: Content Ticker - Post Meta Items Spacing set in em, rem or a custom unit was applied as px
+* Fix: Content Ticker - With Elementor's element cache active, the ticker kept showing the posts from when it was first cached instead of the latest ones
 * Fix: Content Ticker - The header Alignment and Icon Position options are now labelled Start, End, Before and After, matching where they appear on RTL sites
 * Fix: Instagram Feed - Reels and videos that Instagram sends without a cover image no longer show as a broken image
 * Fix: Instagram Feed - In the Grid layout, posts of different heights no longer leave holes or push posts into the wrong column; every row now lines up
