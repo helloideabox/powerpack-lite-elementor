@@ -284,7 +284,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.2.3 - TBD =
+= 3.2.3 - December 7, 2026 =
 * Fix: Carousels - With a custom Slider Speed, slides that came into view after the first set could not be hovered or clicked (for example, Team Member Carousel did not show the description on hover), and the slide change was not animated
 * Security Fix: Advanced Accordion, Custom Cursor, Wrapper Link - Improved code security
 
