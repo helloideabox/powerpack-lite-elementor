@@ -49,9 +49,9 @@ class Extension_Custom_Cursor extends Extension_Base {
 	 **/
 	public function get_script_depends() {
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-			return array(
+			return [
 				'pp-custom-cursor',
-			);
+			];
 		}
 
 		return [];
@@ -63,9 +63,9 @@ class Extension_Custom_Cursor extends Extension_Base {
 	 * @since 2.8.0
 	 **/
 	public function get_style_depends() {
-		return array(
+		return [
 			'pp-extensions',
-		);
+		];
 	}
 
 	/**
@@ -156,7 +156,7 @@ class Extension_Custom_Cursor extends Extension_Base {
 
 		$element->add_control(
 			'pp_custom_cursor_enable',
-			array(
+			[
 				'label'              => esc_html__( 'Custom Cursor', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SWITCHER,
 				'default'            => '',
@@ -164,83 +164,83 @@ class Extension_Custom_Cursor extends Extension_Base {
 				'label_off'          => esc_html__( 'No', 'powerpack-lite-for-elementor' ),
 				'return_value'       => 'yes',
 				'frontend_available' => true,
-			)
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_target',
-			array(
+			[
 				'label'              => esc_html__( 'Apply On', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SELECT,
 				'default'            => 'container',
-				'options'            => array(
+				'options'            => [
 					'container'    => ucfirst( $element_type ),
 					'css-selector' => esc_html__( 'Element Class/ID', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'pp_custom_cursor_enable' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_css_selector',
-			array(
+			[
 				'label'              => esc_html__( 'CSS Selector', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::TEXT,
 				'frontend_available' => true,
 				'ai'                 => [
 					'active' => false,
 				],
-				'condition'          => array(
+				'condition'          => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_target' => 'css-selector',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_type',
-			array(
+			[
 				'label'              => esc_html__( 'Cursor Type', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::SELECT,
 				'default'            => 'image',
-				'options'            => array(
+				'options'            => [
 					'image'        => esc_html__( 'Image', 'powerpack-lite-for-elementor' ),
 					'follow-image' => esc_html__( 'Follow Image', 'powerpack-lite-for-elementor' ),
 					'follow-text'  => esc_html__( 'Follow Text', 'powerpack-lite-for-elementor' ),
-				),
+				],
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'pp_custom_cursor_enable' => 'yes',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_icon',
-			array(
+			[
 				'label'     => esc_html__( 'Choose Cursor Icon', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::MEDIA,
-				'condition' => array(
+				'condition' => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => [ 'image', 'follow-image' ],
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_text',
-			array(
+			[
 				'label'              => esc_html__( 'Cursor Text', 'powerpack-lite-for-elementor' ),
 				'type'               => Controls_Manager::TEXT,
 				'frontend_available' => true,
-				'condition'          => array(
+				'condition'          => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
@@ -291,31 +291,31 @@ class Extension_Custom_Cursor extends Extension_Base {
 
 		$element->add_group_control(
 			Group_Control_Typography::get_type(),
-			array(
+			[
 				'name'      => 'pp_custom_cursor_text_typography',
 				'label'     => esc_html__( 'Typography', 'powerpack-lite-for-elementor' ),
 				'selector'  => '{{WRAPPER}} .pp-cursor-pointer-text',
-				'condition' => array(
+				'condition' => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_text_color',
-			array(
+			[
 				'label'     => esc_html__( 'Color', 'powerpack-lite-for-elementor' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'selectors' => array(
+				'selectors' => [
 					'{{WRAPPER}} .pp-cursor-pointer-text' => 'color: {{VALUE}}',
-				),
-				'condition' => array(
+				],
+				'condition' => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_group_control(
@@ -324,60 +324,60 @@ class Extension_Custom_Cursor extends Extension_Base {
 				'name'      => 'pp_custom_cursor_text_bg',
 				'label'     => esc_html__( 'Background', 'powerpack-lite-for-elementor' ),
 				'types'     => [ 'classic', 'gradient' ],
-				'exclude'   => array( 'image' ),
+				'exclude'   => [ 'image' ],
 				'selector'  => '{{WRAPPER}} .pp-cursor-pointer-text',
-				'condition' => array(
+				'condition' => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
+				],
 			]
 		);
 
 		$element->add_group_control(
 			Group_Control_Border::get_type(),
-			array(
+			[
 				'name'        => 'pp_custom_cursor_text_border',
 				'label'       => esc_html__( 'Border', 'powerpack-lite-for-elementor' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .pp-cursor-pointer-text',
-				'condition'   => array(
+				'condition'   => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_control(
 			'pp_custom_cursor_text_border_radius',
-			array(
+			[
 				'label'      => esc_html__( 'Border Radius', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-cursor-pointer-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-				'condition'  => array(
+				],
+				'condition'  => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 
 		$element->add_responsive_control(
 			'pp_custom_cursor_text_padding',
-			array(
+			[
 				'label'      => esc_html__( 'Padding', 'powerpack-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => array( 'px', '%', 'em', 'rem', 'vw', 'custom' ),
-				'selectors'  => array(
+				'size_units' => [ 'px', '%', 'em', 'rem', 'vw', 'custom' ],
+				'selectors'  => [
 					'{{WRAPPER}} .pp-cursor-pointer-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				),
-				'condition'  => array(
+				],
+				'condition'  => [
 					'pp_custom_cursor_enable' => 'yes',
 					'pp_custom_cursor_type'   => 'follow-text',
-				),
-			)
+				],
+			]
 		);
 	}
 
@@ -417,8 +417,8 @@ class Extension_Custom_Cursor extends Extension_Base {
 		// Conditions for sections
 		add_action( 'elementor/frontend/before_render', function( $element ) {
 			$settings      = $element->get_settings_for_display();
-			$cursor_enable = isset( $settings['pp_custom_cursor_enable'] ) ? $settings['pp_custom_cursor_enable'] : '';
-			$cursor_url    = isset( $settings['pp_custom_cursor_icon'] ) ? $settings['pp_custom_cursor_icon'] : [];
+			$cursor_enable = ! empty( $settings['pp_custom_cursor_enable'] ) ? $settings['pp_custom_cursor_enable'] : '';
+			$cursor_url    = ! empty( $settings['pp_custom_cursor_icon']['url'] ) ? $settings['pp_custom_cursor_icon']['url'] : '';
 
 			if ( 'yes' !== $cursor_enable ) {
 				return;
@@ -430,14 +430,19 @@ class Extension_Custom_Cursor extends Extension_Base {
 
 			$custom_cursor_options = [];
 
-			if ( ! empty( $cursor_url ) ) {
-				$custom_cursor_options['url'] = esc_url_raw( $cursor_url['url'] );
+			if ( $cursor_url ) {
+				$cursor_url = esc_url_raw( $cursor_url, [ 'http', 'https' ] );
+
+				if ( $cursor_url ) {
+					$custom_cursor_options['url'] = $cursor_url;
+				}
 			}
 
 			$element->add_render_attribute(
 				'_wrapper', [
 					'class' => [ 'pp-custom-cursor', 'pp-custom-cursor-' . $element->get_id() ],
-					'data-cursor-options' => wp_json_encode( $custom_cursor_options ),
+					// Hex-encode & < > ' " so an entity stored in the URL stays literal text instead of being decoded by the browser.
+					'data-cursor-options' => wp_json_encode( $custom_cursor_options, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ),
 				]
 			);
 		}, 10, 1 );

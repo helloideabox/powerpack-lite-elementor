@@ -33,11 +33,13 @@
 			 * Titles one or two levels below the given items, in document order.
 			 *
 			 * A nested accordion's titles sit three levels down, so they are not picked up.
+			 * The tab content panel is skipped: it holds author HTML, and a forged element
+			 * with the title class placed directly inside it must not be treated as a title.
 			 */
 			collectTitles( $items ) {
-				const title = this.getSettings( 'selectors' ).title;
+				const selectors = this.getSettings( 'selectors' );
 
-				return $items.children( title ).add( $items.children().children( title ) );
+				return $items.children( selectors.title ).add( $items.children().not( selectors.content ).children( selectors.title ) );
 			}
 
 			prefersReducedMotion() {
@@ -207,17 +209,27 @@
 
 			onHashchange() {
 				const selectors = this.getSettings( 'selectors' );
-				let element;
+				let element, targetId;
 
 				if ( ! location.hash ) {
 					return;
 				}
 
 				try {
-					element = $( location.hash + selectors.title );
+					targetId = decodeURIComponent( location.hash.slice( 1 ) );
 				} catch ( err ) {
 					return;
 				}
+
+				// Only this instance's own titles, matched by id. The fragment comes from
+				// the URL, so it is never used as a selector: a document-wide lookup would
+				// let a link click any element in post content that copies the title class.
+				// Every accordion on the page runs this, and the one that owns the target
+				// must be the one to act: its click handler is bound by now, a later
+				// widget's may not be yet.
+				element = this.elements.$title.filter( function() {
+					return this.id === targetId;
+				} ).first();
 
 				if ( ! element.length ) {
 					return;
