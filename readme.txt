@@ -93,6 +93,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 42. [**Slide Menu**](https://powerpackelements.com/elementor-widgets/slide-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Turn any WordPress menu into a multi-level navigation where sub-menus slide in as panels or expand as an accordion. Ideal for mobile and off-canvas navigation.
 43. [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display your events in a month calendar. Add each event with its own time, speaker, location, image and description, and show the details in a popup on click.
 44. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create urgency for a sale, launch or event with a timer that counts down to a fixed date. When it ends, hide it, show a message or redirect visitors.
+45. [**Testimonials**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show customer reviews in a carousel or grid, with star ratings, quotes, photos and four skins to choose from.
 
 ## CREATIVE EXTENSIONS - FREE
 
@@ -143,6 +144,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 25. [**Advanced Posts**](https://powerpackelements.com/elementor-widgets/posts/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Display blog posts beautifully on your Elementor websites with layouts such as **Post Grid** and **Post Slider** for more engaging designs
 26. [**Business Reviews**](https://powerpackelements.com/elementor-widgets/business-reviews/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Fetch your product reviews from Google & Yelp and easily display them on your sites in Elementor
 27. [**Advanced Charts**](https://powerpackelements.com/elementor-widgets/advanced-charts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create beautiful charts in Elementor. Visualize data with Line, Bar, Radar, Doughnut, Pie, Polar Area, and Bubble charts
+28. [**Testimonials Slideshow & Masonry**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show testimonials one at a time with thumbnail navigation and a fade effect, in a Masonry layout, or with four more skins
 
 ### TEMPLATE LIBRARY FOR ELEMENTOR - FREE & PRO
 **Easiest, Fastest, and Creative Way to Design Websites!** 

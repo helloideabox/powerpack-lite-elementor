@@ -408,7 +408,6 @@ class PP_Config {
 						'keywords' => [ 'powerpack', 'testimonials', 'reviews' ],
 						'icon'     => 'ppicon-testimonial-carousel power-pack-admin-icon',
 						'demo'     => 'https://powerpackelements.com/elementor-widgets/testimonials/',
-						'is_pro'   => true,
 					],
 				],
 				'Media Elements'               => [

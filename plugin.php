@@ -594,6 +594,24 @@ class PowerpackLitePlugin {
 		);
 
 		wp_register_script(
+			'pp-testimonials',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-testimonials' . $suffix . '.js',
+			[
+				'jquery',
+			],
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'pp-testimonials',
+			'ppTestimonialsScript',
+			[
+				'i18n' => PP_Helper::get_carousel_a11y_strings(),
+			]
+		);
+
+		wp_register_script(
 			'twitter-widgets',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'twitter-widgets' . $suffix . '.js',
 			[

@@ -1,0 +1,472 @@
+@use "../mixins/direction" as *;
+@include pp-direction-root;
+
+.pp-testimonial {
+
+    .pp-testimonial-name {
+        // The name can be any tag the author picks, headings included, so the
+        // theme's heading margins have to be neutralised at both ends.
+        margin-top: 0;
+        margin-bottom: 0;
+	}
+
+    .pp-testimonial-name,
+	.pp-testimonial-position {
+		color: inherit;
+		display: block;
+	}
+
+    // A linked name wraps its anchor rather than being one, so the widget's own
+    // colour control stays authoritative over the theme's link colour.
+    .pp-testimonial-name a {
+        color: inherit;
+    }
+}
+
+.pp-testimonial-skin-1 {
+
+    .pp-testimonial-content {
+        margin-bottom: 15px;
+    }
+}
+
+.pp-testimonial-image {
+    border-radius: 50%;
+
+    img {
+        border-radius: 50%;
+        display: inline-block;
+        height: 50px;
+        width: 50px;
+        vertical-align: middle;
+    }
+}
+
+.pp-testimonial-skin-3,
+.pp-testimonial-skin-4 {
+    display: flex;
+    align-items: center;
+
+    .pp-testimonial-footer {
+        flex-shrink: 0;
+    }
+}
+
+.pp-testimonial-skin-4 {
+    flex-direction: row-reverse;
+}
+
+.pp-testimonials-h-align-left {
+
+    .pp-testimonial {
+
+        .pp-testimonial-footer {
+            justify-content: flex-start;
+            text-align: start;
+        }
+    }
+}
+
+.pp-testimonials-h-align-center {
+
+    .pp-testimonial-footer {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+.pp-testimonials-h-align-right {
+
+    .pp-testimonial {
+
+        .pp-testimonial-footer-inner {
+            justify-content: flex-start;
+            flex-direction: row-reverse;
+            text-align: end;
+        }
+    }
+}
+
+.pp-testimonials-v-align-top {
+
+    .pp-testimonial-skin-3,
+    .pp-testimonial-skin-4 {
+        align-items: flex-start;
+    }
+}
+
+.pp-testimonials-v-align-bottom {
+
+    .pp-testimonial-skin-3,
+    .pp-testimonial-skin-4 {
+        align-items: flex-end;
+    }
+}
+
+.pp-testimonials-container,
+.pp-testimonial-text {
+    position: relative;
+}
+
+.pp-testimonials-quote-position-above {
+
+    .pp-testimonial-text {
+
+        &::before {
+            content: '\201C';
+            display: block;
+            font-size: 120px;
+            line-height: 90px;
+            margin-bottom: -30px;
+        }
+    }
+}
+
+.pp-testimonials-quote-position-before,
+.pp-testimonials-quote-position-before-after {
+
+    .pp-testimonial-text {
+
+        &::before {
+            display: inline-block;
+            content: '\201C';
+            font-size: 26px;
+        }
+    }
+}
+
+.pp-testimonials-quote-position-before-after {
+
+    .pp-testimonial-text {
+
+        &::after {
+            display: inline-block;
+            content: '\201D';
+            font-size: 26px;
+        }
+    }
+}
+
+.pp-testimonials-image-inline {
+
+    .pp-testimonial-footer-inner {
+        display: flex;
+        text-align: start;
+        align-items: center;
+    }
+
+    &.pp-testimonials-h-align-right {
+
+        .pp-testimonial-image {
+            margin: 0;
+            margin-inline-start: 15px;
+        }
+    }
+
+    &.pp-testimonials-h-align-left {
+
+        .pp-testimonial-image {
+            margin: 0;
+            margin-inline-end: 15px;
+        }
+    }
+}
+
+.pp-testimonials-image-stacked {
+
+    .pp-testimonial-image {
+        display: inline-block;
+    }
+}
+
+.pp-testimonials-content-bubble {
+
+    .pp-testimonial-content {
+        background-color: #e6e9ec;
+        padding: 20px;
+        position: relative;
+
+        &::after {
+            content: "";
+            display: block;
+            width: 14px;
+            height: 14px;
+            background-color: #e6e9ec;
+            position: absolute;
+            border-width: 0;
+            box-sizing: content-box;
+        }
+    }
+
+    .pp-testimonial-skin-1 {
+
+        .pp-testimonial-content {
+
+            &::after {
+                top: calc(100% - 7px);
+                inset-inline-start: 50%;
+                transform: translateX(pp-dir(-50%)) scaleX(.75) rotate(pp-dir(45deg));
+            }
+        }
+    }
+
+    .pp-testimonial-skin-2 {
+
+        .pp-testimonial-content {
+
+            &::after {
+                bottom: calc(100% - 7px);
+                inset-inline-start: 50%;
+                transform: translateX(pp-dir(-50%)) scaleX(.75) rotate(pp-dir(-135deg));
+            }
+        }
+    }
+
+    .pp-testimonial-skin-3 {
+
+        .pp-testimonial-content {
+
+            &::after {
+                top: 50%;
+                inset-inline-start: -7px;
+                transform: translateY(-50%) scaleY(.75) rotate(pp-dir(135deg));
+            }
+        }
+    }
+
+    .pp-testimonial-skin-4 {
+
+        .pp-testimonial-content {
+
+            &::after {
+                top: 50%;
+                inset-inline-end: -7px;
+                transform: translateY(-50%) scaleY(.75) rotate(pp-dir(315deg));
+            }
+        }
+    }
+
+    &.pp-testimonials-h-align-left {
+
+        .pp-testimonial-skin-1,
+        .pp-testimonial-skin-2 {
+
+            .pp-testimonial-content {
+
+                &::after {
+                    inset-inline-start: 25px;
+                }
+            }
+        }
+    }
+
+    &.pp-testimonials-h-align-right {
+
+        .pp-testimonial-skin-1 {
+
+            .pp-testimonial-content {
+
+                &::after {
+                    inset-inline-start: auto;
+                    inset-inline-end: 25px;
+                    transform: translateX(pp-dir(50%)) scaleX(.75) rotate(pp-dir(45deg));
+                }
+            }
+        }
+
+        .pp-testimonial-skin-2 {
+
+            .pp-testimonial-content {
+
+                &::after {
+                    inset-inline-start: auto;
+                    inset-inline-end: 25px;
+                    transform: translateX(pp-dir(50%)) scaleX(.75) rotate(pp-dir(-135deg));
+                }
+            }
+        }
+    }
+
+    &.pp-testimonials-v-align-top {
+
+        .pp-testimonial-skin-3,
+        .pp-testimonial-skin-4 {
+
+            .pp-testimonial-content::after {
+                top: 30px;
+            }
+        }
+    }
+
+    &.pp-testimonials-v-align-bottom {
+
+        .pp-testimonial-skin-3,
+        .pp-testimonial-skin-4 {
+
+            .pp-testimonial-content::after {
+                top: auto;
+                bottom: 18px;
+            }
+        }
+    }
+}
+
+.elementor-star-rating {
+    color: var(--e-rating-icon-color);
+    font-family: eicons, sans-serif;
+    font-size: var(--e-rating-icon-font-size);
+    display: inline-block;
+
+	i {
+		display: inline-block;
+		position: relative;
+		font-style: normal;
+		cursor: default;
+
+		&::before {
+			content: '\e934';
+			display: block;
+			font-size: inherit;
+			font-family: inherit;
+			position: absolute;
+			overflow: hidden;
+			color: var(--e-rating-icon-marked-color);
+			top: 0;
+			inset-inline-start: 0;
+		}
+	}
+
+	.elementor-star-empty::before {
+		content: none
+	}
+
+	.elementor-star-1::before {
+		width: 10%
+	}
+
+	.elementor-star-2::before {
+		width: 20%
+	}
+
+	.elementor-star-3::before {
+		width: 30%
+	}
+
+	.elementor-star-4::before {
+		width: 40%
+	}
+
+	.elementor-star-5::before {
+		width: 50%
+	}
+
+	.elementor-star-6::before {
+		width: 60%
+	}
+
+	.elementor-star-7::before {
+		width: 70%
+	}
+
+	.elementor-star-8::before {
+		width: 80%
+	}
+
+	.elementor-star-9::before {
+		width: 90%
+	}
+}
+
+.elementor--star-style-star_unicode .elementor-star-rating i:not(.elementor-star-empty)::before {
+    content: "\002605";
+}
+
+.pp-testimonials {
+    --e-rating-gap: 0;
+    --e-rating-icon-font-size: 16px;
+    --e-rating-icon-color: #ccd6df;
+    --e-rating-icon-marked-color: #f0ad4e;
+    --e-rating-icon-marked-width: 100%;
+    --e-rating-justify-content: flex-start
+}
+
+.pp-testimonials .e-rating-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    margin-block-end:calc(0px - var(--e-rating-gap));margin-inline-end: calc(0px - var(--e-rating-gap));
+    width: -moz-fit-content;
+    width: fit-content
+}
+
+.pp-testimonials .e-rating-wrapper .e-icon {
+    margin-block-end:var(--e-rating-gap);margin-inline-end: var(--e-rating-gap);
+    position: relative
+}
+
+.pp-testimonials .e-rating-wrapper .e-icon-wrapper.e-icon-marked {
+    --e-rating-icon-color: var(--e-rating-icon-marked-color);
+    height: 100%;
+    inset-inline-start: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: var(--e-rating-icon-marked-width);
+    z-index: 1
+}
+
+.pp-testimonials .e-rating-wrapper .e-icon-wrapper :is(i,svg) {
+    display: flex;
+    flex-shrink: 0
+}
+
+.pp-testimonials .e-rating-wrapper .e-icon-wrapper i {
+    color: var(--e-rating-icon-color);
+    font-size: var(--e-rating-icon-font-size)
+}
+
+.pp-testimonials .e-rating-wrapper .e-icon-wrapper svg {
+    height: var(--e-rating-icon-font-size);
+    width: auto;
+    fill: var(--e-rating-icon-color)
+}
+
+.pp-swiper-slider-dots-outside {
+
+    .pp-swiper-slider .swiper-pagination {
+        position: static;
+    }
+}
+
+.pp-testimonials-wrap {
+
+    // WCAG 1.4.11: the shared #ccc default sits at 1.6:1 on a white page, well under
+    // the 3:1 a control needs to be identifiable. #949494 is the lightest grey that
+    // clears it, so the dots stay light without disappearing. The active dot keeps
+    // its own colour, and a colour set on the Dots control still wins, since Elementor
+    // prints that one with the element class in front, at a higher specificity.
+    .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+        background: #949494;
+    }
+
+    .swiper-pagination-bullet {
+        // WCAG 2.5.8: 8px dots with 4px margins give a 16px target. The overlay
+        // raises the hit area to 24px without touching the painted dot or the
+        // spacing the author configured.
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            inset-inline-start: 50%;
+            transform: translate(pp-dir(-50%), -50%);
+            min-width: 24px;
+            min-height: 24px;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

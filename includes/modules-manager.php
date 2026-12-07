@@ -51,6 +51,7 @@ class Modules_Manager {
 			'scroll-image',
 			'slide-menu',
 			'team-member',
+			'testimonials',
 			'twitter',
 			'query-control',
 			'display-conditions',

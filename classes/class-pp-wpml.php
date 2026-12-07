@@ -1034,6 +1034,11 @@ class PP_Elements_WPML {
 			'fields'     => [],
 			'integration-class' => 'WPML_PP_Team_Member_Carousel'
 		];
+		$widgets['pp-testimonials']         = [
+			'conditions'        => [ 'widgetType' => 'pp-testimonials' ],
+			'fields'            => [],
+			'integration-class' => 'WPML_PP_Testimonials',
+		];
 		$widgets['pp-twitter-buttons']      = [
 			'conditions' => [ 'widgetType' => 'pp-twitter-buttons' ],
 			'fields'     => [
@@ -1248,6 +1253,7 @@ class PP_Elements_WPML {
 		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-pricing-table.php';
 		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-team-member.php';
 		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-team-member-carousel.php';
+		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-testimonials.php';
 		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-progress-bar.php';
 		require_once POWERPACK_ELEMENTS_LITE_PATH . 'classes/wpml/class-wpml-pp-interactive-circle.php';
 	}
