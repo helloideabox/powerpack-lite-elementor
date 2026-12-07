@@ -139,7 +139,10 @@
 					spaceBetween:               this.getSpaceBetween(),
 					loop:                       this.isOn( sliderSettings.loop ),
 					centeredSlides:             this.isOn( sliderSettings.centered_slides ),
-					speed:                      sliderSettings.speed,
+					// Elementor saves an edited slider as the string "450". Swiper appends "ms"
+					// only to numbers, so the transition never ran, transitionEnd never fired,
+					// and off-screen slides stayed inert (unhoverable) after coming into view.
+					speed:                      isNaN( parseInt( sliderSettings.speed, 10 ) ) ? 400 : parseInt( sliderSettings.speed, 10 ),
 					autoHeight:                 sliderSettings.auto_height,
 					effect:                     this.getEffect(),
 					watchSlidesVisibility:      true,
