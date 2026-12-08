@@ -29,6 +29,7 @@ class Module extends Module_Base {
 
 		$this->add_component( 'posts', new Types\Posts() );
 		$this->add_component( 'terms', new Types\Terms() );
+		$this->add_component( 'terms-slug', new Types\Terms_Slug() );
 		$this->add_component( 'authors', new Types\Authors() );
 		$this->add_component( 'users', new Types\Users() );
 		$this->add_component( 'templates', new Types\Templates() );

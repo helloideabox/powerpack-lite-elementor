@@ -1039,6 +1039,61 @@ class PP_Elements_WPML {
 			'fields'            => [],
 			'integration-class' => 'WPML_PP_Testimonials',
 		];
+		$widgets['pp-woo-products']         = [
+			'conditions' => [ 'widgetType' => 'pp-woo-products' ],
+			'fields'     => [
+				[
+					'field'       => 'sale_badge_custom_text',
+					'type'        => esc_html__( 'Woo Products - Sale Badge Custom Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'featured_badge_custom_text',
+					'type'        => esc_html__( 'Woo Products - Featured Badge Custom Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'no_products_message',
+					'type'        => esc_html__( 'Woo Products - No Products Message', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'AREA',
+				],
+				[
+					'field'       => 'add_to_cart_simple_text',
+					'type'        => esc_html__( 'Woo Products - Add to Cart Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'add_to_cart_variable_text',
+					'type'        => esc_html__( 'Woo Products - Select Options Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'add_to_cart_group_text',
+					'type'        => esc_html__( 'Woo Products - View Products Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'add_to_cart_read_more_text',
+					'type'        => esc_html__( 'Woo Products - Read More Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'out_of_stock_text',
+					'type'        => esc_html__( 'Woo Products - Out of Stock Text', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'pagination_prev_label',
+					'type'        => esc_html__( 'Woo Products - Pagination Previous Label', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'pagination_next_label',
+					'type'        => esc_html__( 'Woo Products - Pagination Next Label', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+			],
+		];
 		$widgets['pp-twitter-buttons']      = [
 			'conditions' => [ 'widgetType' => 'pp-twitter-buttons' ],
 			'fields'     => [

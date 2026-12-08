@@ -53,6 +53,7 @@ class Modules_Manager {
 			'team-member',
 			'testimonials',
 			'twitter',
+			'woocommerce',
 			'query-control',
 			'display-conditions',
 		];

@@ -1,4 +1,4 @@
-== 3.2.3 ==
+== 3.3.0 ==
 Release date: TBD
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache
 
@@ -6,7 +6,8 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * New: Site Builder - A new Single template can be set to show on several post types at once, and picking all pages shows a warning, since pages designed with Elementor would also be placed inside the template
 * New: Site Builder - Preview options in the Elementor editor for the new templates: the post, archive or search term the template is previewed with
 * New: Site Builder - As with headers and footers, the Site Builder screen says when an Elementor Pro Theme Builder template already covers the same pages as a new template, and PowerPack's template steps aside there
-* New: Testimonials widget - Show testimonials in a carousel or grid, with four skins, star ratings, quotes, author photos and links. The Slideshow layout with thumbnail navigation, the Masonry layout and Skins 5 to 8 remain in PowerPack Pro
+* New: Testimonials widget - Show testimonials in a carousel or grid, with four skins, star ratings, quotes, author photos and links. The Slideshow layout with thumbnail navigation, the Masonry layout and Skins 5 to 8 available in PowerPack Pro
+* New: Woo - Products widget - Show WooCommerce products in a grid, by category, tag or hand-picked selection, with sale badges and pagination. The Carousel layout, more skins, Quick View and related, upsell and cross-sell products available in PowerPack Pro
 * Enhancement: Posts - Post images now load a size that suits each screen instead of the full-size file on every device
 * Enhancement: Posts - Fewer database queries: post terms are read from the cache instead of being looked up separately for every post
 * Enhancement: Content Ticker - Added a responsive Layout option to show the ticker inline or stacked on each device

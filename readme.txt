@@ -94,6 +94,7 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 43. [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display your events in a month calendar. Add each event with its own time, speaker, location, image and description, and show the details in a popup on click.
 44. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create urgency for a sale, launch or event with a timer that counts down to a fixed date. When it ends, hide it, show a message or redirect visitors.
 45. [**Testimonials**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show customer reviews in a carousel or grid, with star ratings, quotes, photos and four skins to choose from.
+46. [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show WooCommerce products in a grid: all products, products from chosen categories and tags, or a hand-picked selection, with sale and featured badges and pagination.
 
 ## CREATIVE EXTENSIONS - FREE
 
@@ -166,7 +167,7 @@ Templates can be renamed, duplicated, switched on and off, and moved to the tras
 ### WOOCOMMERCE WIDGETS - PRO
 **Get special WooCommerce widgets for Elementor with premium version of PowerPack**
 
-1. [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Multiple layout and styling options to create WooCommerce Product Grid and Carousel layouts for your e-commerce websites 
+1. [**Woo Products Carousel & Skins**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Add a product carousel, four more skins with Add to Cart, Quick View and Wishlist buttons over the image, Related, Upsell, Cross-Sell and Recently Viewed products, AJAX pagination, and Top Rated and Best Selling badges
 2. [**Woo Categories**](https://powerpackelements.com/woocommerce-elementor-widgets/categories-widget/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Display a grid or carousel for WooCommerce Product Categories
 3. [**Add to Cart Button**](https://powerpackelements.com/woocommerce-elementor-widgets/add-to-cart-button/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Easily add a special "add to cart" button for any product on any page with extensive styling options. 
 4. [**Woo Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/cart-widget/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - Customize WooCommerce Cart page with the free version of Elementor. Style almost every aspect of the product table, buttons, input fields, etc. [Checkout the video](https://www.youtube.com/watch?v=bMZd3aC4b9E)
@@ -286,24 +287,55 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 3.3.0 - TBD =
+*	New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
+*	New: Site Builder - A new Single template can be set to show on several post types at once, and picking all pages shows a warning, since pages designed with Elementor would also be placed inside the template
+*	New: Site Builder - Preview options in the Elementor editor for the new templates: the post, archive or search term the template is previewed with
+*	New: Site Builder - As with headers and footers, the Site Builder screen says when an Elementor Pro Theme Builder template already covers the same pages as a new template, and PowerPack's template steps aside there
+*	New: Testimonials widget - Show testimonials in a carousel or grid, with four skins, star ratings, quotes, author photos and links. The Slideshow layout with thumbnail navigation, the Masonry layout and Skins 5 to 8 available in PowerPack Pro
+*	New: Woo - Products widget - Show WooCommerce products in a grid, by category, tag or hand-picked selection, with sale badges and pagination. The Carousel layout, more skins, Quick View and related, upsell and cross-sell products available in PowerPack Pro
+*	Enhancement: Posts - Post images now load a size that suits each screen instead of the full-size file on every device
+*	Enhancement: Posts - Fewer database queries: post terms are read from the cache instead of being looked up separately for every post
+*	Enhancement: Content Ticker - Added a responsive Layout option to show the ticker inline or stacked on each device
+*	Enhancement: Instagram Feed - Reels and videos are now marked with a play icon that can be styled or hidden, and with Lightbox on they open on Instagram instead of showing a still image
+*	Enhancement: Instagram Feed - Added a Media Type option to show all posts, photos only, reels and videos only, or reels only
+*	Enhancement: Instagram Feed - Added a responsive Image Aspect Ratio option for the Grid and Carousel layouts, which crops every image to the same shape. It replaces Square Images; feeds that use Square Images stay square
+*	Fix: Advanced Accordion, Content Reveal, Posts - Saved templates and posts built with Elementor 4 elements showed without their styles. They are now styled on the page, and in the editor as soon as a template is picked
+*	Fix: Advanced Accordion - With WPML, a Saved Section, Saved Widget or Saved Page Template was shown in the original language on translated pages
+*	Fix: Advanced Accordion - Items Gap was also added below the last item, leaving extra space under the widget
+*	Fix: Advanced Accordion - A tab set to Active as Default showed its Normal title and toggle icon colors until the page finished loading
+*	Fix: Advanced Accordion - With both toggle icons cleared, an empty toggle icon box was still shown
+*	Fix: Content Ticker - The Arrows Hover Color and Post Meta Hover Color options had no effect on SVG icons
+*	Fix: Content Ticker - Post Meta Items Spacing set in em, rem or a custom unit was applied as px
+*	Fix: Content Ticker - With Elementor's element cache active, the ticker kept showing the posts from when it was first cached instead of the latest ones
+*	Fix: Content Ticker - The header Alignment and Icon Position options are now labelled Start, End, Before and After, matching where they appear on RTL sites
+*	Fix: Instagram Feed - Reels and videos that Instagram sends without a cover image no longer show as a broken image
+*	Fix: Instagram Feed - In the Grid layout, posts of different heights no longer leave holes or push posts into the wrong column; every row now lines up
+*	Fix: Posts - The Read More button disappeared unless it was placed last in the Order section
+*	Fix: Posts - With more than one Posts widget on a page, clicking a page number in one widget also reloaded the posts in the others
+*	Fix: Site Builder - Headers and footers built with Elementor 4 elements showed without their styles
+*	Security Fix: Posts, Content Ticker - Improved code security
+*	Development: Posts - Skin_Base::get_masonry_classes() is deprecated, as the widget no longer uses it
+*	Development: Added PP_Helper::kses_image() to escape image markup without stripping the srcset, sizes and decoding attributes that wp_kses_post() removes. It honours Elementor's elementor/extended_allowed_html_tags/image filter
+
 = 3.2.2 - November 26, 2026 =
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Team Member Image Width fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.
 
-* Security Fix: Content Reveal - Improved code security in the button text and template selection
-* Security Fix: Countdown Timer - The timer no longer reads options or the expiry message from markup that could be forged in post content
-* Security Fix: Buttons, Hotspots, Pricing Table - Tooltip content is now looked up by element ID only, so a forged tooltip attribute can no longer inject HTML
-* Security Fix: Posts, Instagram Feed, Content Ticker, Info Box Carousel, Logo Carousel, Team Member Carousel - Carousel arrows and pagination no longer build selectors from an unvalidated element ID
-* Fix: Content Reveal - In Lines mode, the collapsed height now matches the number of visible lines for headings, lists and images as well as paragraphs, and is recalculated when the screen size changes or fonts and images finish loading
-* Fix: Content Reveal - When the content fits within the visible amount, the button and separator are hidden and the content no longer leaves empty space below it
-* Fix: Content Reveal - Shortcodes in the content were not rendered, and dynamic tags could show values cached from an earlier page
-* Fix: Content Reveal - In a Loop Grid, every item shared the same content ID, so the button could point screen readers at the wrong item
-* Fix: Content Reveal - Button Spacing set in em, rem or % was applied as px
-* Fix: Content Reveal - The button icon spacing was on the wrong side on RTL sites
-* Fix: Content Reveal - The Icon Position and Icon Spacing options were shown even when no icon was selected, and the Visible Lines options were shown with Content Type set to Template
-* Fix: Content Reveal - With WPML, a template whose translation was not published could still be displayed
-* Fix: Content Reveal - Changing Transition Speed or Scroll to Top in the editor now takes effect without reloading the preview
-* Fix: Settings - On a new install, the Elements screen showed every widget as switched off even though they were available in the editor, and the first save turned off every widget not switched back on
-* Fix: Team Member - With Image Width set in % (or another relative unit), the photo was pushed to the left edge of the card instead of following the widget's alignment
+*	Security Fix: Content Reveal - Improved code security in the button text and template selection
+*	Security Fix: Countdown Timer - The timer no longer reads options or the expiry message from markup that could be forged in post content
+*	Security Fix: Buttons, Hotspots, Pricing Table - Tooltip content is now looked up by element ID only, so a forged tooltip attribute can no longer inject HTML
+*	Security Fix: Posts, Instagram Feed, Content Ticker, Info Box Carousel, Logo Carousel, Team Member Carousel - Carousel arrows and pagination no longer build selectors from an unvalidated element ID
+*	Fix: Content Reveal - In Lines mode, the collapsed height now matches the number of visible lines for headings, lists and images as well as paragraphs, and is recalculated when the screen size changes or fonts and images finish loading
+*	Fix: Content Reveal - When the content fits within the visible amount, the button and separator are hidden and the content no longer leaves empty space below it
+*	Fix: Content Reveal - Shortcodes in the content were not rendered, and dynamic tags could show values cached from an earlier page
+*	Fix: Content Reveal - In a Loop Grid, every item shared the same content ID, so the button could point screen readers at the wrong item
+*	Fix: Content Reveal - Button Spacing set in em, rem or % was applied as px
+*	Fix: Content Reveal - The button icon spacing was on the wrong side on RTL sites
+*	Fix: Content Reveal - The Icon Position and Icon Spacing options were shown even when no icon was selected, and the Visible Lines options were shown with Content Type set to Template
+*	Fix: Content Reveal - With WPML, a template whose translation was not published could still be displayed
+*	Fix: Content Reveal - Changing Transition Speed or Scroll to Top in the editor now takes effect without reloading the preview
+*	Fix: Settings - On a new install, the Elements screen showed every widget as switched off even though they were available in the editor, and the first save turned off every widget not switched back on
+*	Fix: Team Member - With Image Width set in % (or another relative unit), the photo was pushed to the left edge of the card instead of following the widget's alignment
 
 = 3.2.1 - November 16, 2026 =
 Important: On RTL sites, after updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache. The Price Menu Background Color fix below only takes effect on existing pages once their CSS is regenerated or the page is saved again.

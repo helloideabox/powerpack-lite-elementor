@@ -744,10 +744,10 @@ class PP_Config {
 					'Woo_Products'       => [
 						'name'     => 'pp-woo-products',
 						'title'    => esc_html__( 'Woo - Products', 'powerpack-lite-for-elementor' ),
-						'keywords' => [ 'powerpack', 'woocommerce' ],
+						'keywords' => [ 'powerpack', 'woocommerce', 'products', 'shop', 'product grid' ],
 						'icon'     => 'ppicon-woo-products power-pack-admin-icon',
 						'demo'     => 'https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/',
-						'is_pro'   => true,
+						'docs'     => 'https://powerpackelements.com/doc-category/woo-products/',
 					],
 					'Woo_My_Account'     => [
 						'name'     => 'pp-woo-my-account',

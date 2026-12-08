@@ -464,6 +464,22 @@ final class PP_Settings_REST_Controller {
 				continue;
 			}
 
+			/*
+			 * Free widgets first, then the paid ones, each keeping its catalogue
+			 * order. Done here rather than by ordering PP_Config, so a widget
+			 * moved from Pro to Lite lands with the free ones wherever its entry
+			 * sits. A partition rather than usort(), which is not stable before
+			 * PHP 8.
+			 */
+			$items = array_merge(
+				array_values( array_filter( $items, function ( $item ) {
+					return ! $item['isPro'];
+				} ) ),
+				array_values( array_filter( $items, function ( $item ) {
+					return $item['isPro'];
+				} ) )
+			);
+
 			$categories[] = [
 				'name'      => self::plain_text( $groups[ $category_name ]['title'] ),
 				'shortName' => self::plain_text( $groups[ $category_name ]['short'] ),
