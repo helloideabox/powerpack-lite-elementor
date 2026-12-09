@@ -86,6 +86,22 @@ class PowerpackLitePlugin {
 			return;
 		}
 
+		static $class_map = [
+			'PowerpackElementsLite\\Extensions\\Contracts\\Atomic_Extension_Interface'        => 'extensions/_shared/contracts/interface-atomic-extension.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Atomic_Bridge'                       => 'extensions/_shared/atomic/class-atomic-bridge.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Controls\\PP_Atomic_Color_Control'   => 'extensions/_shared/atomic/controls/class-pp-atomic-color-control.php',
+			'PowerpackElementsLite\\Extensions\\Atomic\\Controls\\PP_Atomic_UI_Control'      => 'extensions/_shared/atomic/controls/class-pp-atomic-ui-control.php',
+			'PowerpackElementsLite\\Extensions\\Display_Conditions\\Key_Value_Array_Prop_Type' => 'extensions/display-conditions/class-key-value-array-prop-type.php',
+		];
+
+		if ( isset( $class_map[ $class ] ) ) {
+			$mapped = POWERPACK_ELEMENTS_LITE_PATH . $class_map[ $class ];
+			if ( is_readable( $mapped ) ) {
+				include $mapped;
+				return;
+			}
+		}
+
 		$filename = strtolower(
 			preg_replace(
 				[ '/^' . __NAMESPACE__ . '\\\/', '/([a-z])([A-Z])/', '/_/', '/\\\/' ],
@@ -432,6 +448,27 @@ class PowerpackLitePlugin {
 			true
 		);
 
+		wp_register_script(
+			'pp-forminator-forms',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-forminator-forms' . $suffix . '.js',
+			array(
+				'jquery',
+			),
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'pp-forminator-forms',
+			'ppForminatorFormsScript',
+			[
+				'form_has_errors' => esc_html__( 'The form has errors. Please review the highlighted fields.', 'powerpack-lite-for-elementor' ),
+				'submitting'      => esc_html__( 'Submitting form, please wait.', 'powerpack-lite-for-elementor' ),
+				/* translators: 1: current page number, 2: total number of pages */
+				'page_status'     => esc_html__( 'Step %1$s of %2$s', 'powerpack-lite-for-elementor' ),
+			]
+		);
+
 		// Event Calendar widget. FullCalendar 6 injects its own CSS from the
 		// bundle, so it is registered as a script only.
 		wp_register_script(
@@ -656,12 +693,23 @@ class PowerpackLitePlugin {
 		);
 
 		wp_register_script(
+			'pp-atomic-bridge',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-atomic-bridge' . $suffix . '.js',
+			array(
+				'jquery',
+			),
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_register_script(
 			'pp-animated-gradient-bg',
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-gradient-bg-animation' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
-			'1.0.0',
+			POWERPACK_ELEMENTS_LITE_VER,
 			true
 		);
 
@@ -670,6 +718,7 @@ class PowerpackLitePlugin {
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'pp-custom-cursor' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
@@ -680,6 +729,7 @@ class PowerpackLitePlugin {
 			POWERPACK_ELEMENTS_LITE_URL . $path . 'frontend-wrapper-link' . $suffix . '.js',
 			array(
 				'jquery',
+				'pp-atomic-bridge',
 			),
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
@@ -870,6 +920,20 @@ class PowerpackLitePlugin {
 			'powerpack-elements', // This is the name of your addon's category and will be used to group your widgets/elements in the Edit sidebar pane!
 			array(
 				'title' => __( 'PowerPack Elements', 'powerpack-lite-for-elementor' ), // The title of your modules category - keep it simple and short!
+				'icon'  => 'font',
+			),
+			1
+		);
+
+		/*
+		 * Widgets that show the current post, archive or site, such as Post
+		 * Title. Grouped so they are found together when building a Site
+		 * Builder template, though they work on any page.
+		 */
+		$manager->add_category(
+			'powerpack-theme-elements',
+			array(
+				'title' => __( 'PowerPack - Site Builder', 'powerpack-lite-for-elementor' ),
 				'icon'  => 'font',
 			),
 			1

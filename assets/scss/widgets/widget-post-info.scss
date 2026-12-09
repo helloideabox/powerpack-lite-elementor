@@ -1,0 +1,64 @@
+@use "../mixins/a11y" as *;
+
+// Post Info: a list of facts about the post, side by side or one per line.
+.pp-post-info {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&--inline {
+		flex-wrap: wrap;
+		align-items: center;
+		row-gap: 4px;
+
+		.pp-post-info-item:not(:last-child) {
+			padding-inline-end: 8px;
+			margin-inline-end: 8px;
+		}
+	}
+
+	&--stacked {
+		flex-direction: column;
+		align-items: flex-start;
+
+		.pp-post-info-item:not(:last-child) {
+			padding-bottom: 4px;
+			margin-bottom: 4px;
+		}
+	}
+}
+
+.pp-post-info-item {
+	display: inline-flex;
+	align-items: center;
+	column-gap: 6px;
+	margin: 0;
+
+	// A divider takes its style and width from the widget; none until then.
+	border: 0 solid transparent;
+
+	a {
+		color: inherit;
+
+		@include pp-focus-ring;
+	}
+}
+
+.pp-post-info-icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	line-height: 1;
+
+	svg {
+		width: 1em;
+		height: 1em;
+	}
+}
+
+.pp-post-info-avatar {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	object-fit: cover;
+}

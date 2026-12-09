@@ -109,6 +109,48 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	}
 
 	/**
+	 * The template's elements for the editor, rendered against what it
+	 * previews with.
+	 *
+	 * Around the whole document, not each widget, so every widget sees the
+	 * preview: Elementor fires no hook around a widget the editor renders,
+	 * and third-party widgets reading the current query need it too. The
+	 * store templates switch their own way, so this does nothing for them.
+	 *
+	 * @since x.x.x
+	 * @param array|null $data              Elements data.
+	 * @param bool       $with_html_content Whether to render each element's HTML.
+	 * @return array
+	 */
+	public function get_elements_raw_data( $data = null, $with_html_content = false ) {
+		PP_Site_Builder_Content_Preview::switch_for( $this );
+
+		$raw = parent::get_elements_raw_data( $data, $with_html_content );
+
+		PP_Site_Builder_Content_Preview::restore_query();
+
+		return $raw;
+	}
+
+	/**
+	 * One element, as the editor re-renders it after a change, rendered
+	 * against what the template previews with.
+	 *
+	 * @since x.x.x
+	 * @param array $data Element data.
+	 * @return string
+	 */
+	public function render_element( $data ) {
+		PP_Site_Builder_Content_Preview::switch_for( $this );
+
+		$html = parent::render_element( $data );
+
+		PP_Site_Builder_Content_Preview::restore_query();
+
+		return $html;
+	}
+
+	/**
 	 * Page layout, and what the editor previews the template with.
 	 *
 	 * Registered ahead of the document's own settings so they open first.

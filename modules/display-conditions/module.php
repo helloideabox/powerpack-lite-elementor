@@ -670,7 +670,14 @@ class Module extends Module_Base {
 			return $is_dynamic_content;
 		}
 
-		return 'yes' === $raw_data['settings']['pp_display_conditions_enable'];
+		$enabled = $raw_data['settings']['pp_display_conditions_enable'];
+
+		// Atomic elements store the switch as a typed prop: { "$$type": "boolean", "value": true }.
+		if ( is_array( $enabled ) && array_key_exists( 'value', $enabled ) ) {
+			$enabled = $enabled['value'];
+		}
+
+		return 'yes' === $enabled || true === $enabled;
 	}
 
 	/**

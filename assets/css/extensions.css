@@ -8,6 +8,16 @@
   position: absolute;
   inset-inline-start: 0;
   top: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pp-bg-effects {
+  isolation: isolate;
+}
+.pp-bg-effects > .pp-background-wrapper {
+  z-index: -1;
 }
 
 .pp-cursor-pointer {
@@ -15,9 +25,15 @@
   opacity: 0;
   visibility: hidden;
   z-index: 99;
+  pointer-events: none;
 }
 
-.pp-cursor-active .pp-cursor-pointer {
+@media (hover: none) and (pointer: coarse) {
+  .pp-cursor-pointer {
+    display: none !important;
+  }
+}
+.pp-cursor-active .pp-cursor-pointer, .pp-cursor-active.pp-cursor-pointer {
   opacity: 1;
   visibility: visible;
 }
@@ -32,6 +48,7 @@
   cursor: pointer;
 }
 
+.pp-animated-gradient-bg-yes,
 .elementor-section.pp-animated-gradient-bg-yes,
 .elementor-element.pp-animated-gradient-bg-yes,
 .elementor-section.pp-animated-gradient-bg-yes .pp-animated-gradient-bg,

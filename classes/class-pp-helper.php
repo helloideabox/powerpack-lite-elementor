@@ -435,6 +435,34 @@ class PP_Helper {
 	}
 
 	/**
+	 * Check if Elementor edit mode is active.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param int $post_id Optional. Post ID. Default is 'null', the current post ID.
+	 *
+	 * @return bool Whether the edit mode is active.
+	 */
+	public static function is_edit_mode( $post_id = null ) {
+		return (bool) self::elementor()->editor->is_edit_mode( $post_id );
+	}
+
+	/**
+	 * Check if Elementor preview mode (the editor's iframe) is active.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param int $post_id Optional. Post ID. Default is 0, the current post ID.
+	 *
+	 * @return bool Whether the preview mode is active.
+	 */
+	public static function is_preview_mode( $post_id = 0 ) {
+		return (bool) self::elementor()->preview->is_preview_mode( $post_id );
+	}
+
+	/**
 	 * Check if script debug is enabled.
 	 *
 	 * @since 2.1.0
@@ -534,6 +562,37 @@ class PP_Helper {
 			if ( ! empty( $wpf_forms ) && ! is_wp_error( $wpf_forms ) ) {
 				foreach ( $wpf_forms as $form ) {
 					$contact_forms[ $form->ID ] = $form->post_title;
+				}
+			}
+		}
+
+		// Forminator Forms
+		if ( 'Forminator_Forms' == $plugin && ( class_exists( 'Forminator_API' ) || class_exists( 'Forminator' ) || defined( 'FORMINATOR_VERSION' ) ) ) {
+			if ( class_exists( 'Forminator_API' ) ) {
+				$forminator_forms = \Forminator_API::get_forms( null, 1, 999, 'publish' );
+				if ( ! empty( $forminator_forms ) && ! is_wp_error( $forminator_forms ) ) {
+					foreach ( $forminator_forms as $form ) {
+						$form_name = ! empty( $form->name ) ? $form->name : '';
+						if ( isset( $form->settings['formName'] ) && ! empty( $form->settings['formName'] ) ) {
+							$form_name = $form->settings['formName'];
+						}
+						/* translators: %d: Forminator form ID. */
+						$contact_forms[ $form->id ] = ! empty( $form_name ) ? $form_name : sprintf( esc_html__( 'Form #%d', 'powerpack-lite-for-elementor' ), $form->id );
+					}
+				}
+			}
+
+			if ( empty( $contact_forms ) && function_exists( 'get_posts' ) ) {
+				$forms_query = get_posts( [
+					'post_type'      => 'forminator_forms',
+					'posts_per_page' => -1,
+					'post_status'    => 'publish',
+				] );
+				if ( ! empty( $forms_query ) && ! is_wp_error( $forms_query ) ) {
+					foreach ( $forms_query as $form ) {
+						/* translators: %d: Forminator form ID. */
+						$contact_forms[ $form->ID ] = ! empty( $form->post_title ) ? $form->post_title : sprintf( esc_html__( 'Form #%d', 'powerpack-lite-for-elementor' ), $form->ID );
+					}
 				}
 			}
 		}

@@ -242,6 +242,7 @@ module.exports = function( grunt ) {
 					'!tests/**',
 					'!assets/*.scss',
 					'!assets/**/*.map',
+					'!assets/icons/**',
 					'!*~'
                 ],
                 dest: buildPath

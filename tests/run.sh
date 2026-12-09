@@ -47,6 +47,7 @@ WP_ROOT="${PP_WP_ROOT:-$(cd ../../../.. && pwd)}"
 echo
 echo "Integration (boots WordPress at $WP_ROOT)"
 ( cd "$WP_ROOT" && run "site builder content" "$TESTS/integration-site-builder-content.php" ) || failed=1
+( cd "$WP_ROOT" && run "site builder widgets" "$TESTS/integration-theme-widgets.php" ) || failed=1
 
 echo
 if [ "$failed" -eq 0 ]; then

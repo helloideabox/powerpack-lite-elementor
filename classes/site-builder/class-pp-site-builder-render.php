@@ -83,28 +83,30 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Find the template for this request, if it is a kind of page with one.
 	 *
-	 * Not in the Elementor editor's preview of a post: the editor needs the
-	 * post's own content on the page to edit it, and a template around it
-	 * would leave nothing to click on.
+	 * In the Elementor editor's preview of a post, only a Single template with
+	 * a Post Content widget wraps it: that widget is where the post's own
+	 * content goes to be edited. Any other template would leave nothing to
+	 * click on, so the post is edited on its own there.
 	 *
 	 * @since x.x.x
 	 * @return void
 	 */
 	public static function resolve() {
-		if ( is_admin() || is_feed() || is_embed() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+		if ( is_admin() || is_feed() || is_embed() ) {
 			return;
 		}
 
-		$type = self::request_type();
+		$preview = PP_Helper::is_preview_mode();
+		$type    = self::request_type();
 
-		if ( ! $type ) {
+		if ( ! $type || ( $preview && 'single' !== $type ) ) {
 			return;
 		}
 
 		$template = PP_Site_Builder::get_template_for( $type );
 		$content  = PP_Site_Builder::get_content_id( $template );
 
-		if ( ! $content ) {
+		if ( ! $content || ( $preview && ! self::wraps_preview( $content ) ) ) {
 			return;
 		}
 
@@ -115,6 +117,41 @@ final class PP_Site_Builder_Render {
 		add_action( 'wp_enqueue_scripts', __CLASS__ . '::enqueue_styles' );
 		add_filter( 'body_class', __CLASS__ . '::body_class' );
 		add_filter( 'template_include', __CLASS__ . '::template_include', 999 );
+	}
+
+	/**
+	 * Whether a Single template wraps the post the editor previews: the post
+	 * is the one being viewed, and the template has a Post Content widget to
+	 * put it in.
+	 *
+	 * @since x.x.x
+	 * @param int $template Template content ID.
+	 * @return bool
+	 */
+	private static function wraps_preview( $template ) {
+		$elementor = \Elementor\Plugin::$instance;
+
+		// Not the preview's own post ID: Elementor sets that later, on template_redirect.
+		if ( ! PP_Helper::is_preview_mode( (int) get_queried_object_id() ) ) {
+			return false;
+		}
+
+		$document = $elementor->documents->get( $template );
+		$widget   = PP_Helper::get_widget_name( 'Post_Content' );
+		$found    = false;
+
+		// Switched off on the Elements screen, it would print nothing to edit.
+		if ( $document && $elementor->widgets_manager->get_widget_types( $widget ) ) {
+			$elementor->db->iterate_data( $document->get_elements_data(), function ( $element ) use ( $widget, &$found ) {
+				if ( isset( $element['widgetType'] ) && $widget === $element['widgetType'] ) {
+					$found = true;
+				}
+
+				return $element;
+			} );
+		}
+
+		return $found;
 	}
 
 	/**

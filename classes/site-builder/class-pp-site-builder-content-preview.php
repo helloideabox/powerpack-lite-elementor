@@ -66,18 +66,25 @@ final class PP_Site_Builder_Content_Preview {
 
 		add_action( 'elementor/frontend/widget/before_render', __CLASS__ . '::switch_query' );
 		add_action( 'elementor/frontend/widget/after_render', __CLASS__ . '::restore_query' );
+
+		// Also fire when the editor re-renders one widget, which skips the hooks above.
+		add_action( 'powerpack_theme_widget_before_render', __CLASS__ . '::switch_query' );
+		add_action( 'powerpack_theme_widget_after_render', __CLASS__ . '::restore_query' );
 	}
 
 	/**
-	 * Whether this request is the editor or its preview.
+	 * Whether the editor is editing this document: the editor itself, or its
+	 * preview of this document.
+	 *
+	 * Not the preview of a post that a Single template wraps: the template
+	 * renders there around the real post, which its widgets must show.
 	 *
 	 * @since x.x.x
+	 * @param \Elementor\Core\Base\Document $document Document being rendered.
 	 * @return bool
 	 */
-	private static function is_editor() {
-		$elementor = \Elementor\Plugin::$instance;
-
-		return $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode();
+	private static function is_editing( $document ) {
+		return PP_Helper::is_edit_mode() || PP_Helper::is_preview_mode( (int) $document->get_main_id() );
 	}
 
 	/**
@@ -359,7 +366,29 @@ final class PP_Site_Builder_Content_Preview {
 				self::$queries[ $id ] = new \WP_Query();
 				self::$queries[ $id ]->set_404();
 			} else {
+				// The editor renders over admin-ajax, where WordPress lists drafts and scheduled posts too.
+				if ( 'single' !== $type ) {
+					$args += [ 'post_status' => 'publish' ];
+				}
+
+				/*
+				 * Nor does it call any query the blog page there. Said before the
+				 * posts are fetched, so the blog page gets its sticky posts first,
+				 * as on the site.
+				 */
+				$blog = function ( $query ) {
+					if ( ! $query->is_archive && ! $query->is_singular && ! $query->is_search ) {
+						$query->is_home = true;
+					}
+				};
+
+				if ( 'archive' === $type ) {
+					add_action( 'pre_get_posts', $blog, PHP_INT_MAX );
+				}
+
 				self::$queries[ $id ] = new \WP_Query( $args );
+
+				remove_action( 'pre_get_posts', $blog, PHP_INT_MAX );
 			}
 		}
 
@@ -373,10 +402,25 @@ final class PP_Site_Builder_Content_Preview {
 	 * @return void
 	 */
 	public static function switch_query() {
-		$document = self::is_editor() ? \Elementor\Plugin::$instance->documents->get_current() : null;
-		$query    = $document ? self::preview_query( $document ) : null;
+		self::switch_for( \Elementor\Plugin::$instance->documents->get_current() );
+	}
 
-		if ( ! $query ) {
+	/**
+	 * Swap in a document's preview query, if it has one and the editor is
+	 * editing it. Pair every call with restore_query().
+	 *
+	 * Left alone when the preview query is already in place: the document
+	 * switches it around its whole render, and rewinding it again for a
+	 * widget inside would restart a loop still running over it.
+	 *
+	 * @since x.x.x
+	 * @param \Elementor\Core\Base\Document|null $document Document being rendered.
+	 * @return void
+	 */
+	public static function switch_for( $document ) {
+		$query = $document && self::is_editing( $document ) ? self::preview_query( $document ) : null;
+
+		if ( ! $query || $GLOBALS['wp_query'] === $query ) {
 			self::$stack[] = null;
 			return;
 		}

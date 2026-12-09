@@ -1,0 +1,25 @@
+@use "../mixins/a11y" as *;
+
+// Featured Image: the base an image needs inside the widget, whatever the theme.
+.pp-featured-image {
+	margin: 0;
+
+	img {
+		display: inline-block;
+		max-width: 100%;
+		height: auto;
+
+		// No gap under the image from the line it sits on.
+		vertical-align: middle;
+		transition-property: opacity, filter;
+
+		@include pp-reduced-motion;
+	}
+
+	a {
+		display: inline-block;
+		max-width: 100%;
+
+		@include pp-focus-ring;
+	}
+}

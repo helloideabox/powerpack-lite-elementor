@@ -388,6 +388,21 @@ class PP_Elements_WPML {
 				],
 			],
 		];
+		$widgets['pp-forminator-forms']     = [
+			'conditions' => [ 'widgetType' => 'pp-forminator-forms' ],
+			'fields'     => [
+				[
+					'field'       => 'form_title_custom',
+					'type'        => esc_html__( 'Forminator Forms - Title', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'LINE',
+				],
+				[
+					'field'       => 'form_description_custom',
+					'type'        => esc_html__( 'Forminator Forms - Description', 'powerpack-lite-for-elementor' ),
+					'editor_type' => 'AREA',
+				],
+			],
+		];
 		$widgets[ 'pp-gravity-forms' ]        = [
 			'conditions' => [ 'widgetType' => 'pp-gravity-forms' ],
 			'fields'     => [

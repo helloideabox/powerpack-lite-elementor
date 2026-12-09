@@ -95,6 +95,8 @@ PowerPack adds a carefully selected set of essential addons for Elementor users 
 44. [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create urgency for a sale, launch or event with a timer that counts down to a fixed date. When it ends, hide it, show a message or redirect visitors.
 45. [**Testimonials**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show customer reviews in a carousel or grid, with star ratings, quotes, photos and four skins to choose from.
 46. [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show WooCommerce products in a grid: all products, products from chosen categories and tags, or a hand-picked selection, with sale and featured badges and pagination.
+47. [**Forminator Forms**](https://powerpackelements.com/elementor-widgets/forminator-forms/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Style Forminator forms through Elementor with numerous customization options.
+48. **Site Builder Widgets** - Post Title, Featured Image, Post Info, Post Content, Archive Title and Archive Description show the current post or archive in Site Builder templates, Elementor Pro templates, Loop Grid items and ordinary pages.
 
 ## CREATIVE EXTENSIONS - FREE
 
@@ -160,6 +162,7 @@ https://www.youtube.com/watch?v=IoSvG1-0f4M&t=1s
 Build templates with Elementor and choose exactly where each one shows from the [Site Builder](https://powerpackelements.com/elementor-widgets/site-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) screen in the PowerPack menu. Display rules let you show a template on the entire site, the front page, blog page, search results or 404 page, or any post type, archive, author or date archive, with exceptions.
 
 - **Header & Footer Builder - FREE** - Create custom headers and footers, with a sticky header option and a Skip to content link for keyboard users. Works with block themes such as Twenty Twenty-Four and Twenty Twenty-Five, and with Astra, GeneratePress, OceanWP, Genesis, Storefront and other themes.
+- **Single, Archive, Search Results & 404 Page Templates - FREE** - Lay out single posts, pages and custom post types, the blog page and archives, the search results page and the 404 page, built with the Site Builder widgets.
 - **[WooCommerce Builder](https://powerpackelements.com/woocommerce-builder/?utm_source=repo-readme&utm_medium=powerpack-lite&utm_campaign=repo-demo-link) - PRO** - Design WooCommerce Single Product and Product Archive (Shop) templates with PowerPack's Woo widgets.
 
 Templates can be renamed, duplicated, switched on and off, and moved to the trash with Undo. Where an Elementor Pro Theme Builder template applies, PowerPack steps aside so a page never gets two headers or footers.
@@ -288,12 +291,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.3.0 - TBD =
+*	Security Fix: Advanced Accordion, Wrapper Link - Improved code security
+*	Security Fix: Custom Cursor - Improved code security in the cursor image, cursor text and CSS selector options
+*	Security Fix: Posts, Content Ticker - Improved code security
 *	New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
 *	New: Site Builder - A new Single template can be set to show on several post types at once, and picking all pages shows a warning, since pages designed with Elementor would also be placed inside the template
 *	New: Site Builder - Preview options in the Elementor editor for the new templates: the post, archive or search term the template is previewed with
 *	New: Site Builder - As with headers and footers, the Site Builder screen says when an Elementor Pro Theme Builder template already covers the same pages as a new template, and PowerPack's template steps aside there
+*	New: Site Builder - Post Title, Featured Image, Post Info, Post Content, Archive Title and Archive Description widgets, to show the current post or archive in Site Builder templates. They also work in Elementor Pro templates, Loop Grid items and ordinary pages
 *	New: Testimonials widget - Show testimonials in a carousel or grid, with four skins, star ratings, quotes, author photos and links. The Slideshow layout with thumbnail navigation, the Masonry layout and Skins 5 to 8 available in PowerPack Pro
 *	New: Woo - Products widget - Show WooCommerce products in a grid, by category, tag or hand-picked selection, with sale badges and pagination. The Carousel layout, more skins, Quick View and related, upsell and cross-sell products available in PowerPack Pro
+*	New: Forminator Forms - A new Form Styler widget to style Forminator forms
+*	New: Custom Cursor, Wrapper Link, Display Conditions - The extensions now work on Elementor v4 elements, with their options in the element's General tab
+*	New: Animated Gradient Background - The extension now works on Elementor v4 Div Block, Flexbox and Grid elements, with its options in the element's Style tab
 *	Enhancement: Posts - Post images now load a size that suits each screen instead of the full-size file on every device
 *	Enhancement: Posts - Fewer database queries: post terms are read from the cache instead of being looked up separately for every post
 *	Enhancement: Content Ticker - Added a responsive Layout option to show the ticker inline or stacked on each device
@@ -305,16 +315,17 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 *	Fix: Advanced Accordion - Items Gap was also added below the last item, leaving extra space under the widget
 *	Fix: Advanced Accordion - A tab set to Active as Default showed its Normal title and toggle icon colors until the page finished loading
 *	Fix: Advanced Accordion - With both toggle icons cleared, an empty toggle icon box was still shown
+*	Fix: Carousels - With a custom Slider Speed, slides that came into view after the first set could not be hovered or clicked (for example, Team Member Carousel did not show the description on hover), and the slide change was not animated
 *	Fix: Content Ticker - The Arrows Hover Color and Post Meta Hover Color options had no effect on SVG icons
 *	Fix: Content Ticker - Post Meta Items Spacing set in em, rem or a custom unit was applied as px
 *	Fix: Content Ticker - With Elementor's element cache active, the ticker kept showing the posts from when it was first cached instead of the latest ones
 *	Fix: Content Ticker - The header Alignment and Icon Position options are now labelled Start, End, Before and After, matching where they appear on RTL sites
+*	Fix: Custom Cursor - The Follow Text cursor no longer shows on touch screens, where there is no mouse pointer for it to follow
 *	Fix: Instagram Feed - Reels and videos that Instagram sends without a cover image no longer show as a broken image
 *	Fix: Instagram Feed - In the Grid layout, posts of different heights no longer leave holes or push posts into the wrong column; every row now lines up
 *	Fix: Posts - The Read More button disappeared unless it was placed last in the Order section
 *	Fix: Posts - With more than one Posts widget on a page, clicking a page number in one widget also reloaded the posts in the others
 *	Fix: Site Builder - Headers and footers built with Elementor 4 elements showed without their styles
-*	Security Fix: Posts, Content Ticker - Improved code security
 *	Development: Posts - Skin_Base::get_masonry_classes() is deprecated, as the widget no longer uses it
 *	Development: Added PP_Helper::kses_image() to escape image markup without stripping the srcset, sizes and decoding attributes that wp_kses_post() removes. It honours Elementor's elementor/extended_allowed_html_tags/image filter
 

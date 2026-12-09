@@ -371,12 +371,44 @@ final class PP_Site_Builder_REST {
 			update_post_meta( $id, '_elementor_version', ELEMENTOR_VERSION );
 		}
 
+		// Headers, footers and the content types are built from the Site Builder elements.
+		if ( $definition && 'woocommerce' !== $definition['group'] ) {
+			self::enable_widgets( 'Theme Elements' );
+		}
+
 		PP_Site_Builder::rebuild_index();
 
 		$response = rest_ensure_response( self::prepare_template( get_post( $id ) ) );
 		$response->set_status( 201 );
 
 		return $response;
+	}
+
+	/**
+	 * Switch on the widgets a template is built from.
+	 *
+	 * A new widget, such as Post Title, is off on any site that saved its
+	 * widget list before it shipped. Nobody turned it off, and a template
+	 * without it has nothing to build with. A site that switched every widget
+	 * off is left alone.
+	 *
+	 * @since x.x.x
+	 * @param string $group Widget group, as PP_Config::get_widget_info() keys them.
+	 * @return void
+	 */
+	private static function enable_widgets( $group ) {
+		$enabled = get_option( 'pp_elementor_modules' );
+		$info    = PP_Config::get_widget_info();
+
+		if ( ! is_array( $enabled ) || empty( $info[ $group ] ) ) {
+			return;
+		}
+
+		$missing = array_diff( wp_list_pluck( $info[ $group ], 'name' ), $enabled );
+
+		if ( $missing ) {
+			update_option( 'pp_elementor_modules', array_values( array_merge( $enabled, $missing ) ) );
+		}
 	}
 
 	/**

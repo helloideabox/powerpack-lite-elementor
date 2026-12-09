@@ -46,11 +46,11 @@ class Extensions_Manager {
 				continue;
 			}
 
-			$extension_filename = str_replace( '_', '-', $extension_id );
+			$extension_slug = str_replace( '_', '-', $extension_id );
+			$modular_file   = POWERPACK_ELEMENTS_LITE_PATH . "extensions/{$extension_slug}/extension.php";
+			$legacy_file    = POWERPACK_ELEMENTS_LITE_PATH . "extensions/{$extension_slug}.php";
 
-			$extension_filename = POWERPACK_ELEMENTS_LITE_PATH . "extensions/{$extension_filename}.php";
-
-			require $extension_filename;
+			require file_exists( $modular_file ) ? $modular_file : $legacy_file;
 
 			$class_name = str_replace( '-', '_', $extension_id );
 

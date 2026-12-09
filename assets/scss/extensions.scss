@@ -8,6 +8,17 @@
     position: absolute;
     inset-inline-start: 0;
     top: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pp-bg-effects {
+	isolation: isolate;
+
+	> .pp-background-wrapper {
+		z-index: -1;
+	}
 }
 
 .pp-cursor-pointer {
@@ -15,11 +26,24 @@
 	opacity: 0;
 	visibility: hidden;
 	z-index: 99;
+
+	// It follows the mouse, so it must never take the hover or a click from what is under it.
+	pointer-events: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+
+	.pp-cursor-pointer {
+		display: none !important;
+	}
 }
 
 .pp-cursor-active {
 
-	.pp-cursor-pointer {
+	// The pointer sits inside the element, or after it when the element cannot hold a <div>
+	// (an atomic Heading, for example); pp-custom-cursor.js then sets the class on it too.
+	.pp-cursor-pointer,
+	&.pp-cursor-pointer {
 		opacity: 1;
 		visibility: visible;
 	}
@@ -35,6 +59,7 @@
 	cursor: pointer;
 }
 
+.pp-animated-gradient-bg-yes,
 .elementor-section.pp-animated-gradient-bg-yes,
 .elementor-element.pp-animated-gradient-bg-yes,
 .elementor-section.pp-animated-gradient-bg-yes .pp-animated-gradient-bg,

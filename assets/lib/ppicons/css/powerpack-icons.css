@@ -1,13 +1,12 @@
 @font-face {
     font-family: "ppicons";
-    src: url("../fonts/ppicons.woff2") format("woff2"),
-        url("../fonts/ppicons.ttf") format("truetype"),
+    src: url("../fonts/ppicons.ttf") format("truetype"),
         url("../fonts/ppicons.woff") format("woff");
     font-weight: normal;
     font-style: normal;
     font-display: block;
 }
-.ppicons, [class^="ppicon-"], [class*=" ppicon-"] {
+.ppicon, [class^="ppicon-"], [class*=" ppicon-"] {
     /* Use !important to prevent extensions from overriding this font. */
     font-family: "ppicons" !important;
     font-style: normal;
@@ -20,375 +19,417 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
-.ppicon-advanced-charts:before {
-    content: "\f03d";
+.ppicon-forminator-forms:before {
+    content: "\f089";
 }
-.ppicon-advanced-menu:before {
-    content: "\f002";
-}
-.ppicon-advanced-accordion:before {
-    content: "\f006";
-}
-.ppicon-album:before {
-    content: "\f032";
-}
-.ppicon-author-list:before {
-    content: "\f01d";
-}
-.ppicon-breadcrumbs:before {
-    content: "\f020";
-}
-.ppicon-business-hours:before {
-    content: "\f001";
-}
-.ppicon-business-reviews:before {
-    content: "\f028";
-}
-.ppicon-calendar:before {
-    content: "\f029";
-}
-.ppicon-card-slider:before {
-    content: "\f01c";
-}
-.ppicon-categories:before {
-    content: "\f027";
-}
-.ppicon-contact-form-7:before {
-    content: "\f062";
-}
-.ppicon-content-reveal:before {
-    content: "\f004";
-}
-.ppicon-content-ticker:before {
-    content: "\f021";
-}
-.ppicon-content-toggle:before {
-    content: "\f015";
-}
-.ppicon-counter:before {
-    content: "\f039";
-}
-.ppicon-countdown:before {
-    content: "\f038";
-}
-.ppicon-coupon:before {
-    content: "\f066";
-}
-.ppicon-coupons:before {
-    content: "\f065";
-}
-.ppicon-device:before {
-    content: "\f037";
-}
-.ppicon-divider:before {
-    content: "\f01a";
-}
-.ppicon-dual-heading:before {
-    content: "\f05c";
-}
-.ppicon-faq:before {
-    content: "\f022";
-}
-.ppicon-flip-box:before {
-    content: "\f03a";
-}
-.ppicon-formidable-forms:before {
-    content: "\f061";
-}
-.ppicon-fluent-forms:before {
-    content: "\f05e";
-}
-.ppicon-gallery-slider:before {
-    content: "\f013";
-}
-.ppicon-gravity-forms:before {
-    content: "\f05f";
-}
-.ppicon-how-to:before {
-    content: "\f01f";
-}
-.ppicon-heading:before {
-    content: "\f05d";
-}
-.ppicon-icon-list:before {
-    content: "\f005";
-}
-.ppicon-image-accordion:before {
-    content: "\f010";
-}
-.ppicon-image-comparison:before {
-    content: "\f011";
-}
-.ppicon-image-gallery:before {
-    content: "\f012";
-}
-.ppicon-image-hotspot:before {
-    content: "\f03c";
-}
-.ppicon-info-box:before {
-    content: "\f018";
-}
-.ppicon-info-box-carousel:before {
-    content: "\f019";
-}
-.ppicon-info-list:before {
-    content: "\f023";
-}
-.ppicon-info-table:before {
-    content: "\f024";
-}
-.ppicon-instagram-feed:before {
-    content: "\f057";
-}
-.ppicon-interactive-circle:before {
-    content: "\f014";
-}
-.ppicon-link-effects:before {
-    content: "\f040";
-}
-.ppicon-login-form:before {
-    content: "\f025";
-}
-.ppicon-logo-carousel:before {
-    content: "\f03f";
-}
-.ppicon-logo-grid:before {
-    content: "\f042";
-}
-.ppicon-magazine-slider:before {
-    content: "\f009";
-}
-.ppicon-map:before {
-    content: "\f03b";
-}
-.ppicon-marquee:before {
-    content: "\f01e";
-}
-.ppicon-multi-buttons:before {
-    content: "\f003";
-}
-.ppicon-ninja-forms:before {
-    content: "\f060";
-}
-.ppicon-offcanvas-content:before {
-    content: "\f00a";
-}
-.ppicon-page-navigation:before {
-    content: "\f02b";
-}
-.ppicon-popup-box:before {
-    content: "\f02a";
-}
-.ppicon-posts-grid:before {
-    content: "\f02e";
-}
-.ppicon-pricing-menu:before {
-    content: "\f031";
-}
-.ppicon-pricing-table:before {
-    content: "\f02c";
-}
-.ppicon-progress-bar:before {
-    content: "\f03e";
-}
-.ppicon-promo-box:before {
-    content: "\f016";
-}
-.ppicon-random-image:before {
-    content: "\f030";
-}
-.ppicon-recipe:before {
-    content: "\f017";
-}
-.ppicon-registration-form:before {
+.ppicon-archive-title:before {
     content: "\f026";
 }
-.ppicon-review-box:before {
-    content: "\f063";
-}
-.ppicon-scroll-image:before {
-    content: "\f034";
-}
-.ppicon-showcase:before {
-    content: "\f036";
-}
-.ppicon-sitemap:before {
-    content: "\f00b";
-}
-.ppicon-slide-menu:before {
-    content: "\f02f";
-}
-.ppicon-table:before {
-    content: "\f00f";
-}
-.ppicon-tabs:before {
-    content: "\f01b";
-}
-.ppicon-team-member:before {
-    content: "\f00c";
-}
-.ppicon-team-member-carousel:before {
-    content: "\f00d";
-}
-.ppicon-testimonial-carousel:before {
-    content: "\f00e";
-}
-.ppicon-tiled-post:before {
-    content: "\f008";
-}
-.ppicon-timeline:before {
-    content: "\f007";
-}
-.ppicon-toc:before {
-    content: "\f02d";
-}
-.ppicon-twitter-tweet:before {
-    content: "\f058";
-}
-.ppicon-twitter-timeline:before {
-    content: "\f059";
-}
-.ppicon-twitter-grid:before {
-    content: "\f05a";
-}
-.ppicon-twitter-buttons:before {
-    content: "\f05b";
-}
-.ppicon-video:before {
-    content: "\f035";
-}
-.ppicon-video-gallery:before {
-    content: "\f033";
+.ppicon-archive-description:before {
+    content: "\f088";
 }
 .ppicon-wpforms:before {
-    content: "\f064";
+    content: "\f000";
+}
+.ppicon-woo-single-product:before {
+    content: "\f001";
+}
+.ppicon-woo-products:before {
+    content: "\f002";
+}
+.ppicon-woo-checkout:before {
+    content: "\f003";
+}
+.ppicon-woo-categories:before {
+    content: "\f004";
+}
+.ppicon-woo-cart:before {
+    content: "\f005";
+}
+.ppicon-woo-archive-description:before {
+    content: "\f006";
+}
+.ppicon-woo-add-to-cart:before {
+    content: "\f007";
+}
+.ppicon-woo-add-to-cart-notification:before {
+    content: "\f008";
+}
+.ppicon-video:before {
+    content: "\f009";
+}
+.ppicon-video-playlist:before {
+    content: "\f00a";
+}
+.ppicon-video-gallery:before {
+    content: "\f00b";
+}
+.ppicon-twitter-tweet:before {
+    content: "\f00c";
+}
+.ppicon-twitter-timeline:before {
+    content: "\f00d";
+}
+.ppicon-twitter-grid:before {
+    content: "\f00e";
+}
+.ppicon-twitter-buttons:before {
+    content: "\f00f";
+}
+.ppicon-toc:before {
+    content: "\f010";
+}
+.ppicon-timeline:before {
+    content: "\f011";
+}
+.ppicon-tiled-post:before {
+    content: "\f012";
+}
+.ppicon-testimonial-carousel:before {
+    content: "\f013";
+}
+.ppicon-team-member:before {
+    content: "\f014";
+}
+.ppicon-team-member-carousel:before {
+    content: "\f015";
+}
+.ppicon-tabs:before {
+    content: "\f016";
+}
+.ppicon-table:before {
+    content: "\f017";
+}
+.ppicon-tabbed-gallery:before {
+    content: "\f018";
+}
+.ppicon-tabbed-carousel:before {
+    content: "\f019";
+}
+.ppicon-slide-menu:before {
+    content: "\f01a";
+}
+.ppicon-sitemap:before {
+    content: "\f01b";
+}
+.ppicon-site-logo:before {
+    content: "\f01c";
+}
+.ppicon-showcase:before {
+    content: "\f01d";
+}
+.ppicon-scroll-image:before {
+    content: "\f01e";
+}
+.ppicon-review-box:before {
+    content: "\f01f";
+}
+.ppicon-registration-form:before {
+    content: "\f020";
+}
+.ppicon-recipe:before {
+    content: "\f021";
+}
+.ppicon-random-image:before {
+    content: "\f022";
+}
+.ppicon-protected-content:before {
+    content: "\f023";
+}
+.ppicon-promo-box:before {
+    content: "\f024";
+}
+.ppicon-progress-bar:before {
+    content: "\f025";
+}
+.ppicon-products-slider:before {
+    content: "\f027";
+}
+.ppicon-products-grid:before {
+    content: "\f028";
+}
+.ppicon-product-upsell:before {
+    content: "\f029";
+}
+.ppicon-product-title:before {
+    content: "\f02a";
+}
+.ppicon-product-tabs:before {
+    content: "\f02b";
+}
+.ppicon-product-stock:before {
+    content: "\f02c";
+}
+.ppicon-product-short-desc:before {
+    content: "\f02d";
+}
+.ppicon-product-reviews:before {
+    content: "\f02e";
+}
+.ppicon-product-rating:before {
+    content: "\f02f";
+}
+.ppicon-product-price:before {
+    content: "\f030";
+}
+.ppicon-product-meta:before {
+    content: "\f031";
+}
+.ppicon-product-images:before {
+    content: "\f032";
+}
+.ppicon-product-filter:before {
+    content: "\f033";
+}
+.ppicon-product-content:before {
+    content: "\f034";
+}
+.ppicon-product-categories:before {
+    content: "\f035";
+}
+.ppicon-pricing-table:before {
+    content: "\f036";
+}
+.ppicon-pricing-menu:before {
+    content: "\f037";
+}
+.ppicon-powerpack-small:before {
+    content: "\f038";
+}
+.ppicon-powerpack-grey:before {
+    content: "\f039";
+}
+.ppicon-posts-grid:before {
+    content: "\f03a";
+}
+.ppicon-post-title:before {
+    content: "\f03b";
+}
+.ppicon-post-info:before {
+    content: "\f03c";
+}
+.ppicon-post-content:before {
+    content: "\f03d";
+}
+.ppicon-popup-box:before {
+    content: "\f03e";
+}
+.ppicon-pinterest:before {
+    content: "\f03f";
+}
+.ppicon-page-navigation:before {
+    content: "\f040";
+}
+.ppicon-offcanvas-content:before {
+    content: "\f041";
+}
+.ppicon-offcanvas-cart:before {
+    content: "\f042";
+}
+.ppicon-ninja-forms:before {
+    content: "\f043";
+}
+.ppicon-my-account:before {
+    content: "\f044";
+}
+.ppicon-multi-buttons:before {
+    content: "\f045";
 }
 .ppicon-mini-cart:before {
     content: "\f046";
 }
-.ppicon-product-content:before {
-    content: "\f050";
-}
-.ppicon-product-meta:before {
-    content: "\f04d";
-}
-.ppicon-product-images:before {
+.ppicon-marquee:before {
     content: "\f047";
 }
-.ppicon-product-rating:before {
-    content: "\f053";
-}
-.ppicon-product-reviews:before {
-    content: "\f049";
-}
-.ppicon-product-stock:before {
-    content: "\f054";
-}
-.ppicon-product-upsell:before {
-    content: "\f051";
-}
-.ppicon-product-short-desc:before {
-    content: "\f04f";
-}
-.ppicon-woo-add-to-cart:before {
-    content: "\f041";
-}
-.ppicon-woo-cart:before {
-    content: "\f043";
-}
-.ppicon-woo-add-to-cart-notification:before {
-    content: "\f056";
-}
-.ppicon-product-tabs:before {
-    content: "\f055";
-}
-.ppicon-woo-archive-description:before {
-    content: "\f052";
-}
-.ppicon-woo-categories:before {
-    content: "\f044";
-}
-.ppicon-woo-checkout:before {
-    content: "\f045";
-}
-.ppicon-offcanvas-cart:before {
-    content: "\f04b";
-}
-.ppicon-my-account:before {
-    content: "\f04a";
-}
-.ppicon-woo-single-product:before {
-    content: "\f04c";
-}
-.ppicon-product-title:before {
+.ppicon-map:before {
     content: "\f048";
 }
-.ppicon-product-price:before {
-    content: "\f04e";
+.ppicon-magazine-slider:before {
+    content: "\f049";
 }
-.ppicon-product-filter:before {
-    content: "\e96b";
+.ppicon-logo-grid:before {
+    content: "\f04a";
 }
-.ppicon-data-tabs:before {
-    content: "\e968";
+.ppicon-logo-carousel:before {
+    content: "\f04b";
 }
-.ppicon-tabbed-gallery:before {
-    content: "\e951";
+.ppicon-login-form:before {
+    content: "\f04c";
 }
-.ppicon-products-grid:before {
-    content: "\e94c";
-}
-.ppicon-product-categories:before {
-    content: "\e94b";
-}
-.ppicon-add-to-cart:before {
-    content: "\e946";
-}
-.ppicon-video-playlist:before {
-    content: "\e93f";
-}
-.ppicon-protected-content:before {
-    content: "\e93e";
-}
-.ppicon-woo-products:before {
-    content: "\e936";
-}
-.ppicon-tabbed-carousel:before {
-    content: "\e934";
-}
-.ppicon-cart:before {
-    content: "\e932";
+.ppicon-link-effects:before {
+    content: "\f04d";
 }
 .ppicon-layout-6:before {
-    content: "\e92d";
+    content: "\f04e";
 }
 .ppicon-layout-5:before {
-    content: "\e92a";
+    content: "\f04f";
 }
 .ppicon-layout-4:before {
-    content: "\e928";
+    content: "\f050";
 }
 .ppicon-layout-3:before {
-    content: "\e927";
+    content: "\f051";
 }
 .ppicon-layout-2:before {
-    content: "\e91d";
+    content: "\f052";
 }
 .ppicon-layout-1:before {
-    content: "\e91b";
+    content: "\f053";
 }
-.ppicon-powerpack-grey:before {
-    content: "\e917";
+.ppicon-interactive-circle:before {
+    content: "\f054";
 }
-.ppicon-powerpack-small:before {
-    content: "\e95f";
+.ppicon-instagram-feed:before {
+    content: "\f055";
+}
+.ppicon-info-table:before {
+    content: "\f056";
+}
+.ppicon-info-list:before {
+    content: "\f057";
+}
+.ppicon-info-box:before {
+    content: "\f058";
+}
+.ppicon-info-box-carousel:before {
+    content: "\f059";
+}
+.ppicon-image-hotspot:before {
+    content: "\f05a";
+}
+.ppicon-image-gallery:before {
+    content: "\f05b";
+}
+.ppicon-image-comparison:before {
+    content: "\f05c";
+}
+.ppicon-image-accordion:before {
+    content: "\f05d";
+}
+.ppicon-icon-list:before {
+    content: "\f05e";
+}
+.ppicon-how-to:before {
+    content: "\f05f";
+}
+.ppicon-heading:before {
+    content: "\f060";
+}
+.ppicon-gravity-forms:before {
+    content: "\f061";
+}
+.ppicon-gallery-slider:before {
+    content: "\f062";
+}
+.ppicon-gallery-carousel:before {
+    content: "\f063";
+}
+.ppicon-formidable-forms:before {
+    content: "\f064";
+}
+.ppicon-fluent-forms:before {
+    content: "\f065";
+}
+.ppicon-flip-box:before {
+    content: "\f066";
+}
+.ppicon-featured-image:before {
+    content: "\f067";
+}
+.ppicon-faq:before {
+    content: "\f068";
+}
+.ppicon-dynamic-gallery:before {
+    content: "\f069";
+}
+.ppicon-dual-heading:before {
+    content: "\f06a";
+}
+.ppicon-divider:before {
+    content: "\f06b";
+}
+.ppicon-device:before {
+    content: "\f06c";
+}
+.ppicon-data-tabs:before {
+    content: "\f06d";
+}
+.ppicon-data-tabs-2:before {
+    content: "\f06e";
+}
+.ppicon-cta-button:before {
+    content: "\f06f";
+}
+.ppicon-coupons:before {
+    content: "\f070";
+}
+.ppicon-coupon:before {
+    content: "\f071";
+}
+.ppicon-counter:before {
+    content: "\f072";
+}
+.ppicon-countdown:before {
+    content: "\f073";
+}
+.ppicon-content-toggle:before {
+    content: "\f074";
+}
+.ppicon-content-ticker:before {
+    content: "\f075";
+}
+.ppicon-content-reveal:before {
+    content: "\f076";
 }
 .ppicon-contact-form:before {
-    content: "\e903";
+    content: "\f077";
 }
-.ppicon-space:before {
-    content: "\20";
+.ppicon-contact-form-7:before {
+    content: "\f078";
 }
-.ppicon-ppicons:before {
-    content: "\f000";
+.ppicon-categories:before {
+    content: "\f079";
+}
+.ppicon-cart:before {
+    content: "\f07a";
+}
+.ppicon-card-slider:before {
+    content: "\f07b";
+}
+.ppicon-calender:before {
+    content: "\f07c";
+}
+.ppicon-calendar:before {
+    content: "\f07d";
+}
+.ppicon-business-reviews:before {
+    content: "\f07e";
+}
+.ppicon-business-hours:before {
+    content: "\f07f";
+}
+.ppicon-breadcrumbs:before {
+    content: "\f080";
+}
+.ppicon-behance:before {
+    content: "\f081";
+}
+.ppicon-author-list:before {
+    content: "\f082";
+}
+.ppicon-album:before {
+    content: "\f083";
+}
+.ppicon-advanced-menu:before {
+    content: "\f084";
+}
+.ppicon-advanced-charts:before {
+    content: "\f085";
+}
+.ppicon-advanced-accordion:before {
+    content: "\f086";
+}
+.ppicon-add-to-cart:before {
+    content: "\f087";
 }

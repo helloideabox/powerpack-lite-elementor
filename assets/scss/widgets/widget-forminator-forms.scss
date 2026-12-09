@@ -1,0 +1,156 @@
+@use "forms" as *;
+
+.pp-forminator-forms {
+
+	// Screen-reader accessible label hiding
+	&-labels-no {
+
+		.forminator-label {
+			position: absolute !important;
+			width: 1px !important;
+			height: 1px !important;
+			margin: -1px !important;
+			padding: 0 !important;
+			overflow: hidden !important;
+			clip: rect(0, 0, 0, 0) !important;
+			clip-path: inset(50%) !important;
+			border: 0 !important;
+			white-space: nowrap !important;
+		}
+	}
+
+	&-labels-yes {
+
+		.forminator-label {
+			position: static !important;
+			width: auto !important;
+			height: auto !important;
+			margin: 0 !important;
+			overflow: visible !important;
+			clip: auto !important;
+			clip-path: none !important;
+			white-space: normal !important;
+			display: block;
+		}
+	}
+
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible,
+	button:focus-visible,
+	.forminator-button:focus-visible,
+	.forminator-button-submit:focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
+
+	.forminator-response-message:focus,
+	.forminator-error-message:focus {
+		outline: none;
+	}
+}
+
+.pp-forminator-forms-title {
+	margin-bottom: 10px;
+}
+
+.pp-forminator-forms-description {
+	margin-bottom: 20px;
+}
+
+.pp-forminator-forms-btn-full-width {
+
+	.forminator-button-submit {
+		width: 100% !important;
+	}
+}
+
+.pp-forminator-forms-button-left {
+
+	.forminator-row-last {
+		text-align: left;
+
+		.forminator-col {
+			display: flex;
+			justify-content: flex-start;
+		}
+	}
+}
+
+.pp-forminator-forms-button-center {
+
+	.forminator-row-last {
+		text-align: center;
+
+		.forminator-col {
+			display: flex;
+			justify-content: center;
+		}
+	}
+}
+
+.pp-forminator-forms-button-right {
+
+	.forminator-row-last {
+		text-align: right;
+
+		.forminator-col {
+			display: flex;
+			justify-content: flex-end;
+		}
+	}
+}
+
+.pp-forminator-forms-button-justify {
+
+	.forminator-row-last {
+
+		.forminator-button-submit {
+			width: 100% !important;
+		}
+	}
+}
+
+.pp-custom-radio-checkbox {
+
+	.forminator-checkbox,
+	.forminator-radio {
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+
+		.forminator-checkbox-box,
+		.forminator-radio-bullet {
+			flex-shrink: 0;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			vertical-align: middle;
+			transition: background-color 0.2s ease, border-color 0.2s ease;
+
+			&:focus-visible {
+				outline: 2px solid Highlight;
+				outline-offset: 2px;
+			}
+		}
+
+		.forminator-checkbox-label,
+		.forminator-radio-label {
+			display: inline-block;
+			vertical-align: middle;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.pp-forminator-forms {
+
+		&,
+		* {
+			transition: none !important;
+			animation: none !important;
+		}
+	}
+}
+

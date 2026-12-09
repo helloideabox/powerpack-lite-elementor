@@ -75,6 +75,17 @@ class Extension_Base {
 		}
 
 		$this->add_actions();
+
+		if (
+			$this instanceof \PowerpackElementsLite\Extensions\Contracts\Atomic_Extension_Interface
+			&& class_exists( '\PowerpackElementsLite\Extensions\Atomic\Atomic_Bridge' )
+		) {
+			\PowerpackElementsLite\Extensions\Atomic\Atomic_Bridge::register_hooks(
+				$this,
+				$this->get_script_depends(),
+				$this->get_style_depends()
+			);
+		}
 	}
 
 	/**

@@ -667,6 +667,14 @@ class PP_Config {
 						'demo'     => 'https://powerpackelements.com/elementor-widgets/formidable-forms/',
 						'docs'     => 'https://powerpackelements.com/doc-category/formidable-forms-styler/',
 					],
+					'Forminator_Forms' => [
+						'name'     => 'pp-forminator-forms',
+						'title'    => esc_html__( 'Forminator Forms', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'contact', 'form', 'forminator' ],
+						'icon'     => 'ppicon-forminator-forms power-pack-admin-icon',
+						'demo'     => 'https://powerpackelements.com/elementor-widgets/forminator-forms/',
+						'docs'     => 'https://powerpackelements.com/doc-category/forminator-forms-styler/',
+					],
 					'Gravity_Forms'    => [
 						'name'     => 'pp-gravity-forms',
 						'title'    => esc_html__( 'Gravity Forms', 'powerpack-lite-for-elementor' ),
@@ -690,6 +698,61 @@ class PP_Config {
 						'icon'     => 'ppicon-contact-form power-pack-admin-icon',
 						'demo'     => 'https://powerpackelements.com/elementor-widgets/wpforms/',
 						'docs'     => 'https://powerpackelements.com/doc-category/wpforms-styler/',
+					],
+				],
+				/*
+				 * Widgets that show the current post, archive or site. Built for
+				 * Site Builder templates, but they work anywhere there is one:
+				 * Elementor Pro templates, Loop Grid items, ordinary pages.
+				 */
+				'Theme Elements'               => [
+					'Post_Title' => [
+						'name'     => 'pp-post-title',
+						'title'    => esc_html__( 'Post Title', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'post', 'title', 'heading', 'single', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-post-title power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
+					],
+					'Featured_Image' => [
+						'name'     => 'pp-featured-image',
+						'title'    => esc_html__( 'Featured Image', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'post', 'featured image', 'thumbnail', 'image', 'single', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-featured-image power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
+					],
+					'Post_Info' => [
+						'name'     => 'pp-post-info',
+						'title'    => esc_html__( 'Post Info', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'post', 'info', 'meta', 'date', 'author', 'category', 'tags', 'comments', 'reading time', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-post-info power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
+					],
+					'Post_Content' => [
+						'name'     => 'pp-post-content',
+						'title'    => esc_html__( 'Post Content', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'post', 'content', 'body', 'text', 'single', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-post-content power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
+					],
+					'Archive_Title' => [
+						'name'     => 'pp-archive-title',
+						'title'    => esc_html__( 'Archive Title', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'archive', 'title', 'heading', 'category', 'tag', 'author', 'search', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-archive-title power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
+					],
+					'Archive_Description' => [
+						'name'     => 'pp-archive-description',
+						'title'    => esc_html__( 'Archive Description', 'powerpack-lite-for-elementor' ),
+						'keywords' => [ 'powerpack', 'archive', 'description', 'category', 'tag', 'author', 'bio', 'site builder', 'theme builder' ],
+						'icon'     => 'ppicon-archive-description power-pack-admin-icon',
+						'demo'     => '',
+						'docs'     => '',
 					],
 				],
 				'WooCommerce Elements'         => [
@@ -949,14 +1012,19 @@ class PP_Config {
 				'priority' => 70,
 			],
 			'Form Elements'                => [
-				'title'    => __( 'Form Elements', 'powerpack-lite-for-elementor' ),
-				'short'    => __( 'Form', 'powerpack-lite-for-elementor' ),
+				'title'    => __( 'Form Styler Elements', 'powerpack-lite-for-elementor' ),
+				'short'    => __( 'Form Styler', 'powerpack-lite-for-elementor' ),
 				'priority' => 80,
 			],
 			'Social Media Elements'        => [
 				'title'    => __( 'Social Media Elements', 'powerpack-lite-for-elementor' ),
 				'short'    => __( 'Social Media', 'powerpack-lite-for-elementor' ),
 				'priority' => 90,
+			],
+			'Theme Elements'               => [
+				'title'    => __( 'Site Builder Elements', 'powerpack-lite-for-elementor' ),
+				'short'    => __( 'Site Builder', 'powerpack-lite-for-elementor' ),
+				'priority' => 95,
 			],
 			'WooCommerce Elements'         => [
 				'title'    => __( 'WooCommerce Elements', 'powerpack-lite-for-elementor' ),
