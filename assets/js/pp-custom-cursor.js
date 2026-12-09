@@ -61,6 +61,21 @@
 	};
 
 	/**
+	 * Return the element ID when it is a plain identifier, or ''.
+	 *
+	 * The ID goes into selectors, class names and the cursor style rule. Elementor
+	 * IDs are short alphanumeric strings, but data-id is markup a post can forge,
+	 * so anything else gets no cursor rather than reaching those strings.
+	 *
+	 * @since x.x.x
+	 */
+	var getSafeId = function( id ) {
+		id = null === id || undefined === id ? '' : String( id );
+
+		return /^[A-Za-z0-9_-]+$/.test( id ) ? id : '';
+	};
+
+	/**
 	 * Return the cursor image URL as an absolute http(s) URL, or '' when it is not one.
 	 *
 	 * The URL parser percent-encodes quotes, angle brackets, whitespace and
@@ -144,7 +159,7 @@
 	var CustomCursorHandler = function ($scope, $) {
 		var elementSettings      = getElementSettings( $scope ),
 			custom_cursor_enable = elementSettings.pp_custom_cursor_enable,
-			columnId             = $scope.data('id'),
+			columnId             = getSafeId( $scope.data( 'id' ) ),
 			cursorType           = elementSettings.pp_custom_cursor_type,
 			cursorOptions        = $scope.data( 'cursorOptions' ) || {},
 			// The settings have the icon in the editor, on atomic elements and in markup cached before
@@ -155,6 +170,10 @@
 			cursorTarget         = elementSettings.pp_custom_cursor_target,
 			leftOffset           = ( '' !== elementSettings.pp_custom_cursor_left_offset && undefined !== elementSettings.pp_custom_cursor_left_offset ) ? parseInt( elementSettings.pp_custom_cursor_left_offset.size, 10 ) || 0 : 0,
 			topOffset            = ( '' !== elementSettings.pp_custom_cursor_top_offset && undefined !== elementSettings.pp_custom_cursor_top_offset ) ? parseInt( elementSettings.pp_custom_cursor_top_offset.size, 10 ) || 0 : 0;
+
+		if ( ! columnId ) {
+			return;
+		}
 
 		cleanupCustomCursor( $scope, columnId );
 
@@ -376,7 +395,7 @@
 	var initAtomicCustomCursors = function( $root ) {
 		( $root || $( document ) ).find( '[data-pp-custom-cursor-atomic]' ).each( function() {
 			var $marker = $( this ),
-				id      = $marker.attr( 'data-pp-custom-cursor-atomic' ),
+				id      = getSafeId( $marker.attr( 'data-pp-custom-cursor-atomic' ) ),
 				raw     = $marker.attr( 'data-settings' );
 
 			if ( ! id || ! raw ) {
@@ -407,6 +426,11 @@
 	};
 
 	function syncAtomicCustomCursorEditorElement( id ) {
+		id = getSafeId( id );
+		if ( ! id ) {
+			return;
+		}
+
 		var container = window.PPAtomicBridge ? window.PPAtomicBridge.getEditorContainer( id ) : null;
 		if ( ! container ) {
 			return;
