@@ -291,8 +291,6 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 3.3.0 - TBD =
-*	Security Fix: Custom Cursor - Improved code security in the cursor image, cursor text and CSS selector options
-*	Security Fix: Posts, Content Ticker - Improved code security
 *	New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
 *	New: Site Builder - A new Single template can be set to show on several post types at once, and picking all pages shows a warning, since pages designed with Elementor would also be placed inside the template
 *	New: Site Builder - Preview options in the Elementor editor for the new templates: the post, archive or search term the template is previewed with
@@ -325,6 +323,8 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 *	Fix: Posts - The Read More button disappeared unless it was placed last in the Order section
 *	Fix: Posts - With more than one Posts widget on a page, clicking a page number in one widget also reloaded the posts in the others
 *	Fix: Site Builder - Headers and footers built with Elementor 4 elements showed without their styles
+*	Security Fix: Custom Cursor - Improved code security in the cursor image, cursor text and CSS selector options
+*	Security Fix: Posts, Content Ticker - Improved code security
 *	Development: Posts - Skin_Base::get_masonry_classes() is deprecated, as the widget no longer uses it
 *	Development: Added PP_Helper::kses_image() to escape image markup without stripping the srcset, sizes and decoding attributes that wp_kses_post() removes. It honours Elementor's elementor/extended_allowed_html_tags/image filter
 
