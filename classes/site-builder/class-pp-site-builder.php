@@ -48,7 +48,7 @@ final class PP_Site_Builder {
 	 * theme: inside the theme's own page. full_width: the theme's header and
 	 * footer around the template alone. canvas: the template alone.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const LAYOUTS = [ 'theme', 'full_width', 'canvas' ];
 
@@ -246,7 +246,7 @@ final class PP_Site_Builder {
 	/**
 	 * The page layouts a template type offers, its default first.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $type Template type.
 	 * @return string[]
 	 */
@@ -262,7 +262,7 @@ final class PP_Site_Builder {
 	 *
 	 * A layout its type does not offer, or none, gives the type's default.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int $template_id Template post ID.
 	 * @return string One of LAYOUTS.
 	 */
@@ -280,7 +280,7 @@ final class PP_Site_Builder {
 	 * Its products, shop and store pages belong to the store templates
 	 * PowerPack Pro adds, so the content types leave them alone here too.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	public static function has_woocommerce() {
@@ -391,7 +391,7 @@ final class PP_Site_Builder {
 	 * page is allowed so a static front page can be included or, more often,
 	 * excluded.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $rule Rule path.
 	 * @return bool
 	 */
@@ -416,7 +416,7 @@ final class PP_Site_Builder {
 	 *
 	 * Every archive but the shop's, which belongs to the store templates.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $rule Rule path.
 	 * @return bool
 	 */
@@ -442,7 +442,7 @@ final class PP_Site_Builder {
 	 * Public ones, less media, Elementor's own templates and landing pages,
 	 * Site Builder templates, and the store's products.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return \WP_Post_Type[]
 	 */
 	public static function get_content_post_types() {
@@ -462,7 +462,7 @@ final class PP_Site_Builder {
 	/**
 	 * Whether a post type belongs to the store templates, not the content ones.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $post_type Post type.
 	 * @return bool
 	 */
@@ -476,7 +476,7 @@ final class PP_Site_Builder {
 	 * A taxonomy shared with posts stays open to the content types, since
 	 * their posts still need a layout.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $taxonomy Taxonomy.
 	 * @return bool
 	 */

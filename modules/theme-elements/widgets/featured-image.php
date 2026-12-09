@@ -21,14 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The featured image of the post being shown, with an optional fallback
  * image for posts that have none.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Featured_Image extends Theme_Widget {
 
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -38,7 +38,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -48,7 +48,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -58,7 +58,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -68,7 +68,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Styles the widget needs.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_style_depends() {
@@ -78,7 +78,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -90,7 +90,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Content tab.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_content_controls() {
@@ -220,7 +220,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Style tab: the image.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_image_style_controls() {
@@ -443,7 +443,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * Style tab: the caption.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_caption_style_controls() {
@@ -536,7 +536,7 @@ class Featured_Image extends Theme_Widget {
 	/**
 	 * The image to show: the post's featured image, else the fallback.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $settings Widget settings.
 	 * @return int Attachment ID, or 0.
 	 */
@@ -557,7 +557,7 @@ class Featured_Image extends Theme_Widget {
 	 * Nothing on the site when there is no image; the editor says why
 	 * instead of leaving an empty box.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {

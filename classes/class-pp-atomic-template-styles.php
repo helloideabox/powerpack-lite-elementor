@@ -33,35 +33,35 @@ if ( ! defined( 'ABSPATH' ) ) {
  * announced at render time instead by ensure_styles(), with Elementor's style pass
  * run again in the footer when it has already run.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Atomic_Template_Styles {
 
 	/**
 	 * Control type of PowerPack's template pickers.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const TEMPLATE_CONTROL_TYPE = 'pp-query';
 
 	/**
 	 * Every template picker's `query_type` starts with this: templates, templates-all, templates-page, ...
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const TEMPLATE_QUERY_PREFIX = 'templates';
 
 	/**
 	 * Hook that runs Elementor's V4 style pass.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const STYLE_PASS_HOOK = 'elementor/frontend/after_enqueue_post_styles';
 
 	/**
 	 * Whether Elementor has V4 element styles to load.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var bool
 	 */
 	private static $enabled = false;
@@ -69,7 +69,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Posts announced through `elementor/post/render` during this request, by anyone.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<int, true>
 	 */
 	private static $announced = [];
@@ -77,7 +77,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Whether a post was announced after Elementor's style pass, so the pass has to run again.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var bool
 	 */
 	private static $rerun_style_pass = false;
@@ -85,7 +85,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Template IDs found per post during this request.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<int, int[]>
 	 */
 	private static $template_ids = [];
@@ -93,7 +93,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Template controls per widget type, as [ 'control' => array, 'repeater' => array|null ].
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<string, array[]>
 	 */
 	private static $template_controls = [];
@@ -101,7 +101,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Hook in when Elementor has V4 element styles to load.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function init() {
@@ -126,7 +126,7 @@ class PP_Atomic_Template_Styles {
 	 * pass already ran in the head, announce_templates() has it run once more in the
 	 * footer; WordPress prints the styles enqueued then with its late styles.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int|string $post_id Post ID.
 	 * @return void
 	 */
@@ -143,7 +143,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Schedule Elementor's style pass to run again, once, when a post is announced after it ran.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	private static function maybe_schedule_style_pass() {
@@ -164,7 +164,7 @@ class PP_Atomic_Template_Styles {
 	 * It only renders and enqueues; the styles of posts it handled before come from
 	 * Elementor's cache and re-enqueueing them is a no-op.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function rerun_style_pass() {
@@ -180,7 +180,7 @@ class PP_Atomic_Template_Styles {
 	 * A post announced after Elementor's style pass, by PowerPack or anyone else (Elementor
 	 * Pro announces template shortcodes as they render), gets the pass run again.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int|string $post_id Announced post ID.
 	 * @return void
 	 */
@@ -207,7 +207,7 @@ class PP_Atomic_Template_Styles {
 	 *
 	 * Elementor follows the relation further down itself.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array      $related Related post IDs.
 	 * @param int|string $post_id Post ID.
 	 * @return array
@@ -225,7 +225,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Templates the PowerPack widgets in a post will render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int $post_id Post ID.
 	 * @return int[]
 	 */
@@ -271,7 +271,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Walk an element tree, collecting the templates its widgets render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $elements Elements data.
 	 * @param int[] $found    Template IDs found so far.
 	 * @return void
@@ -299,7 +299,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Templates one widget renders: the values of its visible template controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $element Widget data.
 	 * @return int[]
 	 */
@@ -349,7 +349,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * A widget type's template controls, top level and inside repeaters.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $widget_type Widget name.
 	 * @return array[]
 	 */
@@ -395,7 +395,7 @@ class PP_Atomic_Template_Styles {
 	/**
 	 * Whether a control picks a saved template.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param mixed $control Control args.
 	 * @return bool
 	 */

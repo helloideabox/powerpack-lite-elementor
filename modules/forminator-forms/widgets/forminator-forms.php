@@ -29,7 +29,7 @@ class Forminator_Forms extends Powerpack_Widget {
 	 * ID-level specificity without narrowing the match. '!important' would not do here:
 	 * Elementor drops it from the declaration when a global typography preset is chosen.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const FORM_SELECTOR = '{{WRAPPER}} .pp-forminator-forms .forminator-ui:not(#pp-forminator-form)';
 

@@ -10,14 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Shared Elementor v4 Atomic Elements bridge for PowerPack extensions.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Atomic_Bridge {
 
 	/**
 	 * CSS length units a Size prop may print. Mirrors PPAtomicBridge.sizeUnits in pp-atomic-bridge.js.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const SIZE_UNITS = [ 'px', '%', 'em', 'rem', 'vw', 'vh', 'deg', 's', 'ms', 'fr', 'ch', 'ex' ];
 
@@ -26,7 +26,7 @@ class Atomic_Bridge {
 	/**
 	 * Prop definitions per extension, built once per request.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<string, array>
 	 */
 	private static array $props_cache = [];
@@ -34,7 +34,7 @@ class Atomic_Bridge {
 	/**
 	 * Full props schema per Atomic element class, fetched once per request.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<string, array>
 	 */
 	private static array $schema_cache = [];
@@ -42,7 +42,7 @@ class Atomic_Bridge {
 	/**
 	 * Builders for sections shown in the Atomic Style tab.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var callable[]
 	 */
 	private static array $style_section_builders = [];
@@ -50,7 +50,7 @@ class Atomic_Bridge {
 	/**
 	 * Check whether Elementor AtomicWidgets classes are available.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function is_atomic_available(): bool {
 		return class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Section' )
@@ -60,7 +60,7 @@ class Atomic_Bridge {
 	/**
 	 * Register Atomic props, controls, render, preview, and shared editor hooks for an extension.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param Atomic_Extension_Interface $extension       Extension instance.
 	 * @param array                      $preview_scripts Script handles to enqueue in preview.
@@ -96,7 +96,7 @@ class Atomic_Bridge {
 	/**
 	 * Enqueue the shared editor script registering native Atomic controls in controlsRegistry.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function enqueue_editor_controls_script(): void {
 		if ( wp_script_is( 'pp-editor-atomic-controls', 'enqueued' ) ) {
@@ -135,7 +135,7 @@ class Atomic_Bridge {
 	/**
 	 * Attach PowerPack section heading logo/label styles for Atomic Elements in the editor.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function enqueue_editor_section_styles(): void {
 		// Elementor labels each panel section "{title} section", with " section" untranslated,
@@ -173,7 +173,7 @@ class Atomic_Bridge {
 	 * schema. Building the extension's props on each run was most of PowerPack's
 	 * render cost, so the built props are reused.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param string   $id      Extension key.
 	 * @param callable $builder Returns the extension's props, keyed by prop name.
@@ -194,7 +194,7 @@ class Atomic_Bridge {
 	 * skips the schema and the props resolver entirely. Switches are plain
 	 * booleans ({ "$$type": "boolean", "value": true }); they take no dynamic tags.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Element instance.
 	 * @param string $key     Setting name.
@@ -221,7 +221,7 @@ class Atomic_Bridge {
 	 * call. This fetches each element class's schema once per request, then
 	 * resolves the single prop the same way Elementor does.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Atomic element instance.
 	 * @param string $key     Setting name.
@@ -262,7 +262,7 @@ class Atomic_Bridge {
 	 * classic editor; this keeps them off Atomic widgets and the inner parts of
 	 * compound elements (list markers, tab items, accordion icons ...).
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Atomic element instance.
 	 * @return bool
@@ -278,7 +278,7 @@ class Atomic_Bridge {
 	/**
 	 * Atomic element types treated as layout containers.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @return string[]
 	 */
@@ -286,7 +286,7 @@ class Atomic_Bridge {
 		/**
 		 * Filters the Atomic element types treated as layout containers.
 		 *
-		 * @since x.x.x
+		 * @since 3.3.0
 		 *
 		 * @param string[] $types Atomic element types.
 		 */
@@ -302,7 +302,7 @@ class Atomic_Bridge {
 	 * renders each control with Elementor's own SettingsControl, so they stay
 	 * bound to the element's settings exactly as they would in the General tab.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param callable $builder Returns an Atomic Controls\Section, or null.
 	 */
@@ -313,7 +313,7 @@ class Atomic_Bridge {
 	/**
 	 * Serialize the registered Style tab sections for the editor script.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @return array[]
 	 */
@@ -352,7 +352,7 @@ class Atomic_Bridge {
 	 * (Div Block, Flexbox, ...) declares it protected, so method_exists() alone
 	 * would let a call through that fatals. Falls back to the element ID.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Atomic element instance.
 	 * @return string
@@ -370,7 +370,7 @@ class Atomic_Bridge {
 	/**
 	 * Build a Union_Prop_Type combining a primary prop class with a fallback prop instance.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function union_schema( string $primary_class, $fallback_prop ) {
 		$union_class = '\Elementor\Modules\AtomicWidgets\PropTypes\Union_Prop_Type';
@@ -385,7 +385,7 @@ class Atomic_Bridge {
 	/**
 	 * Build a color schema supporting both Color_Prop_Type and String_Prop_Type.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function color_schema() {
 		$color_class = '\Elementor\Modules\AtomicWidgets\PropTypes\Color_Prop_Type';
@@ -400,7 +400,7 @@ class Atomic_Bridge {
 	 * is given, so a plain string schema fails validation and the page cannot be saved. String
 	 * stays accepted for values stored before. Both resolve to the plain font name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function font_family_schema() {
 		$font_class = '\Elementor\Modules\AtomicWidgets\PropTypes\Font_Family_Prop_Type';
@@ -411,7 +411,7 @@ class Atomic_Bridge {
 	/**
 	 * Build an AND dependency rule from an array of [ path, operator, value ] conditions.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function dependency_and( array $conditions ) {
 		$dep_mgr_class = '\Elementor\Modules\AtomicWidgets\PropDependencies\Manager';
@@ -432,7 +432,7 @@ class Atomic_Bridge {
 	/**
 	 * Create a native Atomic ColorControl (with Text_Control fallback).
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function color_control( string $bind, string $label, string $placeholder = '' ) {
 		$base_ctrl = '\Elementor\Modules\AtomicWidgets\Controls\Base\Atomic_Control_Base';
@@ -452,7 +452,7 @@ class Atomic_Bridge {
 	/**
 	 * Create a native Atomic UI control wrapper (with fallback control).
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function ui_control( string $bind, string $label, string $type, $fallback_ctrl, array $props = [] ) {
 		$base_ctrl = '\Elementor\Modules\AtomicWidgets\Controls\Base\Atomic_Control_Base';
@@ -470,7 +470,7 @@ class Atomic_Bridge {
 	/**
 	 * Sanitize a CSS property value string.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function sanitize_css( $val ): string {
 		return (string) preg_replace( '/[^#a-zA-Z0-9(),.\s%-]/', '', (string) $val );
@@ -479,7 +479,7 @@ class Atomic_Bridge {
 	/**
 	 * Format a Size_Prop_Type array into a CSS length string.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function format_size( $val, string $default_unit = 'px' ): string {
 		if ( ! is_array( $val ) || ! isset( $val['size'] ) || '' === $val['size'] || null === $val['size'] ) {
@@ -514,7 +514,7 @@ class Atomic_Bridge {
 	/**
 	 * Format a 4-side/corner prop array (Dimensions, Border_Width, Border_Radius) into CSS shorthand.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function format_four_sides( $val, array $keys, string $default_val = '0px' ): string {
 		if ( ! is_array( $val ) ) {
@@ -538,7 +538,7 @@ class Atomic_Bridge {
 	/**
 	 * Format a Box_Shadow_Prop_Type array (or legacy string) into CSS box-shadow value.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function format_box_shadow( $val ): string {
 		if ( is_string( $val ) ) {

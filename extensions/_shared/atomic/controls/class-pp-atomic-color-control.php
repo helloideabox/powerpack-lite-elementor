@@ -14,7 +14,7 @@ if ( ! class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Base\Atomic_Cont
 /**
  * Atomic Color Control wrapper mapped to Elementor v4 ColorControl in the editor.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Atomic_Color_Control extends Atomic_Control_Base {
 	private ?string $placeholder = null;
@@ -22,7 +22,7 @@ class PP_Atomic_Color_Control extends Atomic_Control_Base {
 	/**
 	 * Editor control type, as registered in the editor controls registry.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function get_type(): string {
 		return 'pp-color';
@@ -31,7 +31,7 @@ class PP_Atomic_Color_Control extends Atomic_Control_Base {
 	/**
 	 * Set the input placeholder.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function set_placeholder( string $placeholder ): self {
 		$this->placeholder = $placeholder;
@@ -42,7 +42,7 @@ class PP_Atomic_Color_Control extends Atomic_Control_Base {
 	/**
 	 * Props passed to the editor control.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function get_props(): array {
 		return [

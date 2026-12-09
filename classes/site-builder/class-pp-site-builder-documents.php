@@ -67,21 +67,21 @@ abstract class PP_Site_Builder_Document extends Document {
  * The section and control names are PowerPack Pro's, so a template keeps
  * its layout and preview settings across an upgrade or a downgrade.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 
 	/**
 	 * Template type this document edits.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const TEMPLATE_TYPE = '';
 
 	/**
 	 * Document type.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public static function get_type() {
@@ -91,7 +91,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public static function get_title() {
@@ -101,7 +101,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	/**
 	 * Document plural title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public static function get_plural_title() {
@@ -117,7 +117,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	 * and third-party widgets reading the current query need it too. The
 	 * store templates switch their own way, so this does nothing for them.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array|null $data              Elements data.
 	 * @param bool       $with_html_content Whether to render each element's HTML.
 	 * @return array
@@ -136,7 +136,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	 * One element, as the editor re-renders it after a change, rendered
 	 * against what the template previews with.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $data Element data.
 	 * @return string
 	 */
@@ -155,7 +155,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	 *
 	 * Registered ahead of the document's own settings so they open first.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -191,7 +191,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	/**
 	 * Add the Preview section to a document.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \Elementor\Core\Base\Document $document Document to add it to.
 	 * @return void
 	 */
@@ -227,7 +227,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	/**
 	 * The controls that pick what the editor previews, in order.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array[] Each with a control name and its arguments.
 	 */
 	protected static function preview_controls() {
@@ -237,7 +237,7 @@ abstract class PP_Site_Builder_Page_Document extends PP_Site_Builder_Document {
 	/**
 	 * A name from the type definition, as Elementor shows it.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $key 'label' or 'plural'.
 	 * @return string
 	 */

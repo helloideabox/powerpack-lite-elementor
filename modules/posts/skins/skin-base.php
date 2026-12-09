@@ -4063,13 +4063,13 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * Returns the slugs of the current post's filter terms, space separated.
 	 *
 	 * @since 1.7.0
-	 * @deprecated x.x.x Nothing in the plugin uses it since filtering moved to AJAX. Kept for third-party callers.
+	 * @deprecated 3.3.0 Nothing in the plugin uses it since filtering moved to AJAX. Kept for third-party callers.
 	 * @access public
 	 *
 	 * @return string
 	 */
 	public function get_masonry_classes() {
-		_deprecated_function( __METHOD__, 'x.x.x' );
+		_deprecated_function( __METHOD__, '3.3.0' );
 
 		$settings  = $this->parent->get_settings_for_display();
 		$filter_by = $this->get_instance_value( 'tax_' . $settings['post_type'] . '_filter' );
@@ -4601,7 +4601,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * second announcement for one destination, so it is taken out of both. Otherwise it
 	 * is the only link and is named by the post title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @return array Attributes for the image <a>.
@@ -5468,7 +5468,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * Prints the item wrapper, the inner item and the hooks around them, so each
 	 * skin only renders what goes inside. Close it with render_post_body_close().
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param string $extra_class Extra class for the inner item, e.g. a state class.
@@ -5511,7 +5511,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	/**
 	 * Close the markup opened by render_post_body_open().
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 */
 	protected function render_post_body_close() {
@@ -5539,7 +5539,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	/**
 	 * Render the content parts a skin places together, in the order set in the Order section.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param array $parts Parts to render, from Module::get_post_parts(). Parts not listed are skipped.
@@ -5825,7 +5825,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * That is the only thing that announces into the .pp-posts-status live region,
 	 * so the region is printed only when it is on.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @return bool

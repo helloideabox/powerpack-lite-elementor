@@ -213,7 +213,7 @@ abstract class Powerpack_Widget extends Widget_Base {
 	 * the current language's translation on WPML sites. When nothing can be
 	 * rendered, the editor gets a placeholder so the item is not silently empty.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param int|string $template_id Saved template ID from the widget settings.
@@ -241,7 +241,7 @@ abstract class Powerpack_Widget extends Widget_Base {
 	/**
 	 * Editor-only placeholder for an item whose saved content cannot be rendered.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @return string Placeholder HTML in the editor, an empty string elsewhere.

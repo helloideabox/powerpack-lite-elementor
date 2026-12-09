@@ -15,7 +15,7 @@ namespace PowerpackElementsLite\Classes;
  * the editor and its preview: the live site renders against the real request.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.3.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * needed no switch, so every after-render has a before to match.
 	 *
 	 * @var array
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $stack = [];
 
@@ -40,7 +40,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * Content template type per document ID, looked up once a request.
 	 *
 	 * @var array
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $types = [];
 
@@ -49,14 +49,14 @@ final class PP_Site_Builder_Content_Preview {
 	 * the rest: Elementor fires its hook for every widget on the page.
 	 *
 	 * @var \WP_Query[]
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $queries = [];
 
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function init() {
@@ -79,7 +79,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * Not the preview of a post that a Single template wraps: the template
 	 * renders there around the real post, which its widgets must show.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \Elementor\Core\Base\Document $document Document being rendered.
 	 * @return bool
 	 */
@@ -90,7 +90,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * Content template type a document edits, or ''.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int $document_id Document post ID.
 	 * @return string
 	 */
@@ -109,7 +109,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * The query a content template previews with, or null for none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $type     Template type.
 	 * @param array  $settings Document settings.
 	 * @param array  $rules    The template's display rules.
@@ -144,7 +144,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * The one picked in the settings, else the newest of the picked type,
 	 * else what the first display rule names, else the newest post.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $settings Document settings.
 	 * @param array $include  Include rules.
 	 * @return array|null
@@ -183,7 +183,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * A post a Single template's rule would show on, or 0.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string           $rule       Rule path.
 	 * @param \WP_Post_Type[] $post_types Post types a Single template takes.
 	 * @return int
@@ -227,7 +227,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * the blog page. Built from query vars, not a tax_query, so WordPress
 	 * sees a real archive: its term or author is the queried object.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $settings Document settings.
 	 * @param array $include  Include rules.
 	 * @return array
@@ -295,7 +295,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * The ID of the newest published post a query finds, or 0.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $args WP_Query args.
 	 * @return int
 	 */
@@ -313,7 +313,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * A taxonomy's term with the most posts, or 0.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $taxonomy Taxonomy.
 	 * @return int
 	 */
@@ -332,7 +332,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * A word from the newest post's title, so a preview search finds something.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	private static function sample_word() {
@@ -349,7 +349,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * A document's preview query, or null when it needs none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \Elementor\Core\Base\Document $document Document being rendered.
 	 * @return \WP_Query|null
 	 */
@@ -398,7 +398,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * Swap in the preview query before a widget renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function switch_query() {
@@ -413,7 +413,7 @@ final class PP_Site_Builder_Content_Preview {
 	 * switches it around its whole render, and rewinding it again for a
 	 * widget inside would restart a loop still running over it.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \Elementor\Core\Base\Document|null $document Document being rendered.
 	 * @return void
 	 */
@@ -441,7 +441,7 @@ final class PP_Site_Builder_Content_Preview {
 	/**
 	 * Put the real query back after a widget renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function restore_query() {

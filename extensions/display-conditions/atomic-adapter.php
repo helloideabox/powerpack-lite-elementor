@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Full parity with PowerPack's Display Conditions module (all 50+ conditions,
  * All/Any relation, and Output HTML option).
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Atomic_Adapter {
 	private string $section_name;
@@ -20,7 +20,7 @@ class Atomic_Adapter {
 	/**
 	 * Per-render visibility decisions, keyed by spl_object_id() of the element.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var array<int, array{visible: bool, wrapped: bool}>
 	 */
 	private array $decisions = [];
@@ -28,7 +28,7 @@ class Atomic_Adapter {
 	/**
 	 * Set up the adapter for the extension's controls section.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function __construct( string $section_name ) {
 		$this->section_name = $section_name;
@@ -37,7 +37,7 @@ class Atomic_Adapter {
 	/**
 	 * Register Display Conditions props in Atomic Elements schema.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private function build_props( array $schema ): array {
 		if ( isset( $schema['pp_display_conditions_enable'] ) ) {
@@ -80,7 +80,7 @@ class Atomic_Adapter {
 	/**
 	 * Append Display Conditions section & native Atomic controls to Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_controls( array $controls, $element ): array {
 		$section_class   = '\Elementor\Modules\AtomicWidgets\Controls\Section';
@@ -158,7 +158,7 @@ class Atomic_Adapter {
 	 * classic module uses), opened here and closed in render(). Deciding per
 	 * render keeps Loop items independent of each other.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Element about to render.
 	 * @return bool Whether a decision was stored, i.e. should_render must be consulted.
@@ -188,7 +188,7 @@ class Atomic_Adapter {
 	/**
 	 * Drop Atomic Elements whose display conditions fail, unless Output HTML is on.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function should_render( bool $should_render, $element ): bool {
 		if ( ! $should_render || ! is_object( $element ) ) {
@@ -209,7 +209,7 @@ class Atomic_Adapter {
 	/**
 	 * Close the `.pp-visibility-hidden` wrapper opened in before_render().
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function render( $element ): void {
 		if ( ! is_object( $element ) ) {
@@ -228,7 +228,7 @@ class Atomic_Adapter {
 	/**
 	 * Evaluate an Atomic Element's display conditions with PowerPack's condition classes.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Element to check.
 	 * @return bool|null Whether the element passes, or null when conditions do not apply.
@@ -297,7 +297,7 @@ class Atomic_Adapter {
 	 * Runs on every schema build (Elementor does not memoise them), so the props
 	 * are built once per request and merged in.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param array $schema Atomic props schema.
 	 * @return array

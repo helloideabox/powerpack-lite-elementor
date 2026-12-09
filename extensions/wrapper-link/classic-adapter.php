@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Classic Elementor adapter for Wrapper Link Extension.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Classic_Adapter {
 
@@ -51,7 +51,7 @@ class Classic_Adapter {
 	/**
 	 * Attach wrapper link attributes on classic element render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function before_render( $element ): void {
 		$settings    = $element->get_settings_for_display();

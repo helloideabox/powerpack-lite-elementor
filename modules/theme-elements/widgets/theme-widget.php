@@ -17,14 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * template previews with (PP_Site_Builder_Content_Preview swaps it in around
  * the hooks fired here).
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 abstract class Theme_Widget extends Powerpack_Widget {
 
 	/**
 	 * Listed under their own heading in the panel.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_categories() {
@@ -34,7 +34,7 @@ abstract class Theme_Widget extends Powerpack_Widget {
 	/**
 	 * Inner wrapper, unless Elementor's optimized markup is on.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	public function has_widget_inner_wrapper(): bool {
@@ -46,7 +46,7 @@ abstract class Theme_Widget extends Powerpack_Widget {
 	 * stored with the template would show the first post's title on every
 	 * other.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	protected function is_dynamic_content(): bool {
@@ -60,14 +60,14 @@ abstract class Theme_Widget extends Powerpack_Widget {
 	 * widget after a change, so these let the editor preview swap in its
 	 * sample post then too.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render() {
 		/**
 		 * Fires before a Site Builder element renders.
 		 *
-		 * @since x.x.x
+		 * @since 3.3.0
 		 * @param Theme_Widget $widget The widget.
 		 */
 		do_action( 'powerpack_theme_widget_before_render', $this );
@@ -77,7 +77,7 @@ abstract class Theme_Widget extends Powerpack_Widget {
 		/**
 		 * Fires after a Site Builder element renders.
 		 *
-		 * @since x.x.x
+		 * @since 3.3.0
 		 * @param Theme_Widget $widget The widget.
 		 */
 		do_action( 'powerpack_theme_widget_after_render', $this );
@@ -86,7 +86,7 @@ abstract class Theme_Widget extends Powerpack_Widget {
 	/**
 	 * Print the widget.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	abstract protected function render_widget();

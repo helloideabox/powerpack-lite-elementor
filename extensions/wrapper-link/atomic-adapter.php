@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Elementor v4 Atomic Elements adapter for Wrapper Link Extension.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Atomic_Adapter {
 	private string $section_name;
@@ -18,7 +18,7 @@ class Atomic_Adapter {
 	/**
 	 * Set up the adapter for the extension's controls section.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function __construct( string $section_name ) {
 		$this->section_name = $section_name;
@@ -27,7 +27,7 @@ class Atomic_Adapter {
 	/**
 	 * Register Wrapper Link props in Atomic Elements schema.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private function build_props( array $schema ): array {
 		if ( isset( $schema['pp_wrapper_link_enable'] ) ) {
@@ -65,7 +65,7 @@ class Atomic_Adapter {
 	/**
 	 * Append Wrapper Link section & controls to Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_controls( array $controls, $element ): array {
 		$section_class = '\Elementor\Modules\AtomicWidgets\Controls\Section';
@@ -103,7 +103,7 @@ class Atomic_Adapter {
 	/**
 	 * Output wrapper link data marker for Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function render( $element ): void {
 		if ( ! is_object( $element ) || ! method_exists( $element, 'get_atomic_setting' ) ) {
@@ -145,7 +145,7 @@ class Atomic_Adapter {
 	 * Runs on every schema build (Elementor does not memoise them), so the props
 	 * are built once per request and merged in.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param array $schema Atomic props schema.
 	 * @return array

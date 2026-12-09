@@ -14,7 +14,7 @@ if ( ! class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Base\Atomic_Cont
 /**
  * Generic Atomic Control wrapper mapped to native Elementor v4 editorControls in the editor.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Atomic_UI_Control extends Atomic_Control_Base {
 	private string $control_type = 'text';
@@ -23,7 +23,7 @@ class PP_Atomic_UI_Control extends Atomic_Control_Base {
 	/**
 	 * Set the editor control type to render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function set_control_type( string $type ): self {
 		$this->control_type = $type;
@@ -34,7 +34,7 @@ class PP_Atomic_UI_Control extends Atomic_Control_Base {
 	/**
 	 * Set the props passed to the editor control.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function set_control_props( array $props ): self {
 		$this->control_props = $props;
@@ -45,7 +45,7 @@ class PP_Atomic_UI_Control extends Atomic_Control_Base {
 	/**
 	 * Editor control type, as registered in the editor controls registry.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function get_type(): string {
 		return $this->control_type;
@@ -54,7 +54,7 @@ class PP_Atomic_UI_Control extends Atomic_Control_Base {
 	/**
 	 * Props passed to the editor control.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function get_props(): array {
 		return $this->control_props;

@@ -19,14 +19,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * comment count, reading time, or text of your own. Each is an item of a
  * repeater, so they can be reordered, styled and linked one by one.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Post_Info extends Theme_Widget {
 
 	/**
 	 * Icon each item type shows by default.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const DEFAULT_ICONS = [
 		'date'         => [
@@ -62,7 +62,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -72,7 +72,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -82,7 +82,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -92,7 +92,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -102,7 +102,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Styles the widget needs.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_style_depends() {
@@ -112,7 +112,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Item types and their names.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	protected function get_item_types() {
@@ -130,7 +130,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -144,7 +144,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Content tab: the items.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_items_controls() {
@@ -362,7 +362,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Public taxonomies a post can be filed under.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	protected function get_taxonomy_options() {
@@ -387,7 +387,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Content tab: layout.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_layout_controls() {
@@ -515,7 +515,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Style tab: the items.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_items_style_controls() {
@@ -601,7 +601,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Style tab: icons.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_icon_style_controls() {
@@ -670,7 +670,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Style tab: the author's avatar.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_avatar_style_controls() {
@@ -731,7 +731,7 @@ class Post_Info extends Theme_Widget {
 	 * Items with nothing to say, such as terms on a post filed under none,
 	 * are left out rather than printed empty.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {
@@ -779,7 +779,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * One item's markup, or '' when it has nothing to show.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array    $item Repeater item.
 	 * @param \WP_Post $post Post being shown.
 	 * @return string
@@ -825,7 +825,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * An item's value, escaped and linked where asked, or '' for none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array    $item Repeater item.
 	 * @param \WP_Post $post Post being shown.
 	 * @return string
@@ -882,7 +882,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * A link around already escaped text.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $url  URL.
 	 * @param string $html Escaped text.
 	 * @return string
@@ -894,7 +894,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * The published or modified date in a <time> element.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array    $item     Repeater item.
 	 * @param \WP_Post $post     Post being shown.
 	 * @param bool     $modified Whether to show the modified date.
@@ -926,7 +926,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * The post's terms in one taxonomy, or '' when it has none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array    $item Repeater item.
 	 * @param \WP_Post $post Post being shown.
 	 * @param bool     $link Whether to link each term.
@@ -961,7 +961,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * The comment count, or '' where comments are closed and there are none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \WP_Post $post Post being shown.
 	 * @param bool     $link Whether to link to the comments.
 	 * @return string
@@ -984,7 +984,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * Minutes it takes to read the post, at least one.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \WP_Post $post             Post being shown.
 	 * @param int      $words_per_minute Reading speed.
 	 * @return int
@@ -996,7 +996,7 @@ class Post_Info extends Theme_Widget {
 		/**
 		 * Filter the number of words a post's reading time is worked out from.
 		 *
-		 * @since x.x.x
+		 * @since 3.3.0
 		 * @param int      $count Words counted, split on white space.
 		 * @param \WP_Post $post  Post.
 		 */
@@ -1008,7 +1008,7 @@ class Post_Info extends Theme_Widget {
 	/**
 	 * An item's icon, or '' for none.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array  $item Repeater item.
 	 * @param string $type Item type.
 	 * @return string

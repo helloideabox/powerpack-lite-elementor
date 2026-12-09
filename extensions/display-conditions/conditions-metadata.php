@@ -8,14 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Condition metadata builder & payload parser for Atomic Display Conditions.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Conditions_Metadata {
 
 	/**
 	 * Build metadata for all registered PowerPack Display Conditions for the Atomic editor UI.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function get_list(): array {
 		$module = \PowerpackElementsLite\PowerpackLitePlugin::instance()->modules_manager->get_modules( 'display-conditions' );
@@ -55,7 +55,7 @@ class Conditions_Metadata {
 	/**
 	 * Parse a single Atomic repeater condition item into [ key, operator, value, name ].
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public static function parse_item( $item ): ?array {
 		$item_val = ( is_array( $item ) && isset( $item['value'] ) && is_array( $item['value'] ) ) ? $item['value'] : $item;

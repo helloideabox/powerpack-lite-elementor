@@ -32,7 +32,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	/**
 	 * Get the Atomic Elements adapter, created on first use.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private function atomic(): Atomic_Adapter {
 		if ( null === $this->atomic_adapter ) {
@@ -133,7 +133,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	 * element's type the first time one of them carries conditions. print_element()
 	 * applies it after this action, so it is in place for that same render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Element about to render.
 	 */
@@ -152,7 +152,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	/**
 	 * Add this extension's props to the Atomic Elements props schema.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_atomic_props_schema( array $schema ): array {
 		return $this->atomic()->filter_props_schema( $schema );
@@ -161,7 +161,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	/**
 	 * Add this extension's controls to Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_atomic_controls( array $controls, $element ): array {
 		return $this->atomic()->filter_controls( $controls, $element );
@@ -170,7 +170,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	/**
 	 * Render this extension's output after an Atomic element.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function render_atomic( $element ) {
 		$this->atomic()->render( $element );
@@ -179,7 +179,7 @@ class Extension_Display_Conditions extends Extension_Base implements Atomic_Exte
 	/**
 	 * Decide from its display conditions whether an Atomic element renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_atomic_should_render( $should_render, $element ) {
 		return $this->atomic()->should_render( (bool) $should_render, $element );

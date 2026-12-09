@@ -38,7 +38,7 @@ class Instafeed extends Powerpack_Widget {
 	/**
 	 * Posts requested per page when the feed is filtered by media type.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var   int
 	 */
 	const FILTERED_PAGE_SIZE = 50;
@@ -49,7 +49,7 @@ class Instafeed extends Powerpack_Widget {
 	 * Every request blocks the render, so a filter that matches little of the
 	 * account shows fewer posts rather than walking the whole history.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var   int
 	 */
 	const MAX_FILTERED_PAGES = 4;
@@ -60,7 +60,7 @@ class Instafeed extends Powerpack_Widget {
 	 * Part of the cache key, so a change to the item format is never read back
 	 * from a cache written in the old one.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var   int
 	 */
 	const CACHE_SCHEMA_VERSION = 2;
@@ -413,7 +413,7 @@ class Instafeed extends Powerpack_Widget {
 		);
 
 		/*
-		 * Replaced by Image Aspect Ratio in x.x.x. Kept, and shown only while it is
+		 * Replaced by Image Aspect Ratio in 3.3.0. Kept, and shown only while it is
 		 * on, so widgets saved with it stay square without a resave and the editor
 		 * still shows why. Any Image Aspect Ratio choice overrides it, since that
 		 * sets the ratio on an element closer to the images.
@@ -1069,7 +1069,7 @@ class Instafeed extends Powerpack_Widget {
 	/**
 	 * Style Tab: Video Icon
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	protected function register_style_video_icon_controls() {
 		$this->start_controls_section(
@@ -2311,7 +2311,7 @@ class Instafeed extends Powerpack_Widget {
 	/**
 	 * Media Type control value, falling back to all posts.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @return string One of all, images, videos, reels.
@@ -2328,7 +2328,7 @@ class Instafeed extends Powerpack_Widget {
 	 * Reels come back from the API as media_type VIDEO; only media_product_type
 	 * tells them apart from other videos.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param array $post Post from the API.
@@ -2347,7 +2347,7 @@ class Instafeed extends Powerpack_Widget {
 	/**
 	 * Whether a post type passes the Media Type control.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param string $type   Type from get_post_media_type().
@@ -2370,7 +2370,7 @@ class Instafeed extends Powerpack_Widget {
 	/**
 	 * Whether a URL points at a video file.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param string $url URL.
@@ -2389,7 +2389,7 @@ class Instafeed extends Powerpack_Widget {
 	 * Only runs with a media type filter, and stops after MAX_FILTERED_PAGES
 	 * requests in all, since each one blocks the render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param array $response First page from the API.

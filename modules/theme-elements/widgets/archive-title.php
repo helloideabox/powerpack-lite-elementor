@@ -18,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The title of the archive being shown: a category, tag, author, date or
  * post type archive, the blog page, or the search results.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Archive_Title extends Theme_Widget {
 
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -35,7 +35,7 @@ class Archive_Title extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -45,7 +45,7 @@ class Archive_Title extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -55,7 +55,7 @@ class Archive_Title extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -65,7 +65,7 @@ class Archive_Title extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -234,7 +234,7 @@ class Archive_Title extends Theme_Widget {
 	 *
 	 * Search results use the widget's own wording, with no prefix.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $settings Widget settings.
 	 * @return array Name and prefix, both HTML; the name '' when this is no archive.
 	 */
@@ -289,7 +289,7 @@ class Archive_Title extends Theme_Widget {
 	 * Nothing on the site anywhere but an archive, the blog page or the
 	 * search results; the editor says why instead.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {

@@ -11,7 +11,7 @@ use Elementor\Controls_Manager;
  * one with is read back by PP_Site_Builder_Content_Preview.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.3.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * PP_Site_Builder_Single_Document
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Site_Builder_Single_Document extends PP_Site_Builder_Page_Document {
 	const TEMPLATE_TYPE = 'single';
@@ -31,7 +31,7 @@ class PP_Site_Builder_Single_Document extends PP_Site_Builder_Page_Document {
 	 *
 	 * One post picker per post type, since a picker searches one type.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array[]
 	 */
 	protected static function preview_controls() {
@@ -79,7 +79,7 @@ class PP_Site_Builder_Single_Document extends PP_Site_Builder_Page_Document {
 /**
  * PP_Site_Builder_Archive_Document
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Site_Builder_Archive_Document extends PP_Site_Builder_Page_Document {
 	const TEMPLATE_TYPE = 'archive';
@@ -87,7 +87,7 @@ class PP_Site_Builder_Archive_Document extends PP_Site_Builder_Page_Document {
 	/**
 	 * Pick the kind of archive the editor shows, and a term for a term archive.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array[]
 	 */
 	protected static function preview_controls() {
@@ -136,7 +136,7 @@ class PP_Site_Builder_Archive_Document extends PP_Site_Builder_Page_Document {
 /**
  * PP_Site_Builder_Search_Results_Document
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Site_Builder_Search_Results_Document extends PP_Site_Builder_Page_Document {
 	const TEMPLATE_TYPE = 'search_results';
@@ -144,7 +144,7 @@ class PP_Site_Builder_Search_Results_Document extends PP_Site_Builder_Page_Docum
 	/**
 	 * The search the editor shows results for.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array[]
 	 */
 	protected static function preview_controls() {
@@ -167,7 +167,7 @@ class PP_Site_Builder_Search_Results_Document extends PP_Site_Builder_Page_Docum
  *
  * Previews as a 404 with nothing to pick.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class PP_Site_Builder_Not_Found_Document extends PP_Site_Builder_Page_Document {
 	const TEMPLATE_TYPE = 'not_found';

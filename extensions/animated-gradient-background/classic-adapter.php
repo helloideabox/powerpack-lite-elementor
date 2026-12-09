@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Classic Elementor adapter for Animated Gradient Background Extension.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Classic_Adapter {
 	/**

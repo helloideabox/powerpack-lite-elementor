@@ -45,7 +45,7 @@ class Content_Ticker extends Powerpack_Widget {
 	 * Posts query render() runs to count the items before any markup is printed,
 	 * read back by render_source_posts().
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @var \WP_Query|null
 	 */
 	protected $posts_query = null;
@@ -134,7 +134,7 @@ class Content_Ticker extends Powerpack_Widget {
 	 *
 	 * The posts source renders a live query, so Elementor must never cache the markup.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @return bool
@@ -2463,7 +2463,7 @@ class Content_Ticker extends Powerpack_Widget {
 	/**
 	 * Render the meta line (date and time, author, category) of the current post.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param string $meta_id Id of the meta line, which the title link points aria-describedby at.
@@ -2524,7 +2524,7 @@ class Content_Ticker extends Powerpack_Widget {
 	 * and category icons used to share one render attribute key, so every legacy icon
 	 * carried the other's classes as well.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access protected
 	 *
 	 * @param string $control        Icon control name, e.g. 'select_author_icon'.

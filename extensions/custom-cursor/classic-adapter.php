@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Classic Elementor adapter for Custom Cursor Extension.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Classic_Adapter {
 
@@ -255,7 +255,7 @@ class Classic_Adapter {
 	/**
 	 * Attach custom cursor classes and script on classic element render.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function before_render( $element ): void {
 		$settings      = $element->get_settings_for_display();

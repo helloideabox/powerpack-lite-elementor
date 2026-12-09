@@ -43,7 +43,7 @@ class Extension_Animated_Gradient_Background extends Extension_Base implements A
 	/**
 	 * Get the classic Elementor adapter, created on first use.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private function classic(): Classic_Adapter {
 		if ( null === $this->classic_adapter ) {
@@ -55,7 +55,7 @@ class Extension_Animated_Gradient_Background extends Extension_Base implements A
 	/**
 	 * Get the Atomic Elements adapter, created on first use.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private function atomic(): Atomic_Adapter {
 		if ( null === $this->atomic_adapter ) {
@@ -204,7 +204,7 @@ class Extension_Animated_Gradient_Background extends Extension_Base implements A
 	/**
 	 * Add this extension's props to the Atomic Elements props schema.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_atomic_props_schema( array $schema ): array {
 		return $this->atomic()->filter_props_schema( $schema );
@@ -213,7 +213,7 @@ class Extension_Animated_Gradient_Background extends Extension_Base implements A
 	/**
 	 * Add this extension's controls to Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function filter_atomic_controls( array $controls, $element ): array {
 		return $this->atomic()->filter_controls( $controls, $element );
@@ -222,7 +222,7 @@ class Extension_Animated_Gradient_Background extends Extension_Base implements A
 	/**
 	 * Render this extension's output after an Atomic element.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function render_atomic( $element ) {
 		$this->atomic()->render( $element );

@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * In the Elementor editor's preview of a post that a Single template wraps,
  * this is where the post's own editable content goes.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Post_Content extends Theme_Widget {
 
@@ -31,14 +31,14 @@ class Post_Content extends Theme_Widget {
 	 * shows a post that shows it, stops instead of looping forever.
 	 *
 	 * @var array
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $printing = [];
 
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -48,7 +48,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -58,7 +58,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -68,7 +68,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -78,7 +78,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -226,7 +226,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Print the content.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {
@@ -277,7 +277,7 @@ class Post_Content extends Theme_Widget {
 	 * Whether the post is already being printed further up the page: it is
 	 * the document this widget sits in, or this widget is inside its content.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \WP_Post $post Post.
 	 * @return bool
 	 */
@@ -294,7 +294,7 @@ class Post_Content extends Theme_Widget {
 	/**
 	 * Print a post's content, from Elementor if it was built with it.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param \WP_Post $post Post.
 	 * @return void
 	 */

@@ -10,7 +10,7 @@
  * page templates.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.3.0
  */
 
 use PowerpackElementsLite\Classes\PP_Site_Builder_Render as Render;

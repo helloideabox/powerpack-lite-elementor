@@ -392,7 +392,7 @@ final class PP_Site_Builder_REST {
 	 * without it has nothing to build with. A site that switched every widget
 	 * off is left alone.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $group Widget group, as PP_Config::get_widget_info() keys them.
 	 * @return void
 	 */

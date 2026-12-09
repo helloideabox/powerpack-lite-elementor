@@ -16,14 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The description of the archive being shown: a category's or tag's
  * description, an author's biography, or a post type's description.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Archive_Description extends Theme_Widget {
 
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -33,7 +33,7 @@ class Archive_Description extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -43,7 +43,7 @@ class Archive_Description extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -53,7 +53,7 @@ class Archive_Description extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -63,7 +63,7 @@ class Archive_Description extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -179,7 +179,7 @@ class Archive_Description extends Theme_Widget {
 	 * Term descriptions come with paragraphs already; an author's biography
 	 * and a post type's description are plain text, so they get them here.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	private function get_description() {
@@ -205,7 +205,7 @@ class Archive_Description extends Theme_Widget {
 	 *
 	 * Nothing on the site when there is none; the editor says why instead.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {

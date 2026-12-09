@@ -8,14 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Contract for PowerPack extensions that support Elementor v4 Atomic Elements.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 interface Atomic_Extension_Interface {
 
 	/**
 	 * Append extension props to Elementor Atomic Elements schema.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param array $schema Existing Atomic props schema.
 	 * @return array
@@ -25,7 +25,7 @@ interface Atomic_Extension_Interface {
 	/**
 	 * Append extension section & controls to Atomic Elements.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param array  $controls Existing Atomic controls.
 	 * @param object $element  Atomic element instance.
@@ -36,7 +36,7 @@ interface Atomic_Extension_Interface {
 	/**
 	 * Render extension markup/styles for an Atomic Element on frontend/preview.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 *
 	 * @param object $element Atomic element instance.
 	 * @return void

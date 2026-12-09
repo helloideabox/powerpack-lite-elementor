@@ -14,7 +14,7 @@ namespace PowerpackElementsLite\Classes;
  * the store templates use it too.
  *
  * @package PowerPack Lite for Elementor
- * @since x.x.x
+ * @since 3.3.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,7 +29,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Template types this class renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	const TYPES = [ 'single', 'archive', 'search_results', 'not_found' ];
 
@@ -37,7 +37,7 @@ final class PP_Site_Builder_Render {
 	 * Template type serving this request, or ''.
 	 *
 	 * @var string
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $type = '';
 
@@ -45,7 +45,7 @@ final class PP_Site_Builder_Render {
 	 * Site Builder template serving this request.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $template = 0;
 
@@ -53,7 +53,7 @@ final class PP_Site_Builder_Render {
 	 * Post whose Elementor content renders.
 	 *
 	 * @var int
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $content = 0;
 
@@ -61,14 +61,14 @@ final class PP_Site_Builder_Render {
 	 * What page.php prints, set by whichever renderer took the request.
 	 *
 	 * @var array|null
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	private static $page = null;
 
 	/**
 	 * Initialize hooks.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function init() {
@@ -88,7 +88,7 @@ final class PP_Site_Builder_Render {
 	 * content goes to be edited. Any other template would leave nothing to
 	 * click on, so the post is edited on its own there.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function resolve() {
@@ -124,7 +124,7 @@ final class PP_Site_Builder_Render {
 	 * is the one being viewed, and the template has a Post Content widget to
 	 * put it in.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param int $template Template content ID.
 	 * @return bool
 	 */
@@ -162,7 +162,7 @@ final class PP_Site_Builder_Render {
 	 * layout, and the cart, checkout and account pages are pages only in
 	 * name. Leaving them here too means a site shows the same page in both.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public static function request_type() {
@@ -192,7 +192,7 @@ final class PP_Site_Builder_Render {
 	 * and product archives, a product search, and the cart, checkout and
 	 * account pages, order received included.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	private static function is_store_page() {
@@ -217,7 +217,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Whether a template of this type is serving the request.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $type Template type.
 	 * @return bool
 	 */
@@ -228,7 +228,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Whether the active theme is a block theme.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	public static function is_block_theme() {
@@ -242,7 +242,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * The template's styles in the head, before anything renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function enqueue_styles() {
@@ -262,7 +262,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Mark the page as one a Site Builder template renders.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param array $classes Body classes.
 	 * @return array
 	 */
@@ -275,7 +275,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * PowerPack's page template for this request.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string $template Template file WordPress chose.
 	 * @return string
 	 */
@@ -296,7 +296,7 @@ final class PP_Site_Builder_Render {
 	 * single.php would, so widgets that read the post find it. An archive's
 	 * loop is left for the widgets that list it.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public static function render_main() {
@@ -314,7 +314,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Say what page.php prints.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param string      $layout   One of PP_Site_Builder::LAYOUTS.
 	 * @param callable    $main     Prints the template.
 	 * @param string|null $header   Name passed to get_header() and get_footer(), such as 'shop'.
@@ -334,7 +334,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * What page.php prints, or null when nothing set it.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array|null
 	 */
 	public static function page() {
@@ -344,7 +344,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * The page template file.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public static function page_template() {
@@ -354,7 +354,7 @@ final class PP_Site_Builder_Render {
 	/**
 	 * Print the template, in a <main> when asked or when the page needs one.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @param bool $landmark Whether to wrap it in a <main> whatever the page asked for.
 	 * @return void
 	 */

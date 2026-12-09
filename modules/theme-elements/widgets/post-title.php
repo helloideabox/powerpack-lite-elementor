@@ -19,14 +19,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * page, the current item in a Loop Grid, or the sample post a Site Builder
  * template previews with in the editor.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Post_Title extends Theme_Widget {
 
 	/**
 	 * Widget name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_name() {
@@ -36,7 +36,7 @@ class Post_Title extends Theme_Widget {
 	/**
 	 * Widget title.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_title() {
@@ -46,7 +46,7 @@ class Post_Title extends Theme_Widget {
 	/**
 	 * Widget icon.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string
 	 */
 	public function get_icon() {
@@ -56,7 +56,7 @@ class Post_Title extends Theme_Widget {
 	/**
 	 * Widget keywords.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array
 	 */
 	public function get_keywords() {
@@ -66,7 +66,7 @@ class Post_Title extends Theme_Widget {
 	/**
 	 * Register controls.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function register_controls() {
@@ -223,7 +223,7 @@ class Post_Title extends Theme_Widget {
 	 * Nothing on the site when there is no post or it has no title; the
 	 * editor says why instead of leaving an empty box.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	protected function render_widget() {

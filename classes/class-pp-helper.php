@@ -437,7 +437,7 @@ class PP_Helper {
 	/**
 	 * Check if Elementor edit mode is active.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access public
 	 *
 	 * @param int $post_id Optional. Post ID. Default is 'null', the current post ID.
@@ -451,7 +451,7 @@ class PP_Helper {
 	/**
 	 * Check if Elementor preview mode (the editor's iframe) is active.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access public
 	 *
 	 * @param int $post_id Optional. Post ID. Default is 0, the current post ID.
@@ -997,7 +997,7 @@ class PP_Helper {
 	 * Unlike Elementor's helper this returns the markup, for callers that wrap
 	 * the image in a link first.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access public
 	 *
 	 * @param string $html Image markup, e.g. from Group_Control_Image_Size::get_attachment_image_html().
@@ -1031,7 +1031,7 @@ class PP_Helper {
 	 *
 	 * The return value is not escaped, so escape it at the point of output.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @access public
 	 *
 	 * @param int $index Position of the slide, counted from 1.

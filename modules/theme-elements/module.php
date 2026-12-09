@@ -15,14 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * template, an Elementor Pro Theme Builder template, a Loop Grid item and an
  * ordinary page alike.
  *
- * @since x.x.x
+ * @since 3.3.0
  */
 class Module extends Module_Base {
 
 	/**
 	 * Constructor.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 */
 	public function __construct() {
 		parent::__construct();
@@ -33,7 +33,7 @@ class Module extends Module_Base {
 	/**
 	 * Module is active or not.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return bool
 	 */
 	public static function is_active() {
@@ -43,7 +43,7 @@ class Module extends Module_Base {
 	/**
 	 * Get Module Name.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return string Module name.
 	 */
 	public function get_name() {
@@ -53,7 +53,7 @@ class Module extends Module_Base {
 	/**
 	 * Get Widgets.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return array Widgets.
 	 */
 	public function get_widgets() {
@@ -70,7 +70,7 @@ class Module extends Module_Base {
 	/**
 	 * Register the widgets' styles.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.0
 	 * @return void
 	 */
 	public function register_styles() {
