@@ -1,62 +1,55 @@
-(function ($) {
-    'use strict';
+/**
+ * Upgrade popup for the PowerPack Pro widgets listed, locked, in the editor panel.
+ *
+ * Elementor opens its own promotion card when a locked widget is pressed, and
+ * that card sells Elementor Pro. Pressing a locked PowerPack widget opens
+ * Elementor's promotion dialog with PowerPack's text and upgrade link instead.
+ *
+ * Runs in the editor window. The press is caught on the way down, before the
+ * widget's own mousedown handler sees it.
+ */
+( function( window, document ) {
+	'use strict';
 
-    var isEditMode = false;
-    
-    $(window).on('elementor/frontend/init', function () {
-        if ( elementorFrontend.isEditMode() ) {
-			isEditMode = true;
+	var strings = window.ppUpgradePromotion || {};
+
+	function getPowerPackPromotion( target ) {
+		var wrapper = target && target.closest ? target.closest( '.elementor-element--promotion' ) : null;
+
+		if ( ! wrapper || ! wrapper.querySelector( '.icon .power-pack-admin-icon' ) ) {
+			return null;
 		}
-		
-		if (isEditMode) {
-			parent.document.addEventListener("mousedown", function(e) {
-				var widgets = parent.document.querySelectorAll(".elementor-element--promotion");
 
-				if (widgets.length > 0) {
-					for (var i = 0; i < widgets.length; i++) {
-						if (widgets[i].contains(e.target)) {
-							var dialog = parent.document.querySelector("#elementor-element--promotion__dialog");
-							var icon = widgets[i].querySelector(".icon > i");
+		return wrapper;
+	}
 
-							if (icon.classList.toString().indexOf("ppicon") >= 0) {
-								dialog.querySelector(".dialog-buttons-action").style.display = "none";
-								e.stopImmediatePropagation();
+	document.addEventListener( 'mousedown', function( event ) {
+		var wrapper = getPowerPackPromotion( event.target ),
+			promotion = window.elementor && window.elementor.promotion,
+			titleEl,
+			widgetTitle;
 
-								if (dialog.querySelector(".pp-dialog-buttons-action") === null) {
-									var button = document.createElement("a");
-									var buttonText = document.createTextNode("Upgrade to PowerPack Pro");
-
-									button.setAttribute("href", "https://powerpackelements.com/upgrade/?utm_medium=pp-elements-lite&utm_source=pp-editor-icons&utm_campaign=pp-pro-upgrade");
-									button.setAttribute("target", "_blank");
-									button.classList.add(
-										"elementor-button",
-										"go-pro",
-										"dialog-button",
-										"dialog-action",
-										"dialog-buttons-action",
-										"pp-dialog-buttons-action"
-									);
-									button.appendChild(buttonText);
-
-									dialog.querySelector(".dialog-buttons-action").insertAdjacentHTML("afterend", button.outerHTML);
-								} else {
-									dialog.querySelector(".pp-dialog-buttons-action").style.display = "";
-								}
-							} else {
-								dialog.querySelector(".dialog-buttons-action").style.display = "";
-
-								if (dialog.querySelector(".pp-dialog-buttons-action") !== null) {
-									dialog.querySelector(".pp-dialog-buttons-action").style.display = "none";
-								}
-							}
-
-							// stop loop
-							break;
-						}
-					}
-				}
-			});
+		// Leave the press to Elementor when this Elementor has no dialog to open.
+		if ( ! wrapper || ! promotion || 'function' !== typeof promotion.showDialog ) {
+			return;
 		}
-    });
-    
-}(jQuery));
+
+		event.stopPropagation();
+
+		titleEl     = wrapper.querySelector( '.title' );
+		widgetTitle = titleEl ? titleEl.textContent.trim() : '';
+
+		promotion.showDialog( {
+			title: ( strings.title || '%s' ).replace( '%s', widgetTitle ),
+			content: ( strings.content || '' ).replace( '%s', widgetTitle ),
+			targetElement: wrapper,
+			position: {
+				blockStart: '-7'
+			},
+			actionButton: {
+				url: strings.url,
+				text: strings.button
+			}
+		} );
+	}, true );
+}( window, document ) );

@@ -782,31 +782,6 @@ class PowerpackLitePlugin {
 	}
 
 	/**
-	 * Enqueue frontend scripts
-	 *
-	 * @since 1.3.3
-	 *
-	 * @access public
-	 */
-	public function enqueue_frontend_scripts() {
-		$settings = \PowerpackElementsLite\Classes\PP_Admin_Settings::get_settings();
-		$suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
-		$path = ( PP_Helper::is_script_debug() ) ? 'assets/js/' : 'assets/js/min/';
-
-		if ( \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-			wp_enqueue_script(
-				'powerpack-upgrade',
-				POWERPACK_ELEMENTS_LITE_URL . $path . 'editor-panel-upgrade' . $suffix . '.js',
-				array(
-					'jquery',
-				),
-				POWERPACK_ELEMENTS_LITE_VER,
-				true
-			);
-		}
-	}
-
-	/**
 	 * Enqueue editor styles
 	 *
 	 * @since 1.3.3
@@ -845,6 +820,31 @@ class PowerpackLitePlugin {
 			],
 			POWERPACK_ELEMENTS_LITE_VER,
 			true
+		);
+
+		$suffix = ( PP_Helper::is_script_debug() ) ? '' : '.min';
+		$path   = ( PP_Helper::is_script_debug() ) ? 'assets/js/' : 'assets/js/min/';
+
+		// The upgrade popup for the locked PowerPack Pro widgets in the panel.
+		wp_enqueue_script(
+			'powerpack-upgrade',
+			POWERPACK_ELEMENTS_LITE_URL . $path . 'editor-panel-upgrade' . $suffix . '.js',
+			[],
+			POWERPACK_ELEMENTS_LITE_VER,
+			true
+		);
+
+		wp_localize_script(
+			'powerpack-upgrade',
+			'ppUpgradePromotion',
+			[
+				/* translators: %s: widget name. */
+				'title'   => __( '%s Widget', 'powerpack-lite-for-elementor' ),
+				/* translators: %s: widget name. */
+				'content' => __( '%s is a PowerPack Pro widget. Upgrade to PowerPack Pro to use it, along with every other Pro widget and extension.', 'powerpack-lite-for-elementor' ),
+				'button'  => __( 'Upgrade to PowerPack Pro', 'powerpack-lite-for-elementor' ),
+				'url'     => 'https://powerpackelements.com/upgrade/?utm_medium=pp-elements-lite&utm_source=pp-editor-icons&utm_campaign=pp-pro-upgrade',
+			]
 		);
 	}
 
@@ -973,7 +973,6 @@ class PowerpackLitePlugin {
 
 		add_action( 'elementor/preview/enqueue_styles', [ $this, 'enqueue_editor_preview_styles' ] );
 
-		add_action( 'elementor/frontend/after_register_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 		add_action( 'elementor/frontend/after_enqueue_styles', [ $this, 'enqueue_frontend_styles' ] );
 
 		add_filter( 'elementor/editor/localize_settings', [ $this, 'get_promotion_widgets' ] );

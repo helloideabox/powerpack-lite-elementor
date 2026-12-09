@@ -20,6 +20,7 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * Enhancement: Instagram Feed - Reels and videos are now marked with a play icon that can be styled or hidden, and with Lightbox on they open on Instagram instead of showing a still image
 * Enhancement: Instagram Feed - Added a Media Type option to show all posts, photos only, reels and videos only, or reels only
 * Enhancement: Instagram Feed - Added a responsive Image Aspect Ratio option for the Grid and Carousel layouts, which crops every image to the same shape. It replaces Square Images; feeds that use Square Images stay square
+* Enhancement: Editor - PowerPack widgets are now marked with the PowerPack icon in the widgets panel and in the Navigator (Structure panel)
 * Fix: Advanced Accordion, Content Reveal, Posts - Saved templates and posts built with Elementor 4 elements showed without their styles. They are now styled on the page, and in the editor as soon as a template is picked
 * Fix: Advanced Accordion - With WPML, a Saved Section, Saved Widget or Saved Page Template was shown in the original language on translated pages
 * Fix: Advanced Accordion - Items Gap was also added below the last item, leaving extra space under the widget
