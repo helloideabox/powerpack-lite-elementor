@@ -290,7 +290,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 3.3.0 - TBD =
+= 3.3.0 - December 9, 2026 =
 *	New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
 *	New: Site Builder - A new Single template can be set to show on several post types at once, and picking all pages shows a warning, since pages designed with Elementor would also be placed inside the template
 *	New: Site Builder - Preview options in the Elementor editor for the new templates: the post, archive or search term the template is previewed with
