@@ -173,7 +173,7 @@ try {
 		pp_check( 'the chosen size', false !== strpos( $html, 'width="' . $small[1] . '"' ), true );
 
 		$html = sbw_render( Featured_Image::class, [ 'link_to' => 'post' ] );
-		pp_check( 'linked to the post, link hugging the image', 1 === preg_match( '#<a href="' . preg_quote( esc_url( get_permalink( $with_image ) ), '#' ) . '"[^>]*><img#', $html ) && false !== strpos( $html, '/></a>' ), true );
+		pp_check( 'linked to the post, link hugging the image', 1 === preg_match( '#<a href="' . preg_quote( esc_url( get_permalink( $with_image ) ), '#' ) . '"[^>]*><img#', $html ) && 1 === preg_match( '#<img\b[^>]*></a>#', $html ), true );
 
 		$no_alt = function ( $value, $object_id, $meta_key ) use ( $thumb ) {
 			return $object_id === $thumb && '_wp_attachment_image_alt' === $meta_key ? [ '' ] : $value;
