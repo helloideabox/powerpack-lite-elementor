@@ -2,7 +2,6 @@
 Release date: TBD
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache
 
-* Security Fix: Advanced Accordion, Wrapper Link - Improved code security
 * Security Fix: Custom Cursor - Improved code security in the cursor image, cursor text and CSS selector options
 * Security Fix: Posts, Content Ticker - Improved code security
 * New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
@@ -26,7 +25,6 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * Fix: Advanced Accordion - Items Gap was also added below the last item, leaving extra space under the widget
 * Fix: Advanced Accordion - A tab set to Active as Default showed its Normal title and toggle icon colors until the page finished loading
 * Fix: Advanced Accordion - With both toggle icons cleared, an empty toggle icon box was still shown
-* Fix: Carousels - With a custom Slider Speed, slides that came into view after the first set could not be hovered or clicked (for example, Team Member Carousel did not show the description on hover), and the slide change was not animated
 * Fix: Content Ticker - The Arrows Hover Color and Post Meta Hover Color options had no effect on SVG icons
 * Fix: Content Ticker - Post Meta Items Spacing set in em, rem or a custom unit was applied as px
 * Fix: Content Ticker - With Elementor's element cache active, the ticker kept showing the posts from when it was first cached instead of the latest ones
@@ -39,6 +37,12 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * Fix: Site Builder - Headers and footers built with Elementor 4 elements showed without their styles
 * Development: Posts - Skin_Base::get_masonry_classes() is deprecated, as the widget no longer uses it
 * Development: Added PP_Helper::kses_image() to escape image markup without stripping the srcset, sizes and decoding attributes that wp_kses_post() removes. It honours Elementor's elementor/extended_allowed_html_tags/image filter
+
+== 3.2.3 ==
+Release date: December 7, 2026
+
+* Fix: Carousels - With a custom Slider Speed, slides that came into view after the first set could not be hovered or clicked (for example, Team Member Carousel did not show the description on hover), and the slide change was not animated
+* Security Fix: Advanced Accordion, Custom Cursor, Image Gallery, Wrapper Link - Improved code security
 
 == 3.2.2 ==
 Release date: November 26, 2026
