@@ -1023,6 +1023,31 @@ class PP_Helper {
 	}
 
 	/**
+	 * Stop request-derived text from being run as a shortcode.
+	 *
+	 * Widget output in post content goes through the_content, where core runs
+	 * do_shortcode() over it, HTML attributes included. Escaping functions keep
+	 * square brackets, so a visitor's ?s= value printed in a widget would run
+	 * any shortcode it contains. Encoding the brackets prevents that; browsers
+	 * still show them as [ and ].
+	 *
+	 * The hex form is used because core turns &#91; and &#93; back into
+	 * literal brackets at the end of do_shortcode(), where a later shortcode
+	 * pass could still find them.
+	 *
+	 * Call it on markup that is already escaped.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param string $html Escaped text or markup.
+	 * @return string
+	 */
+	public static function neutralize_shortcodes( $html ) {
+		return str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], (string) $html );
+	}
+
+	/**
 	 * Accessible label for one slide, for widgets that print it in PHP.
 	 *
 	 * Built from the msgid Swiper's a11y module is given ('slideLabel' in

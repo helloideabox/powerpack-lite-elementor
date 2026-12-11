@@ -5641,7 +5641,10 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			<?php } ?>
 
 			<?php if ( 'yes' === $settings['show_search_form'] ) { ?>
-				<?php get_search_form(); ?>
+				<?php
+				// The form reflects the visitor's ?s= value; keep it out of the_content's shortcode pass.
+				echo PP_Helper::neutralize_shortcodes( get_search_form( [ 'echo' => false ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core search form, escaped by core.
+				?>
 			<?php } ?>
 		</div>
 		<?php

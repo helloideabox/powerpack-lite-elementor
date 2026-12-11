@@ -1,3 +1,8 @@
+== 3.3.1 ==
+Release date: TBD
+
+* Security Fix: Posts, Archive Title - Improved code security in the search form and search query output
+
 == 3.3.0 ==
 Release date: December 9, 2026
 Important: After updating, please go to Elementor > Tools > Regenerate Files & Data and click "Regenerate Files" to flush the CSS cache

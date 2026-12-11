@@ -243,7 +243,7 @@ class Archive_Title extends Theme_Widget {
 			$format = isset( $settings['search_title'] ) && '' !== trim( $settings['search_title'] ) ? $settings['search_title'] : esc_html__( 'Search results for: {query}', 'powerpack-lite-for-elementor' );
 
 			return [
-				'name'   => str_replace( '{query}', '<span class="pp-archive-title-query">' . esc_html( get_search_query( false ) ) . '</span>', esc_html( $format ) ),
+				'name'   => str_replace( '{query}', '<span class="pp-archive-title-query">' . PP_Helper::neutralize_shortcodes( esc_html( get_search_query( false ) ) ) . '</span>', esc_html( $format ) ),
 				'prefix' => '',
 			];
 		}
