@@ -1023,6 +1023,53 @@ class PP_Helper {
 	}
 
 	/**
+	 * Encode square brackets in a form plugin's rendered HTML.
+	 *
+	 * Form widgets print a form plugin's markup inside the Elementor content,
+	 * which WordPress runs through do_shortcode() again on the_content. After a
+	 * failed non-AJAX submission the form plugin re-fills its fields with the
+	 * posted values, so a visitor could type a shortcode into a field and have
+	 * it run on the page. The plain form shortcode is safe from this because
+	 * WordPress never re-scans shortcode output; encoding the brackets gives
+	 * the widget the same result. Browsers decode &#91; and &#93; in text,
+	 * attribute values and <textarea>, so the form looks and submits the same.
+	 *
+	 * <script> and <style> contents are left as they are: entities are not
+	 * decoded there, and form plugins print inline JS that uses brackets.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param string $html Rendered form markup.
+	 * @return string Markup with [ and ] encoded outside <script> and <style>.
+	 */
+	public static function encode_shortcode_brackets( $html ) {
+		if ( ! is_string( $html ) || ( false === strpos( $html, '[' ) && false === strpos( $html, ']' ) ) ) {
+			return (string) $html;
+		}
+
+		$parts = preg_split( '#(<(script|style)\b.*?</\2\s*>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+
+		if ( false === $parts ) {
+			return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $html );
+		}
+
+		$output = '';
+		$count  = count( $parts );
+
+		// With two capture groups each match adds the whole block, then the tag name.
+		for ( $i = 0; $i < $count; $i += 3 ) {
+			$output .= str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $parts[ $i ] );
+
+			if ( isset( $parts[ $i + 1 ] ) ) {
+				$output .= $parts[ $i + 1 ];
+			}
+		}
+
+		return $output;
+	}
+
+	/**
 	 * Stop request-derived text from being run as a shortcode.
 	 *
 	 * Widget output in post content goes through the_content, where core runs

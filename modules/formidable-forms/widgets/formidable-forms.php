@@ -1824,7 +1824,7 @@ class Formidable_Forms extends Powerpack_Widget {
 						$pp_form_description = 0;
 					}
 
-					echo do_shortcode( '[formidable id=' . absint( $settings['contact_form_list'] ) . ' title=' . $pp_form_title . ' description=' . $pp_form_description . ' ajax=true]' );
+					echo PP_Helper::encode_shortcode_brackets( do_shortcode( '[formidable id=' . absint( $settings['contact_form_list'] ) . ' title=' . $pp_form_title . ' description=' . $pp_form_description . ' ajax=true]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
 					?>
 				</div>
 				<?php

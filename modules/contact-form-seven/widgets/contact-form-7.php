@@ -1488,12 +1488,14 @@ class Contact_Form_7 extends Powerpack_Widget {
 						</div>
 					<?php } ?>
 					<?php
-					echo do_shortcode(
-						sprintf(
-							'[contact-form-7 id="%1$s" html_title="%2$s"]',
-							absint( $settings['contact_form_list'] ),
-							// esc_attr() leaves square brackets alone, and a "]" would end the shortcode early.
-							esc_attr( str_replace( array( '[', ']' ), '', $form_accessible_name ) )
+					echo PP_Helper::encode_shortcode_brackets( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
+						do_shortcode(
+							sprintf(
+								'[contact-form-7 id="%1$s" html_title="%2$s"]',
+								absint( $settings['contact_form_list'] ),
+								// esc_attr() leaves square brackets alone, and a "]" would end the shortcode early.
+								esc_attr( str_replace( array( '[', ']' ), '', $form_accessible_name ) )
+							)
 						)
 					);
 					?>

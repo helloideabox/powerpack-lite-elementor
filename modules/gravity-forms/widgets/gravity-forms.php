@@ -2597,7 +2597,7 @@ class Gravity_Forms extends Powerpack_Widget {
 						array( $form_id )
 					);
 
-					echo do_shortcode( '[gravityform id="' . absint( $form_id ) . '" title="' . $form_title . '" description="' . $form_description . '" ajax="' . $form_ajax . '"' . ' ' . $shortcode_attrs . ']' );
+					echo PP_Helper::encode_shortcode_brackets( do_shortcode( '[gravityform id="' . absint( $form_id ) . '" title="' . $form_title . '" description="' . $form_description . '" ajax="' . $form_ajax . '"' . ' ' . $shortcode_attrs . ']' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
 					?>
 					<div id="pp-gravity-form-status-<?php echo esc_attr( $widget_id ); ?>" class="elementor-screen-only" role="status" aria-live="polite" aria-atomic="true"></div>
 					<?php if ( 'icon' === $select_arrow && ! empty( $settings['select_arrow_icon']['value'] ) ) { ?>

@@ -1853,7 +1853,11 @@ class WPforms extends Powerpack_Widget {
 					<?php } ?>
 				</div>
 			<?php } ?>
-			<?php echo wpforms_display( $settings['contact_form_list'], $pp_form_title, $pp_form_description ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php
+			ob_start();
+			wpforms_display( $settings['contact_form_list'], $pp_form_title, $pp_form_description );
+			echo PP_Helper::encode_shortcode_brackets( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
+			?>
 			<div id="pp-wpforms-status-<?php echo esc_attr( $widget_id ); ?>" class="elementor-screen-only" role="status" aria-live="polite" aria-atomic="true"></div>
 		</div>
 		<?php

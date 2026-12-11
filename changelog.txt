@@ -2,6 +2,7 @@
 Release date: TBD
 
 * Security Fix: Posts, Archive Title - Improved code security in the search form and search query output
+* Security Fix: Contact Form 7, Fluent Forms, Formidable Forms, Forminator, Gravity Forms, Ninja Forms, WPForms - Improved code security in the rendered form output
 
 == 3.3.0 ==
 Release date: December 9, 2026

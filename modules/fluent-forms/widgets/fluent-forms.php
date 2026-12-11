@@ -1556,7 +1556,7 @@ class Fluent_Forms extends Powerpack_Widget {
 							<?php } ?>
 						</div>
 					<?php } ?>
-					<?php echo do_shortcode( '[fluentform id="' . absint( $settings['contact_form_list'] ) . '" ]' ); ?>
+					<?php echo PP_Helper::encode_shortcode_brackets( do_shortcode( '[fluentform id="' . absint( $settings['contact_form_list'] ) . '" ]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup. ?>
 				</div>
 				<?php
 			} else {

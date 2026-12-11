@@ -1580,7 +1580,7 @@ class Ninja_Forms extends Powerpack_Widget {
 					<?php
 						$form_id = absint( $settings['contact_form_list'] );
 
-						echo do_shortcode( '[ninja_form id="' . $form_id . '" ]' );
+						echo PP_Helper::encode_shortcode_brackets( do_shortcode( '[ninja_form id="' . $form_id . '" ]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
 					?>
 					<div id="pp-ninja-forms-status-<?php echo esc_attr( $widget_id ); ?>" class="elementor-screen-only" role="status" aria-live="polite" aria-atomic="true"></div>
 				</div>

@@ -2489,9 +2489,9 @@ class Forminator_Forms extends Powerpack_Widget {
 					$form_id    = absint( $settings['contact_form_list'] );
 					$is_preview = PP_Helper::is_edit_mode();
 					if ( function_exists( 'forminator_form' ) ) {
-						echo forminator_form( $form_id, $is_preview ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo PP_Helper::encode_shortcode_brackets( forminator_form( $form_id, $is_preview ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					} else {
-						echo do_shortcode( '[forminator_form id="' . $form_id . '"]' );
+						echo PP_Helper::encode_shortcode_brackets( do_shortcode( '[forminator_form id="' . $form_id . '"]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form plugin markup.
 					}
 					?>
 					<div id="pp-forminator-forms-status-<?php echo esc_attr( $widget_id ); ?>" class="elementor-screen-only" role="status" aria-live="polite" aria-atomic="true"></div>
