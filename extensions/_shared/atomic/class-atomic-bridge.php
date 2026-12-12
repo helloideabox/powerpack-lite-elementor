@@ -48,13 +48,28 @@ class Atomic_Bridge {
 	private static array $style_section_builders = [];
 
 	/**
-	 * Check whether Elementor AtomicWidgets classes are available.
+	 * Check whether Elementor Atomic Elements are available and switched on.
+	 *
+	 * The AtomicWidgets classes ship with Elementor whether or not the Atomic Elements
+	 * experiment is active, but the editor packages our controls script depends on
+	 * (elementor-v2-editor-editing-panel, -controls, -props) are only registered when it is.
 	 *
 	 * @since 3.3.0
 	 */
 	public static function is_atomic_available(): bool {
-		return class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Section' )
-			&& class_exists( '\Elementor\Modules\AtomicWidgets\PropDependencies\Manager' );
+		if ( ! class_exists( '\Elementor\Modules\AtomicWidgets\Controls\Section' )
+			|| ! class_exists( '\Elementor\Modules\AtomicWidgets\PropDependencies\Manager' )
+		) {
+			return false;
+		}
+
+		if ( class_exists( '\Elementor\Modules\AtomicWidgets\Module' )
+			&& method_exists( '\Elementor\Modules\AtomicWidgets\Module', 'is_active' )
+		) {
+			return \Elementor\Modules\AtomicWidgets\Module::is_active();
+		}
+
+		return true;
 	}
 
 	/**
