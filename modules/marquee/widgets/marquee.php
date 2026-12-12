@@ -3,6 +3,7 @@ namespace PowerpackElementsLite\Modules\Marquee\Widgets;
 
 use PowerpackElementsLite\Base\Powerpack_Widget;
 use PowerpackElementsLite\Classes\PP_Config;
+use PowerpackElementsLite\Classes\PP_Helper;
 use PowerpackElementsLite\Classes\PP_Posts_Helper;
 use PowerpackElementsLite\Modules\Posts\Module as Posts_Module;
 
@@ -1836,10 +1837,11 @@ class Marquee extends Powerpack_Widget {
 			case 'date':
 				return [ 'type' => 'text', 'value' => get_the_date( '', $post_id ) ];
 			case 'author':
-				return [ 'type' => 'text', 'value' => get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) ) ];
+				return [ 'type' => 'text', 'value' => PP_Helper::neutralize_shortcodes( get_the_author_meta( 'display_name', get_post_field( 'post_author', $post_id ) ) ) ];
 			case 'title':
 			default:
-				return [ 'type' => 'text', 'value' => get_the_title( $post_id ) ];
+				// Printed in the host page's content; keep the brackets out of the_content's shortcode pass.
+				return [ 'type' => 'text', 'value' => PP_Helper::neutralize_shortcodes( get_the_title( $post_id ) ) ];
 		}
 	}
 
@@ -1905,7 +1907,7 @@ class Marquee extends Powerpack_Widget {
 					'_id'                 => 'ppm' . $i,
 					'item_link'           => $link,
 					'fields'              => $fields,
-					'link_label_fallback' => get_the_title( $post_id ),
+					'link_label_fallback' => PP_Helper::neutralize_shortcodes( get_the_title( $post_id ) ),
 				];
 
 				$i++;

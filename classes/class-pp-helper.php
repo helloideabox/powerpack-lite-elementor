@@ -1031,16 +1031,22 @@ class PP_Helper {
 	 * posted values, so a visitor could type a shortcode into a field and have
 	 * it run on the page. The plain form shortcode is safe from this because
 	 * WordPress never re-scans shortcode output; encoding the brackets gives
-	 * the widget the same result. Browsers decode &#91; and &#93; in text,
+	 * the widget the same result. Browsers decode the entities in text,
 	 * attribute values and <textarea>, so the form looks and submits the same.
 	 *
+	 * The hex form is used, as in neutralize_shortcodes(): core turns &#91;
+	 * and &#93; back into brackets at the end of do_shortcode(), so a form in
+	 * a template inserted with a shortcode would be decoded by that inner pass
+	 * and run by the_content's.
+	 *
 	 * <script> and <style> contents are left as they are: entities are not
-	 * decoded there, and form plugins print inline JS that uses brackets.
+	 * decoded there, and form plugins and themes print inline JS that uses
+	 * brackets. The core search form goes through here for the same reason.
 	 *
 	 * @since x.x.x
 	 * @access public
 	 *
-	 * @param string $html Rendered form markup.
+	 * @param string $html Rendered form or search form markup.
 	 * @return string Markup with [ and ] encoded outside <script> and <style>.
 	 */
 	public static function encode_shortcode_brackets( $html ) {
@@ -1051,7 +1057,7 @@ class PP_Helper {
 		$parts = preg_split( '#(<(script|style)\b.*?</\2\s*>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 
 		if ( false === $parts ) {
-			return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $html );
+			return self::neutralize_shortcodes( $html );
 		}
 
 		$output = '';
@@ -1059,7 +1065,7 @@ class PP_Helper {
 
 		// With two capture groups each match adds the whole block, then the tag name.
 		for ( $i = 0; $i < $count; $i += 3 ) {
-			$output .= str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $parts[ $i ] );
+			$output .= self::neutralize_shortcodes( $parts[ $i ] );
 
 			if ( isset( $parts[ $i + 1 ] ) ) {
 				$output .= $parts[ $i + 1 ];
@@ -1092,6 +1098,48 @@ class PP_Helper {
 	 */
 	public static function neutralize_shortcodes( $html ) {
 		return str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], (string) $html );
+	}
+
+	/**
+	 * Whether the shortcodes in a queried post's content may run where a widget prints it.
+	 *
+	 * A posts widget prints another post's content inside the host page, so
+	 * its shortcodes run with the page as the context. That is only right for
+	 * content written by someone who could have put the same shortcode in a
+	 * post: an author with edit_posts. Front-end content, such as a bbPress
+	 * topic or reply from a forum Participant, is shown as text on its own
+	 * page, so it is shown the same way here. bbPress topics and replies
+	 * never run shortcodes on their own page, whoever wrote them.
+	 *
+	 * @since x.x.x
+	 * @access public
+	 *
+	 * @param int|WP_Post|null $post Post ID or object. Defaults to the global post.
+	 * @return bool
+	 */
+	public static function post_can_run_shortcodes( $post = null ) {
+		$post = get_post( $post );
+
+		if ( ! $post ) {
+			return false;
+		}
+
+		$text_only_types = [
+			function_exists( 'bbp_get_topic_post_type' ) ? bbp_get_topic_post_type() : 'topic',
+			function_exists( 'bbp_get_reply_post_type' ) ? bbp_get_reply_post_type() : 'reply',
+		];
+
+		$can_run = ! in_array( $post->post_type, $text_only_types, true ) && user_can( (int) $post->post_author, 'edit_posts' );
+
+		/**
+		 * Filters whether a queried post's shortcodes run when a widget prints its content.
+		 *
+		 * @since x.x.x
+		 *
+		 * @param bool    $can_run Whether the shortcodes run.
+		 * @param WP_Post $post    The queried post.
+		 */
+		return (bool) apply_filters( 'ppe_post_can_run_shortcodes', $can_run, $post );
 	}
 
 	/**

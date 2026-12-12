@@ -4316,10 +4316,11 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * @return string Author name or link HTML.
 	 */
 	protected function get_post_author( $author_link = '' ) {
+		// Display names are free text the author edits; keep their brackets out of the_content's shortcode pass.
 		if ( 'yes' === $author_link ) {
-			return get_the_author_posts_link();
+			return PP_Helper::neutralize_shortcodes( get_the_author_posts_link() );
 		} else {
-			return get_the_author();
+			return PP_Helper::neutralize_shortcodes( get_the_author() );
 		}
 	}
 
@@ -4514,7 +4515,8 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 		}
 
 		$post_id    = get_the_ID();
-		$post_title = get_the_title();
+		// The title is printed in the host page's content; keep its brackets out of the_content's shortcode pass.
+		$post_title = PP_Helper::neutralize_shortcodes( get_the_title() );
 		/**
 		 * Post Title Filter
 		 *
@@ -4607,7 +4609,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 	 * @return array Attributes for the image <a>.
 	 */
 	protected function get_image_link_a11y_attributes() {
-		$title_attr = the_title_attribute( 'echo=0' );
+		$title_attr = PP_Helper::neutralize_shortcodes( the_title_attribute( 'echo=0' ) );
 		$attributes = [ 'title' => $title_attr ];
 
 		if ( 'yes' === $this->get_instance_value( 'post_title' ) && 'yes' === $this->get_instance_value( 'post_title_link' ) ) {
@@ -4804,13 +4806,20 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 				// Split to pages.
 				setup_postdata( $post );
 
-				/** This filter is documented in wp-includes/post-template.php */
-				// PHPCS - `get_the_content` is safe.
-				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress hook.
-				$content = apply_filters( 'the_content', get_the_content() );
+				$content = get_the_content();
 
+				// Front-end content (e.g. a bbPress topic) shows its shortcodes as text, as on its own page.
+				if ( ! PP_Helper::post_can_run_shortcodes( $post ) ) {
+					$content = PP_Helper::neutralize_shortcodes( $content );
+				}
+
+				/** This filter is documented in wp-includes/post-template.php */
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress hook.
+				$content = apply_filters( 'the_content', $content );
+
+				// The host page's the_content runs do_shortcode again, which would run [[escaped]] shortcodes.
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is already escaped by the_content.
-				echo $content;
+				echo PP_Helper::encode_shortcode_brackets( $content );
 
 				wp_link_pages( [
 					'before' => '<div class="page-links elementor-page-links"><span class="page-links-title elementor-page-links-title">' . esc_html__( 'Pages:', 'powerpack-lite-for-elementor' ) . '</span>',
@@ -4900,13 +4909,14 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 					'2.9.10'
 				);
 
+				// Shortcodes are dropped, as in core's excerpt, and leftover brackets kept out of the_content's shortcode pass.
 				$post_content = wp_trim_words(
-					get_the_content(),
+					strip_shortcodes( get_the_content() ),
 					$content_length,
 					$more
 				);
 
-				echo wp_kses_post( $post_content );
+				echo PP_Helper::neutralize_shortcodes( wp_kses_post( $post_content ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses_post().
 			} else {
 				add_filter( 'excerpt_length', [ $this, 'pp_excerpt_length_filter' ], 20 );
 				add_filter( 'excerpt_more', [ $this, 'pp_excerpt_more_filter' ], 20 );
@@ -5019,7 +5029,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			'2.9.10'
 		);
 
-		$title_attribute = the_title_attribute( 'echo=0' );
+		$title_attribute = PP_Helper::neutralize_shortcodes( the_title_attribute( 'echo=0' ) );
 		$visible_text    = trim( wp_strip_all_tags( (string) $button_text ) );
 
 		/*
@@ -5643,7 +5653,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			<?php if ( 'yes' === $settings['show_search_form'] ) { ?>
 				<?php
 				// The form reflects the visitor's ?s= value; keep it out of the_content's shortcode pass.
-				echo PP_Helper::neutralize_shortcodes( get_search_form( [ 'echo' => false ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core search form, escaped by core.
+				echo PP_Helper::encode_shortcode_brackets( get_search_form( [ 'echo' => false ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core search form, escaped by core.
 				?>
 			<?php } ?>
 		</div>
@@ -5968,7 +5978,7 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 							$query->the_post();
 
 							if ( 1 === $i ) {
-								$first_post_title = get_the_title();
+								$first_post_title = PP_Helper::neutralize_shortcodes( get_the_title() );
 							}
 
 							$this->render_post_body();

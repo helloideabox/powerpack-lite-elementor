@@ -274,7 +274,8 @@ class PP_Posts_Helper {
 			$excerpt = implode( ' ', $excerpt );
 		}
 
-		$excerpt = preg_replace( '`[[^]]*]`', '', $excerpt );
+		// Drops bracketed text, so a shortcode in a manual excerpt cannot run in the host page.
+		$excerpt = preg_replace( '`\[[^\]]*\]`', '', $excerpt );
 
 		return $excerpt;
 	}

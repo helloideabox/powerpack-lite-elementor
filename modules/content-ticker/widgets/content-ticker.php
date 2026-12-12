@@ -2374,7 +2374,8 @@ class Content_Ticker extends Powerpack_Widget {
 				);
 			}
 
-			$item_label = wp_strip_all_tags( get_the_title() );
+			// Titles are printed in the host page's content; keep their brackets out of the_content's shortcode pass.
+			$item_label = PP_Helper::neutralize_shortcodes( wp_strip_all_tags( get_the_title() ) );
 
 			if ( 1 === $i ) {
 				$this->first_slide_label = $item_label;
@@ -2440,9 +2441,9 @@ class Content_Ticker extends Powerpack_Widget {
 							if ( $has_meta ) {
 								$this->add_render_attribute( $post_link_key, 'aria-describedby', $meta_id );
 							}
-							?><a <?php $this->print_render_attribute_string( $post_link_key ); ?>><?php echo wp_kses_post( get_the_title() ); ?></a><?php
+							?><a <?php $this->print_render_attribute_string( $post_link_key ); ?>><?php echo PP_Helper::neutralize_shortcodes( wp_kses_post( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses_post(). ?></a><?php
 						} else {
-							echo wp_kses_post( get_the_title() );
+							echo PP_Helper::neutralize_shortcodes( wp_kses_post( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses_post().
 						}
 						?>
 					</<?php echo esc_html( $title_tag ); ?>>
@@ -2497,7 +2498,7 @@ class Content_Ticker extends Powerpack_Widget {
 				<span class="pp-content-author">
 					<?php $this->render_meta_icon( 'select_author_icon', 'author_icon', 'fa fa-user' ); ?>
 					<span class="elementor-screen-only"><?php esc_html_e( 'Author:', 'powerpack-lite-for-elementor' ); ?></span>
-					<?php echo esc_html( get_the_author() ); ?>
+					<?php echo PP_Helper::neutralize_shortcodes( esc_html( get_the_author() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by esc_html(). ?>
 				</span>
 			<?php } ?>
 			<?php if ( 'yes' === $settings['post_category'] ) { ?>

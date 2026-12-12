@@ -2376,7 +2376,7 @@ class Woo_Products extends Powerpack_Widget {
 			'<%1$s class="%2$s">%3$s</%1$s>',
 			esc_html( $title_tag ),
 			esc_attr( apply_filters( 'woocommerce_product_loop_title_classes', 'woocommerce-loop-product__title' ) ),
-			esc_html( get_the_title() )
+			PP_Helper::neutralize_shortcodes( esc_html( get_the_title() ) )
 		);
 
 		if ( 'yes' === $settings['link_title'] ) {
