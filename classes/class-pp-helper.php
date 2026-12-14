@@ -1043,7 +1043,7 @@ class PP_Helper {
 	 * decoded there, and form plugins and themes print inline JS that uses
 	 * brackets. The core search form goes through here for the same reason.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.1
 	 * @access public
 	 *
 	 * @param string $html Rendered form or search form markup.
@@ -1090,7 +1090,7 @@ class PP_Helper {
 	 *
 	 * Call it on markup that is already escaped.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.1
 	 * @access public
 	 *
 	 * @param string $html Escaped text or markup.
@@ -1111,7 +1111,7 @@ class PP_Helper {
 	 * page, so it is shown the same way here. bbPress topics and replies
 	 * never run shortcodes on their own page, whoever wrote them.
 	 *
-	 * @since x.x.x
+	 * @since 3.3.1
 	 * @access public
 	 *
 	 * @param int|WP_Post|null $post Post ID or object. Defaults to the global post.
@@ -1134,7 +1134,7 @@ class PP_Helper {
 		/**
 		 * Filters whether a queried post's shortcodes run when a widget prints its content.
 		 *
-		 * @since x.x.x
+		 * @since 3.3.1
 		 *
 		 * @param bool    $can_run Whether the shortcodes run.
 		 * @param WP_Post $post    The queried post.
