@@ -13,7 +13,7 @@ Free Elementor header footer builder, theme templates, 45+ widgets, Instagram fe
 
 == Description ==
 
-[PowerPack Elements](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) is a free addon for Elementor that includes a **Site Builder,** **45+ Widgets**, **7 Form Stylers**, & **4 Extensions**.
+[PowerPack Elements](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) is a free addon for Elementor that includes a **Site Builder,** **45+ Widgets**, **7 Form Stylers** and **4 Extensions**.
 
 It lets you create Custom Headers, Footers, Single Post Layouts, Archive Pages, and 404 Pages with Elementor. You can also style Contact Form 7, WPForms, and Gravity Forms without writing any code. Use Display Conditions to show or hide page elements as needed.
 
