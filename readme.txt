@@ -1,4 +1,4 @@
-=== PowerPack Addons for Elementor: Header Footer Builder, Form Styler and Widgets ===
+=== PowerPack Addons for Elementor: Header Footer Builder, Form Styler & Widgets ===
 Contributors: ideaboxcreations, simrandeep, puneetsahalot, ibachal, jainnidhi, nirbhay18, wpamitkumar
 Tags: elementor addons, elementor widgets, elementor templates, header footer builder, form styler
 Requires at least: 6.8
@@ -13,43 +13,47 @@ Free Elementor header footer builder, theme templates, 45+ widgets, Instagram fe
 
 == Description ==
 
-[PowerPack](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) is a free Elementor addon with a Site Builder, 45+ widgets, 7 form stylers and 4 extensions. Build your header, footer, single post, archive and 404 page templates with the free version of Elementor, style Contact Form 7, WPForms and Gravity Forms without code, and show or hide any element with display conditions.
+[PowerPack Elements](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) is a free addon for Elementor that includes a **Site Builder,** **45+ Widgets**, **7 Form Stylers**, & **4 Extensions**.
 
-Every widget is ready for Elementor 4, works with the keyboard alone, and loads its code only on pages that use it. More than 70,000 sites use PowerPack.
+It lets you create Custom Headers, Footers, Single Post Layouts, Archive Pages, and 404 Pages with Elementor. You can also style Contact Form 7, WPForms, and Gravity Forms without writing any code. Use Display Conditions to show or hide page elements as needed.
 
-[Widget demos](https://powerpackelements.com/elementor-widgets/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) | [Documentation](https://powerpackelements.com/docs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) | [Free support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/) | [Free vs Pro](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link)
+Every widget is compatible with Elementor 4, supports keyboard navigation, and loads its code only on pages where it's used. PowerPack is used on more than 70,000 websites.
+
+[Widget Demos](https://powerpackelements.com/elementor-widgets/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) | [Documentation](https://powerpackelements.com/docs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) | [Free Support Forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/) | [Free vs Pro](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link)
 
 ## Why Choose PowerPack?
 
-* **A free theme builder** - Headers, footers, single, archive, search results and 404 templates without Elementor Pro.
-* **Ready for Elementor 4 (V4)** - Tested with the Atomic editor. Free extensions work on V4 atomic elements, and widgets support Dynamic Tags.
-* **Accessible by default** - ARIA roles and labels, full keyboard support, and reduced motion respected by carousels and charts.
-* **Lightweight and modular** - Switch off anything you do not use. Scripts and styles load only where a widget is used.
-* **Built for real projects** - Thoughtful styling controls for every part of a widget, responsive settings, and no custom CSS needed.
+* **Free Theme Builder** - Create custom headers, footers, single, archive, search results, and 404 page templates without needing Elementor Pro.
+* **Compatible with Elementor 4 (V4)** - Tested with the Atomic Editor. Free extensions work with V4 atomic elements, and widgets support Dynamic Tags.
+* **Accessibility Support** - Navigate widgets using a keyboard, with ARIA roles and labels for better accessibility. Carousels and charts also respect reduced motion settings.
+* **Lightweight and Flexible** - Disable the features you don't need. Scripts and styles load only on pages where the corresponding widget is used.
+* **Easy to Customize** - Adjust widget styles and settings to match your design. You also get responsive controls for different screen sizes, without writing custom CSS.
 
-## Who Is PowerPack For?
+## Who Can Use PowerPack?
 
-* **Site owners and bloggers** who want a custom header, footer and blog layout without paying for Elementor Pro.
-* **Freelancers and agencies** who build client sites quickly with consistent, tested widgets and templates.
-* **Marketers** who need landing pages with call to action boxes, countdown timers, pricing tables and styled forms.
-* **Store owners** who show WooCommerce products on any page, and design the whole store with PowerPack Pro.
+* **Site Owners & Bloggers** who want to create custom headers, footers, and blog layouts without purchasing Elementor Pro.
+* **Freelancers & Agencies** who build websites for clients and need ready-to-use widgets and templates to save time.
+* **Marketers** who create landing pages and need elements like call-to-action boxes, countdown timers, pricing tables, and styled forms.
+* **Store Owners** who want to display WooCommerce products on different pages and customize their online store with PowerPack Pro.
 
-## Free Site Builder: Header Footer Builder and Theme Templates
+## Free Site Builder: Header Footer Builder & Theme Templates
 
-The [Site Builder](https://powerpackelements.com/elementor-widgets/site-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) is a free theme builder for Elementor. Design a template, then choose where it shows with display rules: the entire site, front page, blog page, search results, 404 page, or any post type, archive, author or date archive, with exceptions.
+[**Site Builder**](https://powerpackelements.com/elementor-widgets/site-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) lets you create custom theme templates for Elementor without needing Elementor Pro. You can design your templates and use display rules to decide where they appear.
 
-* **Header Footer Builder** - Custom headers and footers, with a sticky header option and a Skip to content link for keyboard users.
-* **Single post template** - Lay out posts, pages and custom post types.
-* **Archive template** - Lay out the blog page and category, tag and custom post type archives.
-* **Search results and 404 page templates** - Replace your theme's search results page and 404 page.
-* **Site Builder widgets** - Post Title, Featured Image, Post Info, Post Content, Archive Title and Archive Description. They also work in Elementor Pro templates and Loop Grid items.
-* **[WooCommerce Builder](https://powerpackelements.com/woocommerce-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) (Pro)** - Single Product, Shop, Cart, Checkout and My Account templates.
+Choose from options like the entire website, front page, blog page, search results, 404 page, individual post types, archives, author archives, and date archives. You can also set exceptions to control where a template should not appear.
 
-Works with block themes such as Twenty Twenty-Five and with Astra, GeneratePress, OceanWP, Genesis and Storefront. Where an Elementor Pro Theme Builder template applies, PowerPack steps aside, so a page never gets two headers or footers.
+* **Header Footer Builder** - Create custom headers and footers with sticky header and Skip to Content options.
+* **Single Post Templates** - Customize layouts for posts, pages, and custom post types.
+* **Archive Templates** - Create custom layouts for blog, category, tag, and custom post type archives.
+* **Search Results and 404 Templates** - Replace your theme's default search results and 404 pages.
+* **Site Builder Widgets** - Use Post Title, Featured Image, Post Info, Post Content, Archive Title, and Archive Description in templates, Elementor Pro layouts, and Loop Grid items.
+* **[WooCommerce Builder](https://powerpackelements.com/woocommerce-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) (Pro)** - Build custom Single Product, Shop, Cart, Checkout, and My Account templates.
+
+Works with popular block and classic themes, including Twenty Twenty-Five, Astra, GeneratePress, OceanWP, Genesis, and Storefront.
 
 ## Free Form Stylers for Elementor
 
-Style every field, label, button, checkbox and message of your forms from the Elementor editor.
+Style form fields, label, button, checkbox and messages directly from the Elementor editor, without writing CSS.
 
 * [**Contact Form 7 Styler**](https://powerpackelements.com/elementor-widgets/contact-forms-7/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Style Contact Form 7 forms with no CSS.
 * [**WPForms Styler**](https://powerpackelements.com/elementor-widgets/wpforms/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Match WPForms to your site's design.
@@ -59,87 +63,87 @@ Style every field, label, button, checkbox and message of your forms from the El
 * [**Formidable Forms Styler**](https://powerpackelements.com/elementor-widgets/formidable-forms/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Style Formidable Forms inside Elementor.
 * [**Forminator Styler**](https://powerpackelements.com/elementor-widgets/forminator-forms/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Style Forminator forms, from inputs to submit buttons.
 
-## Free Marketing and Call to Action Widgets
+## Free Marketing & Call to Action Widgets
 
-* [**Promo Box**](https://powerpackelements.com/elementor-widgets/promo-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Promo banners and call to action (CTA) boxes with a heading, text and button.
-* [**Flip Box**](https://powerpackelements.com/elementor-widgets/flip-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A flipbox with content on both sides and 3D flip animations on hover.
-* [**Buttons**](https://powerpackelements.com/elementor-widgets/button-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Single or multiple call-to-action buttons with icons and tooltips.
-* [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Count down to a sale, launch or event, then hide, show a message or redirect.
-* [**Pricing Table**](https://powerpackelements.com/elementor-widgets/pricing-table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Pricing plans with feature lists, ribbons and tooltips.
-* [**Price Menu**](https://powerpackelements.com/elementor-widgets/pricing-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Restaurant menus and service price lists.
-* [**Info Table**](https://powerpackelements.com/elementor-widgets/info-table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Info cards with an icon, heading, description and button.
-* [**Business Hours**](https://powerpackelements.com/elementor-widgets/business-hours/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Opening and closing hours, with highlighted days.
+* [**Promo Box**](https://powerpackelements.com/elementor-widgets/promo-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create promo banners and CTA boxes with headings, text, and buttons.
+* [**Flip Box**](https://powerpackelements.com/elementor-widgets/flip-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add content on both sides with 3D flip effects on hover.
+* [**Buttons**](https://powerpackelements.com/elementor-widgets/button-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add single or multiple buttons with icons and tooltips.
+* [**Countdown Timer**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add countdowns for sales, launches, and events, with options to hide, show a message or redirect when the timer ends.
+* [**Pricing Table**](https://powerpackelements.com/elementor-widgets/pricing-table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display pricing plans with feature lists, ribbons, and tooltips.
+* [**Price Menu**](https://powerpackelements.com/elementor-widgets/pricing-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display restaurant menus and service price lists.
+* [**Info Table**](https://powerpackelements.com/elementor-widgets/info-table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create info cards with icons, headings, descriptions, and buttons.
+* [**Business Hours**](https://powerpackelements.com/elementor-widgets/business-hours/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display business hours and highlight selected days.
 
 ## Free Content Widgets
 
-* [**Info Box**](https://powerpackelements.com/elementor-widgets/info-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Content blocks with an icon, heading, description and link.
-* [**Info Box Carousel**](https://powerpackelements.com/elementor-widgets/info-box-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A slider of info boxes.
-* [**Info List**](https://powerpackelements.com/elementor-widgets/info-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Features and steps with icons and descriptions.
-* [**Icon List**](https://powerpackelements.com/elementor-widgets/icon-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Lists with icons, images or numbers as bullets.
-* [**Dual Heading**](https://powerpackelements.com/elementor-widgets/dual-heading/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Headings with highlighted words in a different style.
-* [**Fancy Heading**](https://powerpackelements.com/elementor-widgets/fancy-heading/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Headings with gradient fill and background clipping.
-* [**Divider**](https://powerpackelements.com/elementor-widgets/divider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Stylish separators with text, icons or images.
-* [**Counter**](https://powerpackelements.com/elementor-widgets/counter/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Animated number counters for key facts.
-* [**Progress Bar**](https://powerpackelements.com/elementor-widgets/progress-bar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Horizontal, vertical, circular and half-circle bars.
-* [**Advanced Accordion**](https://powerpackelements.com/elementor-widgets/advanced-accordion/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Accordion and FAQ toggles with saved templates.
-* [**Content Reveal**](https://powerpackelements.com/elementor-widgets/content-reveal/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Hide long content behind a Read More button.
-* [**Content Ticker**](https://powerpackelements.com/elementor-widgets/content-ticker/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Scrolling news, updates and announcements.
-* [**Team Member**](https://powerpackelements.com/elementor-widgets/team-member/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Team profiles with photo, role and social links.
-* [**Team Member Carousel**](https://powerpackelements.com/elementor-widgets/team-member-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Team members in a slider.
-* [**Testimonials**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Customer reviews in a carousel or grid with star ratings and four skins.
-* [**Interactive Circle**](https://powerpackelements.com/elementor-widgets/interactive-circle/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Content in an interactive circular layout.
-* [**Slide Menu**](https://powerpackelements.com/elementor-widgets/slide-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Multi-level menus that slide or expand, for mobile and off canvas navigation.
+* [**Info Box**](https://powerpackelements.com/elementor-widgets/info-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display content with an icon, heading, description, and link.
+* [**Info Grid & Carousel**](https://powerpackelements.com/elementor-widgets/info-box-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show info boxes in a grid or carousel.
+* [**Info List**](https://powerpackelements.com/elementor-widgets/info-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - List features or steps with icons and descriptions.
+* [**Icon List**](https://powerpackelements.com/elementor-widgets/icon-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create lists with icons, images, or numbers.
+* [**Dual Heading**](https://powerpackelements.com/elementor-widgets/dual-heading/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Highlight specific words in your headings with different styles.
+* [**Fancy Heading**](https://powerpackelements.com/elementor-widgets/fancy-heading/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add gradient colors and background effects to headings.
+* [**Divider**](https://powerpackelements.com/elementor-widgets/divider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add separators with text, icons, or images.
+* [**Counter**](https://powerpackelements.com/elementor-widgets/counter/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display animated counters for numbers and statistics.
+* [**Progress Bar**](https://powerpackelements.com/elementor-widgets/progress-bar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show progress using horizontal, vertical, circular, or half-circle bars.
+* [**Advanced Accordion**](https://powerpackelements.com/elementor-widgets/advanced-accordion/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create FAQs and collapsible content with saved templates.
+* [**Content Reveal**](https://powerpackelements.com/elementor-widgets/content-reveal/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Hide extra content behind a Read More button.
+* [**Content Ticker**](https://powerpackelements.com/elementor-widgets/content-ticker/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display scrolling news, updates, and announcements.
+* [**Team Member**](https://powerpackelements.com/elementor-widgets/team-member/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display team profiles with photos, roles, and social links.
+* [**Team Member Carousel**](https://powerpackelements.com/elementor-widgets/team-member-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show team profiles in a carousel.
+* [**Testimonials**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display customer reviews in a grid or carousel with star ratings.
+* [**Interactive Circle**](https://powerpackelements.com/elementor-widgets/interactive-circle/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display content in an interactive circular layout.
+* [**Slide Menu**](https://powerpackelements.com/elementor-widgets/slide-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create multi-level menus that slide or expand for mobile and off-canvas navigation.
 
-## Free Posts, WooCommerce and Event Widgets
+## Free Posts, WooCommerce & Event Widgets
 
-* [**Posts**](https://powerpackelements.com/elementor-widgets/posts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Post grid, carousel and masonry layouts with filters and pagination.
-* [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A WooCommerce product grid by category, tag or hand-picked products, with sale badges.
-* [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A month calendar with event details in a popup.
+* [**Posts**](https://powerpackelements.com/elementor-widgets/posts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display posts in grid, carousel, or masonry layouts with filters and pagination.
+* [**Woo Products**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show WooCommerce products by category, tag, or manual selection, with sale badges.
+* [**Event Calendar**](https://powerpackelements.com/elementor-widgets/event-calendar/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display events in a monthly calendar with details in a popup.
 
-## Free Image and Media Widgets
+## Free Image & Media Widgets
 
-* [**Image Hotspots**](https://powerpackelements.com/elementor-widgets/image-hotspot/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Hotspots with tooltips for product tours and maps.
-* [**Image Comparison**](https://powerpackelements.com/elementor-widgets/image-comparison/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A before and after slider.
-* [**Image Accordion**](https://powerpackelements.com/elementor-widgets/image-accordion/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Expanding image panels on hover or click.
-* [**Logo Grid**](https://powerpackelements.com/elementor-widgets/logo-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A grid of client or partner logos.
-* [**Logo Carousel**](https://powerpackelements.com/elementor-widgets/logo-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A slider of client or partner logos.
-* [**Scroll Image**](https://powerpackelements.com/elementor-widgets/scroll-image/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Long images that scroll on hover.
-* [**Random Image**](https://powerpackelements.com/elementor-widgets/random-image/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show a random image from a set on each visit.
+* [**Image Hotspots**](https://powerpackelements.com/elementor-widgets/image-hotspot/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add interactive hotspots with tooltips to images.
+* [**Image Comparison**](https://powerpackelements.com/elementor-widgets/image-comparison/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Compare two images with a before and after slider.
+* [**Image Accordion**](https://powerpackelements.com/elementor-widgets/image-accordion/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display images in expandable panels on hover or click.
+* [**Logo Grid**](https://powerpackelements.com/elementor-widgets/logo-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display client and partner logos in a grid.
+* [**Logo Carousel**](https://powerpackelements.com/elementor-widgets/logo-carousel/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show client and partner logos in a carousel.
+* [**Scroll Image**](https://powerpackelements.com/elementor-widgets/scroll-image/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add images that scroll on hover.
+* [**Random Image**](https://powerpackelements.com/elementor-widgets/random-image/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display a random image from a selected set on each visit.
 
-## Free Social, Creative and Data Widgets
+## Free Social, Creative, & Data Widgets
 
-* [**Instagram Feed**](https://powerpackelements.com/elementor-widgets/instagram-feed/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Your Instagram feed in a grid, masonry or carousel.
-* [**Twitter**](https://powerpackelements.com/elementor-widgets/twitter-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Embedded tweets, timelines and follow buttons.
-* [**Marquee**](https://powerpackelements.com/elementor-widgets/marquee/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Scrolling text, images or logos with pause on hover.
-* [**Link Effects**](https://powerpackelements.com/elementor-widgets/link-effects/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Animated hover effects for links.
-* [**Charts**](https://powerpackelements.com/elementor-widgets/advanced-charts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Interactive line and bar charts.
+* [**Instagram Feed**](https://powerpackelements.com/elementor-widgets/instagram-feed/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display your Instagram posts in a grid, masonry, or carousel layout.
+* [**Twitter**](https://powerpackelements.com/elementor-widgets/twitter-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Embed tweets, timelines, and follow buttons.
+* [**Marquee**](https://powerpackelements.com/elementor-widgets/marquee/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add scrolling text, images, or logos with pause-on-hover support.
+* [**Link Effects**](https://powerpackelements.com/elementor-widgets/link-effects/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add animated hover effects to links.
+* [**Charts**](https://powerpackelements.com/elementor-widgets/advanced-charts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create interactive line and bar charts.
 
 ## Free Extensions
 
-* [**Display Conditions**](https://powerpackelements.com/display-conditions/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Conditional content by login status, user role, date and time, browser, device, operating system, page, post or archive.
-* [**Wrapper Link**](https://powerpackelements.com/elementor-widgets/wrapper-link/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Make any container, section, column or widget a link.
-* [**Animated Gradient Background**](https://powerpackelements.com/elementor-widgets/animated-gradient-background/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Moving gradient backgrounds for sections and containers.
-* [**Custom Cursor**](https://powerpackelements.com/elementor-widgets/custom-cursor/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Replace the mouse cursor with an icon, image or text.
+* [**Display Conditions**](https://powerpackelements.com/display-conditions/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show or hide content based on login status, user role, date, time, device, browser, and page conditions.
+* [**Wrapper Link**](https://powerpackelements.com/elementor-widgets/wrapper-link/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Make any container, section, column, or widget clickable.
+* [**Animated Gradient Background**](https://powerpackelements.com/elementor-widgets/animated-gradient-background/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add animated gradient backgrounds to sections and containers.
+* [**Custom Cursor**](https://powerpackelements.com/elementor-widgets/custom-cursor/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Replace the default mouse cursor with an icon, image, or text.
 
 ## Template Library
 
-150+ ready-to-use section templates and page blocks, designed by our team to work with PowerPack widgets. Insert one, then edit it like any other Elementor content.
+Choose from 150+ ready-to-use section templates and page blocks designed for PowerPack widgets. Add any template to your page and customize it in Elementor.
 
 ## Getting Started
 
-1. Install and activate Elementor, then PowerPack.
-2. Open **PowerPack > Elements** to switch widgets and extensions on or off.
-3. Open **PowerPack > Site Builder** to create a header, footer, single, archive, search results or 404 page template, and set where it shows.
-4. Edit any page with Elementor and find the widgets in the **PowerPack Elements** panel category.
-5. Stuck? Read the [documentation](https://powerpackelements.com/docs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) or ask on the [support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/).
+1. Install and activate Elementor and PowerPack.
+2. Go to **PowerPack > Elements** to switch widgets and extensions on or off.
+3. Visit **PowerPack > Site Builder** to create header, footer, single, archive, search results, and 404 page templates.
+4. Edit a page with Elementor and find PowerPack widgets under the **PowerPack Elements** category.
+5. Need help? Check our [documentation](https://powerpackelements.com/docs/) or visit the [support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/).
 
 ## Compatibility
 
-* **Elementor** - Works with Elementor and Elementor Pro, including Elementor 4 and its Atomic editor.
-* **Themes** - Built-in support for Astra, GeneratePress, OceanWP, Genesis, Storefront and block themes, with a universal method for other themes.
-* **Form plugins** - Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Formidable Forms and Forminator.
-* **WooCommerce** - Product grids in the free version; full store templates and widgets in Pro.
-* **Multilingual** - Widget text can be translated with WPML, and layouts support right-to-left (RTL) languages.
+* **Elementor** - Compatible with Elementor and Elementor Pro, including Elementor 4 and the Atomic Editor.
+* **Themes** - Works with Astra, GeneratePress, OceanWP, Genesis, Storefront, and block themes. Also supports other themes.
+* **Form Plugins** - Supports Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Formidable Forms, and Forminator.
+* **WooCommerce** - Display product grids with the free version and create full store layouts with Pro.
+* **Multilingual** - Supports WPML translations and right-to-left (RTL) layouts.
 
 ## What Our Users Say
 
@@ -151,115 +155,116 @@ Style every field, label, button, checkbox and message of your forms from the El
 
 ## PowerPack Pro
 
-[PowerPack Pro](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) adds WooCommerce store building, header scroll states, dynamic content and agency tools to the free addons above.
+[**PowerPack Pro**](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) includes more features, such as WooCommerce store templates, header scroll effects, dynamic content, and tools for agencies.
 
-**WooCommerce Builder and widgets**
+**WooCommerce Builder & Widgets**
 
-* [**WooCommerce Builder**](https://powerpackelements.com/woocommerce-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Single Product, Shop, Cart, Checkout and My Account templates.
-* [**Woo Products Pro**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Carousel and skins with Quick View, Wishlist buttons, AJAX pagination, and Related, Upsell and Cross-Sell products.
-* [**Woo Categories**](https://powerpackelements.com/woocommerce-elementor-widgets/categories-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A grid or carousel of product categories.
-* [**Add to Cart Button**](https://powerpackelements.com/woocommerce-elementor-widgets/add-to-cart-button/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A styled add to cart button for any product.
-* [**Woo Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), [**Woo Checkout**](https://powerpackelements.com/woocommerce-elementor-widgets/checkout-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Woo My Account**](https://powerpackelements.com/woocommerce-elementor-widgets/my-account-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Style the store's key pages.
-* [**Woo Mini Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/mini-cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Woo Off-Canvas Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/off-canvas-cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Cart icons and slide-in carts for your header.
-* [**WooCommerce Display Conditions**](https://powerpackelements.com/woocommerce-display-conditions/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show content by product category, cart contents and purchased items.
+* [**WooCommerce Builder**](https://powerpackelements.com/woocommerce-builder/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create custom Single Product, Shop, Cart, Checkout, and My Account templates.
+* [**Woo Products Pro**](https://powerpackelements.com/woocommerce-elementor-widgets/product-grid/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display products in carousels with Quick View, Wishlist, AJAX pagination, and Related, Upsell, and Cross-Sell products.
+* [**Woo Categories**](https://powerpackelements.com/woocommerce-elementor-widgets/categories-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display product categories in a grid or carousel.
+* [**Add to Cart Button**](https://powerpackelements.com/woocommerce-elementor-widgets/add-to-cart-button/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add a custom-styled Add to Cart button for any product.
+* [**Woo Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), [**Woo Checkout**](https://powerpackelements.com/woocommerce-elementor-widgets/checkout-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), and [**Woo My Account**](https://powerpackelements.com/woocommerce-elementor-widgets/my-account-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Customize your store's cart, checkout, and account pages.
+* [**Woo Mini Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/mini-cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Woo Off-Canvas Cart**](https://powerpackelements.com/woocommerce-elementor-widgets/off-canvas-cart-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add mini carts and slide-in carts to your website.
+* [**WooCommerce Display Conditions**](https://powerpackelements.com/woocommerce-display-conditions/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show or hide content based on product categories, cart contents, and purchased products.
 
-**Headers and navigation**
+**Headers & Navigation**
 
-* **Header scroll states** - Hide on scroll and transparent header.
-* [**Advanced Menu**](https://powerpackelements.com/elementor-widgets/advanced-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Responsive menus with off canvas and full screen overlays.
-* [**Off-Canvas Content**](https://powerpackelements.com/elementor-widgets/offcanvas-content/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Slide-in panels for menus, forms or templates.
-* [**One Page Navigation**](https://powerpackelements.com/elementor-widgets/one-page-navigation/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Dot navigation for one-page sites.
+* **Header scroll states** - Add hide-on-scroll and transparent header effects.
+* [**Advanced Menu**](https://powerpackelements.com/elementor-widgets/advanced-menu/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create responsive menus with off-canvas and full-screen layouts.
+* [**Off Canvas Content**](https://powerpackelements.com/elementor-widgets/offcanvas-content/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add slide-in panels for menus, forms, and templates.
+* [**One Page Navigation**](https://powerpackelements.com/elementor-widgets/one-page-navigation/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add dot navigation to one-page websites.
 
-**Users and dynamic content**
+**Users & Dynamic Content**
 
-* [**Login Form**](https://powerpackelements.com/elementor-widgets/login-form/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A styled login form with social login.
-* [**Registration Form**](https://powerpackelements.com/elementor-widgets/registration-form/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Custom user registration forms.
-* **Custom Fields** - Show ACF, Pods and Toolset fields.
-* **Advanced Display Conditions** - Rules based on ACF custom fields and more.
-* [**Evergreen Countdown**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - A countdown per visitor, or to an ACF date or a WooCommerce sale.
+* [**Login Form**](https://powerpackelements.com/elementor-widgets/login-form/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add a custom-styled login form with social login options.
+* [**Registration Form**](https://powerpackelements.com/elementor-widgets/registration-form/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create custom user registration forms.
+* **Custom Fields** - Display custom fields from ACF, Pods, and Toolset.
+* [**Advanced Display Conditions**](https://powerpackelements.com/display-conditions/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show or hide content based on ACF fields and other conditions.
+* [**Evergreen Countdown**](https://powerpackelements.com/elementor-widgets/countdown/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create countdowns for individual visitors, ACF dates, or WooCommerce sales.
 
-**Posts and archives**
+**Posts & Archives**
 
-* [**Advanced Posts**](https://powerpackelements.com/elementor-widgets/posts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - More skins, AJAX filters and pagination.
-* [**Tiled Posts**](https://powerpackelements.com/elementor-widgets/tiled-post/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Magazine-style tiled layouts.
-* [**Magazine Slider**](https://powerpackelements.com/elementor-widgets/magazine-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Card Slider**](https://powerpackelements.com/elementor-widgets/card-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Featured post sliders.
-* [**Timeline**](https://powerpackelements.com/elementor-widgets/timeline/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Post or custom timelines, vertical or horizontal.
-* [**Categories**](https://powerpackelements.com/elementor-widgets/categories/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), [**Author List**](https://powerpackelements.com/elementor-widgets/author-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Sitemap**](https://powerpackelements.com/elementor-widgets/sitemap/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Taxonomy, author and HTML sitemap lists.
-* [**Table of Contents**](https://powerpackelements.com/elementor-widgets/table-of-content/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Breadcrumbs**](https://powerpackelements.com/elementor-widgets/breadcrumbs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Navigation for long content.
+* [**Advanced Posts**](https://powerpackelements.com/elementor-widgets/posts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display posts with more layout options, AJAX filters, and pagination.
+* [**Tiled Posts**](https://powerpackelements.com/elementor-widgets/tiled-post/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display posts in magazine-style tiled layouts.
+* [**Magazine Slider**](https://powerpackelements.com/elementor-widgets/magazine-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Card Slider**](https://powerpackelements.com/elementor-widgets/card-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Showcase featured posts in sliders.
+* [**Timeline**](https://powerpackelements.com/elementor-widgets/timeline/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display posts or custom content in vertical or horizontal timelines.
+* [**Categories**](https://powerpackelements.com/elementor-widgets/categories/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), [**Author List**](https://powerpackelements.com/elementor-widgets/author-list/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link), and [**Sitemap**](https://powerpackelements.com/elementor-widgets/sitemap/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display category, author, and HTML sitemap lists.
+* [**Table of Contents**](https://powerpackelements.com/elementor-widgets/table-of-content/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Breadcrumbs**](https://powerpackelements.com/elementor-widgets/breadcrumbs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Help visitors navigate long pages and find their way around your site.
 
 **Media**
 
-* [**Image Gallery**](https://powerpackelements.com/elementor-widgets/image-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Filterable grid, masonry and justified galleries.
-* [**Image Slider**](https://powerpackelements.com/elementor-widgets/image-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Slideshows and carousels with thumbnails.
-* [**Album**](https://powerpackelements.com/elementor-widgets/album/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Tabbed Gallery**](https://powerpackelements.com/elementor-widgets/tabbed-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Photo albums and tabbed image sets.
-* [**Video**](https://powerpackelements.com/elementor-widgets/video/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Video Gallery**](https://powerpackelements.com/elementor-widgets/video-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Videos with custom thumbnails and filters.
-* [**Showcase**](https://powerpackelements.com/elementor-widgets/showcase-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Images and videos with navigation.
-* [**Devices**](https://powerpackelements.com/elementor-widgets/devices/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show screenshots or videos in phone, tablet and laptop frames.
+* [**Image Gallery**](https://powerpackelements.com/elementor-widgets/image-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create filterable image galleries in grid, masonry, or justified layouts.
+* [**Image Slider**](https://powerpackelements.com/elementor-widgets/image-slider/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create image slideshows and carousels with thumbnails.
+* [**Album**](https://powerpackelements.com/elementor-widgets/album/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Tabbed Gallery**](https://powerpackelements.com/elementor-widgets/tabbed-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Organize images into photo albums and tabbed galleries.
+* [**Video**](https://powerpackelements.com/elementor-widgets/video/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Video Gallery**](https://powerpackelements.com/elementor-widgets/video-gallery/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display videos with custom thumbnails and filtering options.
+* [**Showcase**](https://powerpackelements.com/elementor-widgets/showcase-widget/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display images and videos with navigation controls.
+* [**Devices**](https://powerpackelements.com/elementor-widgets/devices/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show screenshots and videos inside phone, tablet, and laptop frames.
 
-**Interactive and data**
+**Interactive & Data**
 
-* [**Popup Box**](https://powerpackelements.com/elementor-widgets/popup-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Modal popups on click, page load or exit intent.
-* [**Advanced Tabs**](https://powerpackelements.com/elementor-widgets/advanced-tab/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Content Toggle**](https://powerpackelements.com/elementor-widgets/content-toggle/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Tabs and monthly or annual switchers.
-* [**Table**](https://powerpackelements.com/elementor-widgets/table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Data tables with sorting and CSV import.
-* [**Google Maps**](https://powerpackelements.com/elementor-widgets/google-map/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Styled maps with multiple markers.
-* [**Coupons**](https://powerpackelements.com/elementor-widgets/coupon/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Recipe**](https://powerpackelements.com/elementor-widgets/recipe/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Deals and recipe cards.
-* [**Advanced Charts**](https://powerpackelements.com/elementor-widgets/advanced-charts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Radar, doughnut, pie, polar area and bubble charts.
+* [**Popup Box**](https://powerpackelements.com/elementor-widgets/popup-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create popups that open on click, page load, or exit intent.
+* [**Advanced Tabs**](https://powerpackelements.com/elementor-widgets/advanced-tab/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Content Toggle**](https://powerpackelements.com/elementor-widgets/content-toggle/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Organize content in tabs or add monthly and yearly pricing switchers.
+* [**Table**](https://powerpackelements.com/elementor-widgets/table/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create data tables with sorting and CSV import.
+* [**Google Maps**](https://powerpackelements.com/elementor-widgets/google-map/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add styled Google Maps with multiple markers.
+* [**Coupons**](https://powerpackelements.com/elementor-widgets/coupon/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**Recipe**](https://powerpackelements.com/elementor-widgets/recipe/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display coupon details and recipe cards.
+* [**Advanced Charts**](https://powerpackelements.com/elementor-widgets/advanced-charts/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Create radar, doughnut, pie, polar area, and bubble charts.
 
-**Reviews and schema**
+**Reviews & Schema**
 
-* [**Business Reviews**](https://powerpackelements.com/elementor-widgets/business-reviews/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Google and Yelp reviews.
-* [**Review Box**](https://powerpackelements.com/elementor-widgets/review-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Product review scores and summaries.
-* [**Testimonials Pro**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Slideshow, masonry and four more skins.
-* [**FAQ Schema**](https://powerpackelements.com/elementor-widgets/faq/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**How-to Schema**](https://powerpackelements.com/elementor-widgets/how-to/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Structured data for search results.
+* [**Business Reviews**](https://powerpackelements.com/elementor-widgets/business-reviews/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display reviews from Google and Yelp.
+* [**Review Box**](https://powerpackelements.com/elementor-widgets/review-box/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Show product ratings, review scores, and summaries.
+* [**Testimonials Pro**](https://powerpackelements.com/elementor-widgets/testimonials/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Display testimonials in slideshow, masonry, and grid layouts.
+* [**FAQ Schema**](https://powerpackelements.com/elementor-widgets/faq/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) and [**How-to Schema**](https://powerpackelements.com/elementor-widgets/how-to/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add structured data to FAQ and how-to content.
 
-**Extensions and agency tools**
+**Extensions & Agency Tools**
 
-* [**Cross-Domain Copy Paste**](https://powerpackelements.com/elementor-widgets/cross-domain-copy-paste/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Copy sections between sites.
-* **Tooltips** - Tooltips on any widget.
-* [**Background Effects**](https://powerpackelements.com/elementor-widgets/background-effects/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Animated backgrounds for sections.
-* **White Label** - Rebrand PowerPack for client sites.
+* [**Cross-Domain Copy Paste**](https://powerpackelements.com/elementor-widgets/cross-domain-copy-paste/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Copy and paste sections between different websites.
+* [**Tooltips**](https://powerpackelements.com/elementor-widgets/tooltips/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add helpful tooltips to any widget.
+* [**Background Effects**](https://powerpackelements.com/elementor-widgets/background-effects/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Add animated backgrounds to sections.
+* [**White Label**](https://powerpackelements.com/doc-category/white-label/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) - Replace PowerPack branding with your own on client websites.
 
 ## Support
 
-Free users get help on the [WordPress.org support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/). Pro customers get priority support at [powerpackelements.com](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link). Read the [documentation](https://powerpackelements.com/docs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) for setup guides.
+Free users can get help through the [WordPress.org support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/). Pro users get priority support through [PowerPack's website](https://powerpackelements.com/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link). For setup instructions and feature guides, visit the [PowerPack documentation](https://powerpackelements.com/docs/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link).
+
 
 ## More Plugins from IdeaBox
 
-* **[Dashboard Welcome for Elementor](https://wordpress.org/plugins/dashboard-welcome-for-elementor/)** - Replace the WordPress welcome screen with an Elementor template.
-* **[TableMaster for Elementor](https://wordpress.org/plugins/tablemaster-for-elementor/)** - Build responsive tables in Elementor, by hand or from CSV.
+* [**Dashboard Welcome for Elementor**](https://wordpress.org/plugins/dashboard-welcome-for-elementor/) - Replace the default WordPress welcome screen with a custom Elementor template.
+* [**TableMaster for Elementor**](https://wordpress.org/plugins/tablemaster-for-elementor/) - Create responsive tables in Elementor manually or by importing CSV files.
 
 ## Use of 3rd-Party Services
 
-PowerPack Lite for Elementor connects to our secure feedback endpoint only when a user voluntarily submits feedback (for example, during plugin deactivation).
+PowerPack Lite for Elementor connects to our secure feedback service only when you choose to submit feedback, such as during plugin deactivation.
 
-Data is transmitted only after explicit user consent. No data is collected automatically, no background tracking is performed, and no frontend visitor or website user data is collected.
+We send data only with your explicit consent. The plugin does not collect data automatically, track activity in the background, or collect information about your website visitors or users.
 
-For more details, please review our [Privacy Policy](https://powerpackelements.com/privacy-policy/) and [Terms of Service](https://powerpackelements.com/terms-conditions/).
+For more details, please read our [Privacy Policy](https://powerpackelements.com/privacy-policy/) and [Terms of Service](https://powerpackelements.com/terms-conditions/).
 
 ## Bundled Third-Party Libraries
 
-PowerPack Lite bundles the following open source libraries. Each one is enqueued only on pages using a widget that needs it.
+PowerPack Lite includes the following open-source libraries. Each library loads only on pages that use a widget requiring it.
 
-- **[FullCalendar](https://fullcalendar.io/)** 6.1.19 (Standard Bundle) - MIT license. Used by the Event Calendar widget. Source: [github.com/fullcalendar/fullcalendar](https://github.com/fullcalendar/fullcalendar)
-- **[Chart.js](https://www.chartjs.org/)** 4.5.0 - MIT license. Used by the Charts widget. Source: [github.com/chartjs/Chart.js](https://github.com/chartjs/Chart.js)
-- **[Tooltipster](https://calebjacob.github.io/tooltipster/)** 4.2.8 - MIT license. Used by the Buttons, Image Hotspots and Pricing Table widgets. Source: [github.com/iamceege/tooltipster](https://github.com/iamceege/tooltipster)
-- **[jquery.event.move](https://github.com/stephband/jquery.event.move)** 2.0.0 - MIT license. Used by the Image Comparison widget.
+* [**FullCalendar**](https://fullcalendar.io/) 6.1.19 (Standard Bundle) - MIT License. Used by the Event Calendar widget. Source: [GitHub](https://github.com/fullcalendar/fullcalendar).
+* [**Chart.js**](https://www.chartjs.org/) 4.5.0 - MIT License. Used by the Charts widget. Source: [GitHub](https://github.com/chartjs/Chart.js).
+* [**Tooltipster**](https://calebjacob.github.io/tooltipster/) 4.2.8 - MIT License. Used by the Buttons, Image Hotspots, and Pricing Table widgets. Source: [GitHub](https://github.com/iamceege/tooltipster).
+* [**jquery.event.move**](https://github.com/stephband/jquery.event.move) 2.0.0 - MIT License. Used by the Image Comparison widget.
 
-## Source Code and Build Tools
+## Source Code & Build Tools
 
-The plugin's settings screen is a React app and ships as a compiled bundle in 'assets/build/settings/'. Its uncompiled source lives in 'src/settings/', in our public development repository, together with every build tool used to produce the bundle:
+The plugin's settings screen is built with React and included as a compiled bundle in `assets/build/settings/`. The original source code is available in `src/settings/` in our public development repository, along with the tools needed to build it.
 
-[github.com/helloideabox/powerpack-lite-elementor](https://github.com/helloideabox/powerpack-lite-elementor)
+[**GitHub Repository**](https://github.com/helloideabox/powerpack-lite-elementor)
 
-To build it yourself, clone that repository and run 'npm install' followed by 'npm run build:settings', which compiles 'src/settings/index.js' with [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) into 'assets/build/settings/'.
+To build the settings screen yourself, clone the repository and run `npm install`, followed by `npm run build:settings`. This compiles `src/settings/index.js` using [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) and outputs the files to `assets/build/settings/`.
 
-The minified stylesheets and scripts under 'assets/css/min/' and 'assets/js/min/' are generated by Grunt ('npm run build') from the unminified sources shipped alongside them, in 'assets/scss/' and 'assets/js/'.
+The minified CSS and JavaScript files in `assets/css/min/` and `assets/js/min/` are generated using Grunt. Run `npm run build` to create them from the unminified source files in `assets/scss/` and `assets/js/`.
 
 ## Disclaimer
 
-PowerPack Lite for Elementor is an independent product developed by IdeaBox Creations. It is not affiliated with, endorsed by, sponsored by, or officially associated with Elementor Ltd.
+PowerPack Lite for Elementor is an independent product developed by IdeaBox Creations. It is not affiliated with, endorsed by, sponsored by, or officially connected to Elementor Ltd.
 
-“Elementor” is a registered trademark of Elementor Ltd. The use of the term “Elementor” within this plugin name and description is strictly for identification and compatibility purposes only, to indicate that this plugin extends functionality of the Elementor page builder.
+"Elementor" is a registered trademark of Elementor Ltd. We use the name "Elementor" in this plugin's name and description only to identify the page builder that PowerPack Lite extends.
 
 == Installation ==
 
@@ -267,45 +272,42 @@ PowerPack Lite for Elementor is an independent product developed by IdeaBox Crea
 
 2. Activate PowerPack Lite
 
-
 == Frequently Asked Questions ==
-
 = Do I need Elementor Pro? =
-No. PowerPack works with the free version of Elementor. You need Elementor installed and active, but not Elementor Pro.
+No. PowerPack works with the free version of Elementor. You only need to install and activate Elementor. Elementor Pro is not required.
 
-= Is the Header Footer Builder really free? =
-Yes. The Site Builder, with header, footer, single, archive, search results and 404 page templates, display rules and the sticky header, is free in PowerPack Lite. PowerPack Pro adds WooCommerce templates and header scroll states such as hide on scroll and transparent header.
+= Is the Site Builder really free? =
+Yes. PowerPack Lite includes the Site Builder with templates for headers, footers, single posts, archives, search results, and 404 pages. You also get display rules and sticky header options. PowerPack Pro adds WooCommerce templates and header scroll effects, including hide on scroll and transparent headers.
 
-= Can I use PowerPack alongside Elementor Pro's Theme Builder? =
-Yes. Where an Elementor Pro Theme Builder template applies, PowerPack steps aside, so a page never gets two headers or footers. The Site Builder widgets also work inside Elementor Pro templates and Loop Grid items.
+= Can I use PowerPack with Elementor Pro's Theme Builder? =
+Yes. PowerPack does not override an active Elementor Pro Theme Builder template. This prevents duplicate headers and footers. You can also use PowerPack's Site Builder widgets inside Elementor Pro templates and Loop Grid items.
 
 = Does PowerPack work with Elementor 4 (V4)? =
-Yes. PowerPack is tested with Elementor 4 and its Atomic editor, and the free extensions work on atomic elements.
+Yes. PowerPack is tested with Elementor 4 and its Atomic Editor. The free extensions also work with Atomic elements.
 
 = Which form plugins can I style? =
-Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Formidable Forms and Forminator. Install the form plugin, then add its PowerPack styler widget to the page.
+You can style forms from Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Formidable Forms, and Forminator. Install the form plugin and add its PowerPack Styler widget to your page.
 
-= Which themes does the Site Builder work with? =
-Block themes such as Twenty Twenty-Five, and classic themes including Astra, GeneratePress, OceanWP, Genesis and Storefront.
+= Which themes work with the Site Builder? =
+The Site Builder works with block themes such as Twenty Twenty-Five and classic themes such as Astra, GeneratePress, OceanWP, Genesis, and Storefront.
 
-= Will PowerPack slow down my site? =
-No. Each widget loads its scripts and styles only on pages that use it, and you can switch off any widget or extension you do not use.
+= Will PowerPack slow down my website? =
+PowerPack loads widget scripts and styles only on pages where those widgets are used. You can also disable any widgets or extensions you don't need.
 
-= Do I need coding experience? =
-No. Every widget and setting is configured with Elementor's drag and drop editor.
+= Do I need coding experience to use PowerPack? =
+No. You can add and customize widgets using Elementor's drag-and-drop editor without writing code.
 
 = Are PowerPack widgets accessible? =
-Widgets use ARIA roles and labels, work with the keyboard alone, and respect the reduced motion preference. Headers built with the Site Builder can add a Skip to content link.
+Yes. PowerPack widgets support keyboard navigation, use ARIA roles and labels, and respect reduced motion settings. Headers built with the Site Builder can also include a Skip to Content link.
 
-= What does PowerPack Pro add? =
-WooCommerce Builder templates and widgets, header scroll states, Login and Registration Form widgets, custom fields and dynamic content, Cross-Domain Copy Paste, Tooltips, White Label branding and more widgets. See [Free vs Pro](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link).
+= What does PowerPack Pro include? =
+PowerPack Pro adds WooCommerce templates and widgets, header scroll effects, Login and Registration Form widgets, custom fields, dynamic content, Cross-Domain Copy Paste, Tooltips, White Label branding, and more. See the [**Free vs Pro comparison**](https://powerpackelements.com/pricing/?utm_medium=powerpack-lite&utm_source=repo-readme&utm_campaign=repo-demo-link) for details.
 
 = Where can I get help? =
-Ask on the [WordPress.org support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/).
+You can ask questions and get help through the [WordPress.org support forum](https://wordpress.org/support/plugin/powerpack-lite-for-elementor/).
 
-= How can I report security bugs? =
-You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team helps validate, triage, and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/powerpack-lite-for-elementor)
-
+= How can I report security issues? =
+You can report security issues through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/powerpack-lite-for-elementor). The Patchstack team helps review and handle reported vulnerabilities.
 
 == Screenshots ==
 
@@ -317,7 +319,6 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 6. Logo Grid
 7. Pricing Table
 8. Team Member
-
 
 == Changelog ==
 
@@ -648,7 +649,7 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 * 	Fixed: Display Conditions - Deprecated code in Request Parameter condition
 
 = 2.8.3 - December 24, 2024 =
-* 	Enhancement: Added has_widget_inner_wrapper to support “Optimized Markup” experiment
+* 	Enhancement: Added has_widget_inner_wrapper to support "Optimized Markup" experiment
 * 	Enhancement: Advanced Posts - Added conditional check to scripts and styles
 * 	Enhancement: Instagram Feed - Updated Choose Arrow option
 * 	Fixed: Pricing Table - Default background color
@@ -657,7 +658,7 @@ Important: After updating, please go to Elementor > Tools > Regenerate Files & D
 
 = 2.8.2 - December 5, 2024 =
 * 	Enhancement: Advanced Accordion - Added Vertical Alignment option for Toggle Icon
-* 	Enhancement: Removed .elementor-widget-container class as part of the “Optimized Markup” experiment
+* 	Enhancement: Removed .elementor-widget-container class as part of the "Optimized Markup" experiment
 * 	Enhancement: Enhanced security of widgets with saved templates feature
 * 	Fixed: Image Comparison - jQuery Event Move lib was missing
 * 	Fixed: PHP errors when Optimized Markup experiment is activated
