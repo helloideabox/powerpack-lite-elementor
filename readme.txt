@@ -322,9 +322,10 @@ You can report security issues through the [Patchstack Vulnerability Disclosure 
 
 == Changelog ==
 
-= 3.3.1 - TBD =
+= 3.3.1 - December 14, 2026 =
 *	Security Fix: Posts, Archive Title - Improved code security in the search form and search query output
 *	Security Fix: Contact Form 7, Fluent Forms, Formidable Forms, Forminator, Gravity Forms, Ninja Forms, WPForms - Improved code security in the rendered form output
+*	Fix: Extensions - Fixed a "WP_Scripts::add was called incorrectly" notice for "pp-editor-atomic-controls" in the Elementor editor when Elementor's Atomic Elements are disabled
 
 = 3.3.0 - December 9, 2026 =
 *	New: Site Builder - Single, Archive, Search Results and 404 Page templates, to lay out single posts, pages and custom post types, the blog page and post archives, the search results page and the 404 page, with a Full Width or Canvas page layout
