@@ -1,6 +1,7 @@
 <?php
 namespace PowerpackElementsLite\Extensions\Atomic;
 
+use PowerpackElementsLite\Base\Extension_Base;
 use PowerpackElementsLite\Extensions\Contracts\Atomic_Extension_Interface;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,13 +76,15 @@ class Atomic_Bridge {
 	/**
 	 * Register Atomic props, controls, render, preview, and shared editor hooks for an extension.
 	 *
+	 * Runs on 'elementor/init', so it must not ask the extension for its scripts: that
+	 * checks the edit mode, which makes Elementor register its document types there and
+	 * then, before Elementor Pro has hooked in its own (header, footer, popup and so on).
+	 *
 	 * @since 3.3.0
 	 *
-	 * @param Atomic_Extension_Interface $extension       Extension instance.
-	 * @param array                      $preview_scripts Script handles to enqueue in preview.
-	 * @param array                      $preview_styles  Style handles to enqueue in preview.
+	 * @param Atomic_Extension_Interface $extension Extension instance.
 	 */
-	public static function register_hooks( Atomic_Extension_Interface $extension, array $preview_scripts = [], array $preview_styles = [] ): void {
+	public static function register_hooks( Atomic_Extension_Interface $extension ): void {
 		if ( ! self::is_atomic_available() ) {
 			return;
 		}
@@ -90,15 +93,9 @@ class Atomic_Bridge {
 		add_filter( 'elementor/atomic-widgets/controls', [ $extension, 'filter_atomic_controls' ], 10, 2 );
 		add_action( 'elementor/frontend/after_render', [ $extension, 'render_atomic' ], 10, 1 );
 
-		if ( ! empty( $preview_scripts ) || ! empty( $preview_styles ) ) {
-			add_action( 'elementor/preview/enqueue_styles', static function() use ( $preview_scripts, $preview_styles ) {
-				foreach ( $preview_styles as $style ) {
-					wp_enqueue_style( $style );
-				}
-				foreach ( $preview_scripts as $script ) {
-					wp_enqueue_script( $script );
-				}
-			} );
+		if ( $extension instanceof Extension_Base ) {
+			add_action( 'elementor/preview/enqueue_styles', [ $extension, 'enqueue_styles' ] );
+			add_action( 'elementor/preview/enqueue_styles', [ $extension, 'enqueue_scripts' ] );
 		}
 
 		if ( ! self::$editor_hooked ) {
