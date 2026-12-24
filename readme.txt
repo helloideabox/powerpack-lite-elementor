@@ -321,6 +321,9 @@ You can report security issues through the [Patchstack Vulnerability Disclosure 
 
 == Changelog ==
 
+= 3.3.2 - TBD =
+*	Security Fix: Posts, Woo - Products - Improved code security in the pagination output
+
 = 3.3.1 - December 14, 2026 =
 *	Security Fix: Posts, Archive Title - Improved code security in the search form and search query output
 *	Security Fix: Contact Form 7, Fluent Forms, Formidable Forms, Forminator, Gravity Forms, Ninja Forms, WPForms - Improved code security in the rendered form output

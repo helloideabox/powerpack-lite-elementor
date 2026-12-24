@@ -5262,7 +5262,12 @@ abstract class Skin_Base extends Elementor_Skin_Base {
 			}
 			?>
 			<nav class="pp-posts-pagination pp-posts-pagination-<?php echo esc_attr( $pagination_type ); ?> elementor-pagination" role="navigation" aria-label="<?php esc_attr_e( 'Pagination', 'powerpack-lite-for-elementor' ); ?>" data-total="<?php echo esc_attr( $total_pages_pagination ); ?>">
-				<?php echo implode( PHP_EOL, $links ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php
+				// paginate_links() carries every query key of the request, and esc_url() keeps
+				// square brackets, so a visitor could put a shortcode in the URL that
+				// the_content would then run. Encode the brackets before printing.
+				echo PP_Helper::encode_shortcode_brackets( implode( PHP_EOL, $links ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built by paginate_links(), escaped by core.
+				?>
 			</nav>
 			<?php
 		}

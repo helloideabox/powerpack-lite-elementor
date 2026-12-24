@@ -2530,7 +2530,11 @@ class Woo_Products extends Powerpack_Widget {
 		 */
 		?>
 		<nav class="pp-woocommerce-pagination" aria-label="<?php esc_attr_e( 'Products pagination', 'powerpack-lite-for-elementor' ); ?>">
-			<?php echo wp_kses_post( paginate_links( $args ) ); ?>
+			<?php
+			// The links keep every query key of the request, brackets included, so encode
+			// them or the_content would run a shortcode a visitor put in the URL.
+			echo PP_Helper::encode_shortcode_brackets( wp_kses_post( paginate_links( $args ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses_post().
+			?>
 		</nav>
 		<?php
 	}
