@@ -323,6 +323,7 @@ You can report security issues through the [Patchstack Vulnerability Disclosure 
 
 = 3.3.2 - TBD =
 *	Security Fix: Posts, Woo - Products - Improved code security in the pagination output
+*	Fix: Wrapper Link, Custom Cursor, Animated Gradient Background - Fixed an issue where, with Elementor Pro active, its Theme Builder headers, footers, single and archive templates and popups stopped working and the Theme Builder showed an error
 
 = 3.3.1 - December 14, 2026 =
 *	Security Fix: Posts, Archive Title - Improved code security in the search form and search query output
