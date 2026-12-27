@@ -677,6 +677,7 @@ class PowerpackLitePlugin {
 				'ajax_url'      => admin_url( 'admin-ajax.php' ),
 				'posts_nonce'   => wp_create_nonce( 'pp-posts-widget-nonce' ),
 				'posts_loaded'  => esc_html__( 'New posts loaded', 'powerpack-lite-for-elementor' ),
+				'load_error'    => esc_html__( 'Something went wrong while loading. Please refresh the page and try again.', 'powerpack-lite-for-elementor' ),
 				/* translators: %s: filter name */
 				'filter_status' => esc_html__( 'Showing posts for %s', 'powerpack-lite-for-elementor' ),
 			]

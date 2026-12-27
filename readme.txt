@@ -322,8 +322,12 @@ You can report security issues through the [Patchstack Vulnerability Disclosure 
 == Changelog ==
 
 = 3.3.2 - TBD =
-*	Security Fix: Posts, Woo - Products - Improved code security in the pagination output
+*	Enhancement: Posts - Changing pages with AJAX pagination now dims the current posts at once, keeps the spinner in view on tall grids and fades the new posts in
+*	Enhancement: Posts - Going back to a page that was already loaded with AJAX pagination is now instant
+*	Fix: Posts - Fixed an issue where clicking page numbers quickly could show the posts of an earlier click
+*	Fix: Posts - Fixed an issue where the spinner never went away when an AJAX pagination request failed. A message is now shown instead
 *	Fix: Wrapper Link, Custom Cursor, Animated Gradient Background - Fixed an issue where, with Elementor Pro active, its Theme Builder headers, footers, single and archive templates and popups stopped working and the Theme Builder showed an error
+*	Security Fix: Posts, Woo - Products - Improved code security in the pagination output
 
 = 3.3.1 - December 14, 2026 =
 *	Security Fix: Posts, Archive Title - Improved code security in the search form and search query output

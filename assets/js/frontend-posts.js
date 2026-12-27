@@ -282,6 +282,11 @@
 			}
 
 			onDestroy() {
+				if ( this.request ) {
+					this.request.abort();
+					this.request = null;
+				}
+
 				if ( this.masonry ) {
 					this.masonry.destroy();
 				}
@@ -538,12 +543,10 @@
 						$coupon_scope  = $(this).closest( '.elementor-widget-pp-coupons' );
 
 					let $scope = ( $coupon_scope.length > 0 ) ? $coupon_scope : $posts_scope,
-						lastItem = $scope.find( '.pp-post-wrap' ).last(),
 						container = $scope.find( '.pp-posts' ),
 						pageID = container.data('page');
 
 					if ( $coupon_scope.length > 0 ) {
-						lastItem = $coupon_scope.find( '.pp-coupon' ).last(),
 						container = $coupon_scope.find( '.pp-coupons-grid-wrapper' ),
 						pageID = container.data('page');
 					}
@@ -553,8 +556,6 @@
 					}
 
 					e.preventDefault();
-
-					lastItem.after( '<div class="pp-post-loader"><div class="pp-loader"></div><div class="pp-loader-overlay"></div></div>' );
 
 					let pageNumber = 1,
 						curr = parseInt( $scope.find( '.pp-posts-pagination .page-numbers.current' ).html() );
@@ -579,8 +580,10 @@
 					if ( $coupon_scope.length > 0 ) {
 						$args.ajax_for = 'coupon';
 
+						$args.scroll_top = $coupon_scope.find( '.pp-coupons-grid' ).offset().top - 30;
+
 						$('html, body').animate({
-							scrollTop: ( ( $coupon_scope.find( '.pp-coupons-grid' ).offset().top ) - 30 )
+							scrollTop: $args.scroll_top
 						}, self.prefersReducedMotion() ? 0 : 'slow');
 
 						$args.restore_focus = true;
@@ -588,8 +591,10 @@
 					} else {
 						$args.skin = $scope.find( '.pp-posts' ).data( 'skin' );
 
+						$args.scroll_top = $scope.find( '.pp-posts-container' ).offset().top - 30;
+
 						$('html, body').animate({
-							scrollTop: ( ( $scope.find( '.pp-posts-container' ).offset().top ) - 30 )
+							scrollTop: $args.scroll_top
 						}, self.prefersReducedMotion() ? 0 : 'slow');
 					}
 
@@ -659,9 +664,8 @@
 						if ( pageCount < self.total ) {
 							loader.show();
 							$(this).hide();
-							self.callAjax( self, $args, true, pageCount );
-							pageCount++;
 							self.loadStatus = false;
+							self.callAjax( self, $args, true, pageCount );
 						}
 					}
 				} );
@@ -669,10 +673,11 @@
 
 			initInfiniteScroll() {
 				let self   = this,
-					count  = 1,
 					loader = this.$element.find( '.pp-posts-loader' );
 
 				this.loadStatus = true;
+				this.infiniteCount = 1;
+				this.infiniteRetryAt = 0;
 
 				if ( this.elements.$postsContainer.hasClass( 'pp-posts-infinite-scroll' ) || this.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' ) ) {
 					const isCoupons = this.elements.$couponsContainer.hasClass( 'pp-coupons-infinite-scroll' );
@@ -686,13 +691,13 @@
 						ticking = false;
 
 						// Cheap checks first: nothing to measure while a page is loading or all pages are in.
-						if ( true !== self.loadStatus ) {
+						if ( true !== self.loadStatus || Date.now() < self.infiniteRetryAt ) {
 							return;
 						}
 
 						self.total = $container.find( '.pp-posts-pagination' ).data( 'total' );
 
-						if ( count >= self.total ) {
+						if ( self.infiniteCount >= self.total ) {
 							return;
 						}
 
@@ -723,9 +728,8 @@
 						}
 
 						loader.show();
-						self.callAjax( self, $args, true );
-						count++;
 						self.loadStatus = false;
+						self.callAjax( self, $args, true );
 					};
 
 					/*
@@ -762,15 +766,11 @@
 			}
 
 			postsFilterAjax( self, $this, $coupon ) {
-				let $lastItem = this.elements.$posts.find( '.pp-post-wrap' ).last(),
-					pageID    = this.elements.$posts.data('page');
+				let pageID = this.elements.$posts.data('page');
 
 				if ( 'coupon' === $coupon ) {
-					$lastItem = this.elements.$couponsGrid.find( '.pp-coupon' ).last(),
 					pageID = this.elements.$couponsGrid.data('page');
 				}
-
-				$lastItem.after( '<div class="pp-posts-loader-wrap"><div class="pp-loader"></div><div class="pp-loader-overlay"></div></div>' );
 
 				let $args = {
 					'page_id':     pageID,
@@ -791,8 +791,6 @@
 			}
 
 			postsSearchAjax($this) {
-				this.$element.find( '.pp-posts .pp-grid-item-wrap' ).last().after( '<div class="pp-posts-loader-wrap"><div class="pp-loader"></div><div class="pp-loader-overlay"></div></div>' );
-
 				let $args = {
 					'page_id':     this.$element.find( '.pp-posts' ).data('page'),
 					'widget_id':   this.$element.data( 'id' ),
@@ -803,97 +801,288 @@
 				this.callAjax( $this, $args );
 			}
 
+			/**
+			 * Fetch posts or coupons and show them.
+			 *
+			 * A filter, search or page change replaces the grid, so it cancels whatever is still
+			 * loading: a slower, older response must not overwrite the newer one.
+			 */
 			callAjax( self, $obj, $append, $count ) {
-				let loader = this.$element.find( '.pp-posts-loader' );
+				const data = {
+					action:      'pp_get_post',
+					page_id:     $obj.page_id,
+					widget_id:   $obj.widget_id,
+					category:    $obj.filter,
+					search:      $obj.search,
+					taxonomy:    $obj.taxonomy,
+					skin:        $obj.skin,
+					page_number: $obj.page_number,
+					ajax_for:    $obj.ajax_for,
+					nonce:       ppPostsScript.posts_nonce,
+				};
+				const cacheKey = JSON.stringify( data );
+
+				if ( this.request ) {
+					this.request.abort();
+					this.request = null;
+				}
+
+				if ( true !== $append ) {
+					// Clears up after a cancelled Load More or infinite scroll request.
+					this.resetAppendLoader();
+
+					// No further pages while the grid is being replaced.
+					this.loadStatus = false;
+				} else {
+					this.isAppending = true;
+				}
+
+				this.$element.find( '.pp-posts-error' ).remove();
+
+				if ( this.responseCache && this.responseCache.has( cacheKey ) ) {
+					this.hideGridLoader();
+					this.renderResponse( this.responseCache.get( cacheKey ), $obj, $append, $count );
+					return;
+				}
+
 				this.$element.find( '.pp-post-load-more' ).attr( 'aria-busy', 'true' );
 
-				$.ajax({
+				if ( true !== $append ) {
+					this.showGridLoader( $obj );
+				}
+
+				const request = $.ajax( {
 					url: ppPostsScript.ajax_url,
-					data: {
-						action:      'pp_get_post',
-						page_id:     $obj.page_id,
-						widget_id:   $obj.widget_id,
-						category:    $obj.filter,
-						search:      $obj.search,
-						taxonomy:    $obj.taxonomy,
-						skin:        $obj.skin,
-						page_number: $obj.page_number,
-						ajax_for:    $obj.ajax_for,
-						nonce:       ppPostsScript.posts_nonce,
-					},
+					data: data,
 					dataType: 'json',
 					type: 'POST',
-					success: function( data ) {
-						let $container = self.elements.$postsContainer,
-							sel = $container.find( '.pp-posts' );
-
-						if ( 'coupon' === $obj.ajax_for ) {
-							$container = self.elements.$couponsContainer,
-							sel = $container.find( '.pp-coupons-grid-wrapper' );
-						}
-
-						const countBefore = sel.children( '.pp-coupon' ).length;
-
-						// Replace any previous "nothing found" message with this response's, which is empty when posts were found.
-						$container.find( '.pp-posts-empty' ).remove();
-
-						if ( data.data.not_found ) {
-							$( data.data.not_found ).insertBefore( sel );
-						}
-
-						if ( true === $append ) {
-							let html_str = data.data.html;
-							sel.append( html_str );
-						} else {
-							sel.html( data.data.html );
-						}
-
-						$container.find( '.pp-posts-pagination-wrap' ).html( data.data.pagination );
-
-						//	Complete the process 'loadStatus'
-						self.loadStatus = true;
-						if ( true === $append ) {
-							loader.hide();
-							$container.find( '.pp-post-load-more' ).show();
-						}
-
-						self.setPostsCount( $obj.page_number );
-
-						if ( 'coupon' !== $obj.ajax_for ) {
-							let layout = $container.find( '.pp-posts' ).data( 'layout' );
-
-							if ( 'masonry' === layout && self.masonry ) {
-								$container.imagesLoaded( function() {
-									self.masonry.setReady();
-									self.masonry.layout();
-								});
-							}
-						}
-
-						$count = $count + 1;
-
-						if ( $count === self.total ) {
-							$container.find( '.pp-post-load-more' ).hide();
-						}
-
-						self.$element.find( '.pp-post-load-more' ).attr( 'aria-busy', 'false' );
-						if ( 'coupon' === $obj.ajax_for ) {
-							self.afterCouponsLoaded( sel, $obj, $append, countBefore );
-						} else {
-							const postsLoadedText = ( typeof ppPostsScript !== 'undefined' && ppPostsScript.posts_loaded ) ? ppPostsScript.posts_loaded : 'New posts loaded';
-							const firstPostTitle  = sel.find( '.pp-post-title, .pp-coupon-title' ).first().text().trim();
-							const statusMessage   = firstPostTitle ? postsLoadedText + ': ' + firstPostTitle : postsLoadedText;
-							self.$element.find( '.pp-posts-status' ).text( statusMessage );
-						}
-
-						self.$element.trigger('posts.rendered', [self.$element]);
-					}
-				} ).done( function() {
-					self.$element.find( '.pp-post-load-more' ).attr( 'aria-busy', 'false' );
-					if ( self.$element.find( '.elementor-invisible' ).length > 0 ) {
-						self.$element.find( '.elementor-invisible' ).removeClass( 'elementor-invisible' );
-					}
 				} );
+
+				this.request = request;
+
+				request.done( ( response ) => {
+					if ( request !== this.request ) {
+						return;
+					}
+
+					this.request = null;
+
+					if ( ! response || ! response.success || ! response.data ) {
+						this.onRequestFailed( $obj, $append );
+						return;
+					}
+
+					this.cacheResponse( cacheKey, response.data );
+					this.hideGridLoader();
+					this.renderResponse( response.data, $obj, $append, $count );
+				} ).fail( () => {
+					// A cancelled request is no longer the current one, and is not an error.
+					if ( request !== this.request ) {
+						return;
+					}
+
+					this.request = null;
+					this.onRequestFailed( $obj, $append );
+				} );
+			}
+
+			/**
+			 * Show the posts or coupons of a response.
+			 *
+			 * @since x.x.x
+			 */
+			renderResponse( data, $obj, $append, $count ) {
+				const self = this;
+				const isCoupon = 'coupon' === $obj.ajax_for;
+				const $container = isCoupon ? this.elements.$couponsContainer : this.elements.$postsContainer;
+				const sel = $container.find( isCoupon ? '.pp-coupons-grid-wrapper' : '.pp-posts' );
+				const countBefore = sel.children( '.pp-coupon' ).length;
+
+				// Replace any previous "nothing found" message with this response's, which is empty when posts were found.
+				$container.find( '.pp-posts-empty' ).remove();
+
+				if ( data.not_found ) {
+					$( data.not_found ).insertBefore( sel );
+				}
+
+				if ( true === $append ) {
+					sel.append( data.html );
+					this.infiniteCount++;
+				} else {
+					sel.html( data.html );
+					this.infiniteCount = 1;
+				}
+
+				$container.find( '.pp-posts-pagination-wrap' ).html( data.pagination );
+
+				//	Complete the process 'loadStatus'
+				this.loadStatus = true;
+				if ( true === $append ) {
+					this.resetAppendLoader();
+				}
+
+				this.setPostsCount( $obj.page_number );
+
+				if ( ! isCoupon && 'masonry' === sel.data( 'layout' ) && this.masonry ) {
+					// Place the new posts at once, so they do not appear in one spot and jump to another.
+					if ( true !== $append ) {
+						this.masonry.layout();
+					}
+
+					$container.imagesLoaded( function() {
+						self.masonry.setReady();
+						self.masonry.layout();
+					} );
+				}
+
+				if ( true !== $append ) {
+					this.animateItems( sel );
+				}
+
+				if ( $count + 1 === this.total ) {
+					$container.find( '.pp-post-load-more' ).hide();
+				}
+
+				this.$element.find( '.pp-post-load-more' ).attr( 'aria-busy', 'false' );
+
+				if ( isCoupon ) {
+					this.afterCouponsLoaded( sel, $obj, $append, countBefore );
+				} else {
+					const postsLoadedText = ppPostsScript.posts_loaded || 'New posts loaded';
+					const firstPostTitle  = sel.find( '.pp-post-title, .pp-coupon-title' ).first().text().trim();
+					const statusMessage   = firstPostTitle ? postsLoadedText + ': ' + firstPostTitle : postsLoadedText;
+					this.$element.find( '.pp-posts-status' ).text( statusMessage );
+				}
+
+				this.$element.trigger( 'posts.rendered', [ this.$element ] );
+
+				this.$element.find( '.elementor-invisible' ).removeClass( 'elementor-invisible' );
+			}
+
+			/**
+			 * The posts or coupons grid a request updates.
+			 *
+			 * @since x.x.x
+			 */
+			getGrid( $obj ) {
+				return ( 'coupon' === $obj.ajax_for ? this.elements.$couponsGrid : this.elements.$posts ).first();
+			}
+
+			/**
+			 * Dim the grid and show the spinner over the part of it that is on screen.
+			 *
+			 * @since x.x.x
+			 */
+			showGridLoader( $obj ) {
+				const $grid = this.getGrid( $obj );
+
+				this.hideGridLoader();
+
+				if ( ! $grid.length ) {
+					return;
+				}
+
+				const $loader = $( '<div class="pp-posts-loader-wrap"><div class="pp-loader"></div><div class="pp-loader-overlay"></div></div>' );
+
+				$grid.addClass( 'pp-posts-loading' ).attr( 'aria-busy', 'true' ).append( $loader );
+
+				// Pagination scrolls the page while it loads, so measure from where the scroll will end.
+				const scrollTop  = undefined !== $obj.scroll_top ? $obj.scroll_top : $( window ).scrollTop();
+				const gridTop    = $grid.offset().top;
+				const gridHeight = $grid.outerHeight();
+				const halfLoader = $loader.find( '.pp-loader' ).outerHeight() / 2;
+				const start      = Math.max( 0, scrollTop - gridTop );
+				const end        = Math.min( gridHeight, scrollTop + window.innerHeight - gridTop );
+				const middle     = Math.min( Math.max( ( start + end ) / 2, halfLoader ), gridHeight - halfLoader );
+
+				$loader.find( '.pp-loader' ).css( 'top', middle + 'px' );
+			}
+
+			/**
+			 * Remove the grid's spinner and dimming.
+			 *
+			 * @since x.x.x
+			 */
+			hideGridLoader() {
+				this.$element.find( '.pp-posts-loader-wrap' ).remove();
+				this.$element.find( '.pp-posts-loading' ).removeClass( 'pp-posts-loading' ).removeAttr( 'aria-busy' );
+			}
+
+			/**
+			 * Hide the Load More and infinite scroll spinner, and bring the button back.
+			 *
+			 * @since x.x.x
+			 */
+			resetAppendLoader() {
+				// Otherwise the button may be hidden because every page is in.
+				if ( this.isAppending ) {
+					this.$element.find( '.pp-post-load-more' ).show();
+				}
+
+				this.isAppending = false;
+
+				this.$element.find( '.pp-posts-loader' ).hide();
+			}
+
+			/**
+			 * Fade the new posts in.
+			 *
+			 * @since x.x.x
+			 */
+			animateItems( $grid ) {
+				if ( this.prefersReducedMotion() ) {
+					return;
+				}
+
+				const $items = $grid.children().addClass( 'pp-posts-item-enter' );
+
+				setTimeout( () => $items.removeClass( 'pp-posts-item-enter' ), 500 );
+			}
+
+			/**
+			 * Keep a response, so going back to a filter or page is instant. Not in the editor,
+			 * where the settings behind the response can change.
+			 *
+			 * @since x.x.x
+			 */
+			cacheResponse( key, data ) {
+				if ( elementorFrontend.isEditMode() ) {
+					return;
+				}
+
+				this.responseCache = this.responseCache || new Map();
+
+				// Instant search can add an entry per word typed; drop the oldest ones.
+				if ( this.responseCache.size >= 30 ) {
+					this.responseCache.delete( this.responseCache.keys().next().value );
+				}
+
+				this.responseCache.set( key, data );
+			}
+
+			/**
+			 * Clear the loading state after a failed request and say what happened.
+			 *
+			 * @since x.x.x
+			 */
+			onRequestFailed( $obj, $append ) {
+				const $grid = this.getGrid( $obj );
+				const text = ppPostsScript.load_error || 'Something went wrong while loading. Please refresh the page and try again.';
+				const $message = $( '<div class="pp-posts-error" role="alert"></div>' ).text( text );
+
+				this.hideGridLoader();
+
+				if ( true === $append ) {
+					this.resetAppendLoader();
+					$message.insertAfter( $grid );
+				} else {
+					$message.insertBefore( $grid );
+				}
+
+				this.loadStatus = true;
+				// Infinite scroll retries by itself, so leave a pause between attempts.
+				this.infiniteRetryAt = Date.now() + 5000;
+				this.$element.find( '.pp-post-load-more' ).attr( 'aria-busy', 'false' );
 			}
 
 			setEqualHeightCheckerboard() {
