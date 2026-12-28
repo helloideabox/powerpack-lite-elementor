@@ -5,6 +5,12 @@ Release date: TBD
 * Enhancement: Posts - Going back to a page that was already loaded with AJAX pagination is now instant
 * Fix: Posts - Fixed an issue where clicking page numbers quickly could show the posts of an earlier click
 * Fix: Posts - Fixed an issue where the spinner never went away when an AJAX pagination request failed. A message is now shown instead
+* Fix: Info Box - With Link Type set to Icon or Button and no link entered, the icon or button was still output as an empty link
+* Fix: Info List - The icon Spacing and the connector Style, Width and position were applied to the wrong side on RTL sites
+* Fix: Info Table - A dynamic tag used for the Link option had no effect on the page
+* Fix: Info Table - HTML used in the Button Text was shown as plain text on the page
+* Fix: Info Table - The sale badge Background Color was not applied to the corner of the badge on RTL sites
+* Fix: Info Box, Info List, Info Table - Buttons with only an icon and no text had no name for screen readers
 * Fix: Wrapper Link, Custom Cursor, Animated Gradient Background - Fixed an issue where, with Elementor Pro active, its Theme Builder headers, footers, single and archive templates and popups stopped working and the Theme Builder showed an error
 * Security Fix: Posts, Woo - Products - Improved code security in the pagination output
 

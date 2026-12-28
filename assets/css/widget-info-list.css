@@ -376,3 +376,10 @@
     outline-color: Highlight;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-icon {
+    -webkit-transition: none;
+    transition: none;
+  }
+}

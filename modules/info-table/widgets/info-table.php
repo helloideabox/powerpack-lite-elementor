@@ -926,8 +926,7 @@ class Info_Table extends Powerpack_Widget {
 					],
 				],
 				'condition'  => [
-					'icon_type!' => 'none',
-					'icon_type!' => 'text',
+					'icon_type' => [ 'icon', 'image' ],
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .pp-info-table-icon span' => 'transform: rotate( {{SIZE}}deg );',
@@ -1421,8 +1420,8 @@ class Info_Table extends Powerpack_Widget {
 				'default'   => '',
 				'selectors' => [
 					'{{WRAPPER}} .pp-info-table-sale-badge' => 'background-color: {{VALUE}}',
-					'{{WRAPPER}} .pp-info-table-sale-badge.right:after' => 'border-left-color: {{VALUE}}',
-					'{{WRAPPER}} .pp-info-table-sale-badge.left:after' => 'border-right-color: {{VALUE}}',
+					'{{WRAPPER}} .pp-info-table-sale-badge.right::after' => 'border-inline-start-color: {{VALUE}};',
+					'{{WRAPPER}} .pp-info-table-sale-badge.left::after' => 'border-inline-end-color: {{VALUE}};',
 				],
 				'condition' => [
 					'sale_badge' => 'show',
@@ -1566,7 +1565,7 @@ class Info_Table extends Powerpack_Widget {
 	}
 
 	/**
-	 * Render info box icon output on the frontend.
+	 * Render info table icon output on the frontend.
 	 *
 	 * Written in PHP and used to generate the final HTML.
 	 *
@@ -1614,7 +1613,7 @@ class Info_Table extends Powerpack_Widget {
 								}
 								?>
 							<?php } elseif ( 'text' === $settings['icon_type'] ) { ?>
-								<span class="pp-icon-text">
+								<span <?php $this->print_render_attribute_string( 'icon_text' ); ?>>
 									<?php echo wp_kses_post( $settings['icon_text'] ); ?>
 								</span>
 							<?php } ?>
@@ -1633,10 +1632,17 @@ class Info_Table extends Powerpack_Widget {
 	 * @access protected
 	 */
 	protected function render() {
-		$settings = $this->get_settings();
+		$settings = $this->get_settings_for_display();
+
+		/*
+		 * The conditions on these two controls fail for icons picked with the current icon
+		 * control and for buttons without text, which drops them from the display settings.
+		 */
+		$settings['button_icon_position'] = $this->get_settings( 'button_icon_position' );
+		$settings['button_size']          = $this->get_settings( 'button_size' );
+
 		$this->add_render_attribute( 'info-table', 'class', 'pp-info-table' );
 		$this->add_render_attribute( 'info-table-container', 'class', 'pp-info-table-container' );
-		$this->add_render_attribute( 'info-table-link', 'class', 'pp-info-table-link' );
 		$this->add_render_attribute( 'title-container', 'class', 'pp-info-table-title-container' );
 		$this->add_render_attribute( 'sale-badge', 'class', [
 			'pp-info-table-sale-badge',
@@ -1681,6 +1687,20 @@ class Info_Table extends Powerpack_Widget {
 			} elseif ( 'button' === $settings['link_type'] ) {
 				$button_html_tag = 'a';
 				$this->add_link_attributes( 'info-table-button', $settings['link'] );
+
+				if ( empty( $settings['button_text'] ) ) {
+					$btn_label = trim( wp_strip_all_tags( $settings['heading'] ) );
+					if ( '' === $btn_label ) {
+						$btn_label = trim( wp_strip_all_tags( $settings['sub_heading'] ) );
+					}
+					if ( '' === $btn_label ) {
+						$btn_label = __( 'Read more', 'powerpack-lite-for-elementor' );
+					}
+					if ( ! empty( $settings['link']['is_external'] ) ) {
+						$btn_label .= ' ' . $this->get_new_tab_text();
+					}
+					$this->add_render_attribute( 'info-table-button', 'aria-label', $btn_label );
+				}
 			}
 		}
 
@@ -1771,7 +1791,7 @@ class Info_Table extends Powerpack_Widget {
 							<?php } ?>
 							<?php if ( ! empty( $settings['button_text'] ) ) { ?>
 								<span <?php $this->print_render_attribute_string( 'button_text' ); ?>>
-									<?php echo esc_attr( $settings['button_text'] ); ?>
+									<?php echo wp_kses_post( $settings['button_text'] ); ?>
 								</span>
 							<?php } ?>
 							<?php if ( $has_button_icon && 'after' === $settings['button_icon_position'] ) { ?>
@@ -1786,7 +1806,7 @@ class Info_Table extends Powerpack_Widget {
 								</span>
 							<?php } ?>
 							<?php
-							if ( 'button' === $settings['link_type'] ) {
+							if ( 'a' === $button_html_tag ) {
 								echo wp_kses_post( $this->get_new_tab_notice( $settings['link'] ) );
 							}
 							?>
@@ -1815,7 +1835,6 @@ class Info_Table extends Powerpack_Widget {
 		<#
 			view.addRenderAttribute( 'info-table', 'class', 'pp-info-table' );
 			view.addRenderAttribute( 'info-table-container', 'class', 'pp-info-table-container' );
-			view.addRenderAttribute( 'info-table-link', 'class', 'pp-info-table-link' );
 			view.addRenderAttribute( 'title-container', 'class', 'pp-info-table-title-container' );
 		   
 			var if_html_tag = 'div',
@@ -1886,6 +1905,14 @@ class Info_Table extends Powerpack_Widget {
 					if ( settings.link.nofollow ) {
 						view.addRenderAttribute( 'info-table-button', 'rel', 'nofollow' );
 					}
+
+					if ( ! settings.button_text ) {
+						var btnLabel = ( settings.heading || '' ).replace( /<[^>]*>/g, '' ).trim() || ( settings.sub_heading || '' ).replace( /<[^>]*>/g, '' ).trim() || '<?php echo esc_js( __( 'Read more', 'powerpack-lite-for-elementor' ) ); ?>';
+						if ( settings.link.is_external ) {
+							btnLabel += ' <?php echo esc_js( $this->get_new_tab_text() ); ?>';
+						}
+						view.addRenderAttribute( 'info-table-button', 'aria-label', btnLabel );
+					}
 				}
 			}
 
@@ -1934,11 +1961,8 @@ class Info_Table extends Powerpack_Widget {
 			<div {{{view.getRenderAttributeString('info-table')}}}>
 				<#
 				if ( settings.sale_badge == 'show' && settings.sale_badge_text != '' ) {
-					if ( settings.sale_badge_align == 'right' ) { #>
-						<div class='pp-info-table-sale-badge right'>
-						<# } else if ( settings.sale_badge_align == 'left' ) { #>
-						<div class='pp-info-table-sale-badge left'>
-						<# } #>
+					var saleBadgeAlign = ( settings.sale_badge_align === 'left' ) ? 'left' : 'right'; #>
+						<div class="pp-info-table-sale-badge {{ saleBadgeAlign }}">
 							<p>{{{ settings.sale_badge_text }}}</p>
 						</div>
 				<# } #>
@@ -1991,7 +2015,7 @@ class Info_Table extends Powerpack_Widget {
 									<# if ( buttonIconHTML && buttonIconHTML.rendered && ( ! settings.button_icon || buttonIconMigrated ) ) { #>
 									{{{ buttonIconHTML.value }}}
 									<# } else { #>
-										<i class="{{ settings.select_button_icon }}" aria-hidden="true"></i>
+										<i class="{{ settings.button_icon }}" aria-hidden="true"></i>
 									<# } #>
 								</span>
 								<# } #>
@@ -2007,7 +2031,7 @@ class Info_Table extends Powerpack_Widget {
 									<# if ( buttonIconHTML && buttonIconHTML.rendered && ( ! settings.button_icon || buttonIconMigrated ) ) { #>
 									{{{ buttonIconHTML.value }}}
 									<# } else { #>
-										<i class="{{ settings.select_button_icon }}" aria-hidden="true"></i>
+										<i class="{{ settings.button_icon }}" aria-hidden="true"></i>
 									<# } #>
 								</span>
 								<# } #>

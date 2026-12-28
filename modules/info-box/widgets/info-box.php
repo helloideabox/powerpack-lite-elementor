@@ -1995,7 +1995,7 @@ class Info_Box extends Powerpack_Widget {
 				}
 			} elseif ( 'text' === $settings['icon_type'] ) {
 				?>
-				<span class="pp-icon-text">
+				<span <?php $this->print_render_attribute_string( 'icon_text' ); ?>>
 					<?php echo wp_kses_post( $settings['icon_text'] ); ?>
 				</span>
 			<?php } ?>
@@ -2026,7 +2026,8 @@ class Info_Box extends Powerpack_Widget {
 			]
 		);
 
-		$button_html_tag = ( 'button' === $settings['link_type'] ) ? 'a' : 'div';
+		$has_button_link = ( 'button' === $settings['link_type'] && ! empty( $settings['link']['url'] ) );
+		$button_html_tag = $has_button_link ? 'a' : 'div';
 
 		if ( $settings['button_animation'] ) {
 			$this->add_render_attribute( 'info-box-button', 'class', 'elementor-animation-' . $settings['button_animation'] );
@@ -2087,7 +2088,7 @@ class Info_Box extends Powerpack_Widget {
 							</span>
 						<?php } ?>
 						<?php
-						if ( 'button' === $settings['link_type'] ) {
+						if ( $has_button_link ) {
 							echo wp_kses_post( $this->get_new_tab_notice( $settings['link'] ) );
 						}
 						?>
@@ -2159,7 +2160,7 @@ class Info_Box extends Powerpack_Widget {
 				}
 
 				if ( '' === $icon_link_label ) {
-					$icon_link_label = esc_html__( 'Read more', 'powerpack-lite-for-elementor' );
+					$icon_link_label = __( 'Read more', 'powerpack-lite-for-elementor' );
 				}
 
 				/*
@@ -2167,7 +2168,7 @@ class Info_Box extends Powerpack_Widget {
 				 * types print as a child element has to be part of the name here.
 				 */
 				if ( ! empty( $settings['link']['is_external'] ) ) {
-					$icon_link_label .= ' ' . esc_html( $this->get_new_tab_text() );
+					$icon_link_label .= ' ' . $this->get_new_tab_text();
 				}
 
 				$this->add_render_attribute( 'link', 'aria-label', $icon_link_label );
@@ -2176,6 +2177,20 @@ class Info_Box extends Powerpack_Widget {
 				$this->add_link_attributes( 'title-container', $settings['link'] );
 			} elseif ( 'button' === $settings['link_type'] ) {
 				$this->add_link_attributes( 'info-box-button', $settings['link'] );
+
+				if ( empty( $settings['button_text'] ) ) {
+					$button_label = trim( wp_strip_all_tags( $settings['heading'] ) );
+					if ( '' === $button_label ) {
+						$button_label = trim( wp_strip_all_tags( $settings['sub_heading'] ) );
+					}
+					if ( '' === $button_label ) {
+						$button_label = __( 'Read more', 'powerpack-lite-for-elementor' );
+					}
+					if ( ! empty( $settings['link']['is_external'] ) ) {
+						$button_label .= ' ' . $this->get_new_tab_text();
+					}
+					$this->add_render_attribute( 'info-box-button', 'aria-label', $button_label );
+				}
 			}
 		}
 
@@ -2189,14 +2204,14 @@ class Info_Box extends Powerpack_Widget {
 			<div <?php $this->print_render_attribute_string( 'info-box' ); ?>>
 				<?php if ( 'none' !== $settings['icon_type'] ) { ?>
 					<div <?php $this->print_render_attribute_string( 'icon-wrap' ); ?>>
-						<?php if ( 'icon' === $settings['link_type'] ) { ?>
+						<?php if ( $has_link && 'icon' === $settings['link_type'] ) { ?>
 							<a <?php $this->print_render_attribute_string( 'link' ); ?>>
 						<?php } ?>
 						<?php
 							// Icon.
 							$this->render_infobox_icon();
 						?>
-						<?php if ( 'icon' === $settings['link_type'] ) { ?>
+						<?php if ( $has_link && 'icon' === $settings['link_type'] ) { ?>
 							</a>
 						<?php } ?>
 					</div>
@@ -2249,7 +2264,7 @@ class Info_Box extends Powerpack_Widget {
 				</div>
 			</div>
 			<?php
-			if ( 'box' === $settings['link_type'] ) {
+			if ( $has_link && 'box' === $settings['link_type'] ) {
 				echo wp_kses_post( $this->get_new_tab_notice( $settings['link'] ) );
 			}
 			?>
@@ -2404,7 +2419,7 @@ class Info_Box extends Powerpack_Widget {
 					<# if ( 'button' === settings.link_type || ( 'box' === settings.link_type && 'yes' === settings.button_visible ) ) { #>
 						<# if ( '' !== settings.button_text || settings.button_icon || ( settings.select_button_icon && settings.select_button_icon.value ) ) { #>
 							<div class="pp-info-box-footer">
-								<{{{ pp_button_html_tag }}}<# if ( 'a' === pp_button_html_tag ) { #> href="{{ linkUrl }}"<# } #> class="pp-info-box-button elementor-button elementor-size-{{ settings.button_size }} elementor-animation-{{ settings.button_animation }}">
+								<{{{ pp_button_html_tag }}}<# if ( 'a' === pp_button_html_tag ) { #> href="{{ linkUrl }}"<# if ( ! settings.button_text ) { var btnLabel = stripTags( settings.heading ) || stripTags( settings.sub_heading ) || '<?php echo esc_js( __( 'Read more', 'powerpack-lite-for-elementor' ) ); ?>'; if ( settings.link.is_external ) { btnLabel += ' <?php echo esc_js( $this->get_new_tab_text() ); ?>'; } #> aria-label="{{ btnLabel }}"<# } } #> class="pp-info-box-button elementor-button elementor-size-{{ settings.button_size }} elementor-animation-{{ settings.button_animation }}">
 									<# if ( 'before' === settings.button_icon_position ) { #>
 										<# if ( settings.button_icon || settings.select_button_icon.value ) { #>
 											<span class="pp-button-icon pp-icon">

@@ -430,14 +430,14 @@ class Info_List extends Powerpack_Widget {
 				),
 				'selectors'  => array(
 					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-item:not(:last-child) .pp-info-list-item-inner, {{WRAPPER}}.pp-info-list-icon-right .pp-info-list-item:not(:last-child) .pp-info-list-item-inner' => 'margin-bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-right: calc({{SIZE}}{{UNIT}}/2); margin-left: calc({{SIZE}}{{UNIT}}/2);',
-					'{{WRAPPER}}.pp-info-list-icon-top .pp-list-items' => 'margin-right: calc(-{{SIZE}}{{UNIT}}/2); margin-left: calc(-{{SIZE}}{{UNIT}}/2);',
+					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-inline: calc({{SIZE}}{{UNIT}}/2);',
+					'{{WRAPPER}}.pp-info-list-icon-top .pp-list-items' => 'margin-inline: calc(-{{SIZE}}{{UNIT}}/2);',
 
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-bottom: {{SIZE}}{{UNIT}}; margin-left: 0; margin-right: 0;',
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-list-items' => 'margin-right: 0; margin-left: 0;',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-bottom: {{SIZE}}{{UNIT}}; margin-inline: 0;',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-list-items' => 'margin-inline: 0;',
 
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-bottom: {{SIZE}}{{UNIT}}; margin-left: 0; margin-right: 0;',
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-list-items' => 'margin-right: 0; margin-left: 0;',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-item .pp-info-list-item-inner' => 'margin-bottom: {{SIZE}}{{UNIT}}; margin-inline: 0;',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-list-items' => 'margin-inline: 0;',
 				),
 			)
 		);
@@ -533,13 +533,13 @@ class Info_List extends Powerpack_Widget {
 				),
 				'default'   => 'solid',
 				'selectors' => array(
-					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-style: {{VALUE}};',
-					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-left-style: {{VALUE}};',
+					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-style: {{VALUE}};',
+					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-start-style: {{VALUE}};',
 					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-top-style: {{VALUE}};',
 
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-style: {{VALUE}};',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-style: {{VALUE}};',
 
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-style: {{VALUE}};',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-style: {{VALUE}};',
 				),
 				'condition' => array(
 					'connector' => 'yes',
@@ -563,13 +563,13 @@ class Info_List extends Powerpack_Widget {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-width: {{SIZE}}px;',
-					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-right .pp-infolist-icon-wrapper:after' => 'border-left-width: {{SIZE}}px;',
+					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-left .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-width: {{SIZE}}px;',
+					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-right .pp-infolist-icon-wrapper:after' => 'border-inline-start-width: {{SIZE}}px;',
 					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-top-width: {{SIZE}}px;',
 
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-width: {{SIZE}}px;',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-width: {{SIZE}}px;',
 
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-right-width: {{SIZE}}px;',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:before, {{WRAPPER}}.pp-info-list-icon-top .pp-info-list-connector .pp-infolist-icon-wrapper:after' => 'border-inline-end-width: {{SIZE}}px;',
 				),
 				'condition'  => array(
 					'connector' => 'yes',
@@ -737,20 +737,20 @@ class Info_List extends Powerpack_Widget {
 				'selectors'  => array(
 					'{{WRAPPER}} .pp-infolist-icon-wrapper' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 
-					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-left .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
 
-					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'right: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'right: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'inset-inline-end: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-right .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'inset-inline-end: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
 
-					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'top: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'top: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'top: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); inset-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'top: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); inset-inline-start: {{SIZE}}{{UNIT}};',
 
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}}; right: auto; top: auto;',
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}}; inset-inline-end: auto; top: auto;',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
 
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}}; right: auto; top: auto;',
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'left: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:before' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); bottom: {{SIZE}}{{UNIT}}; inset-inline-end: auto; top: auto;',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-info-list-container .pp-infolist-icon-wrapper:after' => 'inset-inline-start: calc(({{SIZE}}px/2) - ({{connector_width.SIZE}}px/2)); top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -770,13 +770,13 @@ class Info_List extends Powerpack_Widget {
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}}.pp-info-list-icon-left .pp-infolist-icon-wrapper' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.pp-info-list-icon-right .pp-infolist-icon-wrapper' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-left .pp-infolist-icon-wrapper' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.pp-info-list-icon-right .pp-infolist-icon-wrapper' => 'margin-inline-start: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}}.pp-info-list-icon-top .pp-infolist-icon-wrapper' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 
-					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-infolist-icon-wrapper' => 'margin-right: {{SIZE}}{{UNIT}}; margin-bottom: 0;',
+					'(tablet){{WRAPPER}}.pp-info-list-stack-tablet.pp-info-list-icon-top .pp-infolist-icon-wrapper' => 'margin-inline-end: {{SIZE}}{{UNIT}}; margin-bottom: 0;',
 
-					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-infolist-icon-wrapper' => 'margin-right: {{SIZE}}{{UNIT}}; margin-bottom: 0;',
+					'(mobile){{WRAPPER}}.pp-info-list-stack-mobile.pp-info-list-icon-top .pp-infolist-icon-wrapper' => 'margin-inline-end: {{SIZE}}{{UNIT}}; margin-bottom: 0;',
 				),
 			)
 		);
@@ -1393,19 +1393,15 @@ class Info_List extends Powerpack_Widget {
 					'class' => 'pp-list-items',
 					'role'  => 'list',
 				),
-				'list-item'        => array(
-					'class' => 'pp-info-list-item',
-					'role'  => 'listitem',
-				),
-				'icon'             => array(
-					'class' => array( 'pp-info-list-icon', 'pp-icon' ),
-				),
 				'info-list-button' => array(
 					'class' => array(
 						'pp-info-list-button',
 						'elementor-button',
 						'elementor-size-' . $settings['button_size'],
 					),
+				),
+				'button_text'      => array(
+					'class' => 'pp-button-text',
 				),
 			)
 		);
@@ -1417,7 +1413,7 @@ class Info_List extends Powerpack_Widget {
 			}
 		}
 
-		if ( $settings['button_animation'] ) {
+		if ( ! empty( $settings['button_animation'] ) ) {
 			$this->add_render_attribute( 'info-list-button', 'class', 'elementor-animation-' . $settings['button_animation'] );
 		}
 
@@ -1426,7 +1422,7 @@ class Info_List extends Powerpack_Widget {
 		<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'info-list' ) ); ?>>
 			<ul <?php echo wp_kses_post( $this->get_render_attribute_string( 'info-list-items' ) ); ?>>
 				<?php foreach ( $settings['list_items'] as $index => $item ) : ?>
-					<?php if ( $item['text'] || $item['description'] ) { ?>
+					<?php if ( '' !== $item['text'] || '' !== $item['description'] ) { ?>
 						<?php
 							$item_key = $this->get_repeater_setting_key( 'item', 'list_items', $index );
 							$has_link = ! empty( $item['link']['url'] ) && 'none' !== $item['link_type'];
@@ -1436,7 +1432,6 @@ class Info_List extends Powerpack_Widget {
 									'pp-info-list-item',
 									'elementor-repeater-item-' . $item['_id'],
 								],
-								'role'  => 'listitem',
 							];
 
 							$this->add_render_attribute( $item_key, $item_attributes );
@@ -1456,6 +1451,17 @@ class Info_List extends Powerpack_Widget {
 								$link_key = 'link_' . $i;
 
 								$this->add_link_attributes( $link_key, $item['link'] );
+
+								if ( 'button' === $item['link_type'] && empty( $item['button_text'] ) ) {
+									$btn_label = trim( wp_strip_all_tags( $item['text'] ) );
+									if ( '' === $btn_label ) {
+										$btn_label = __( 'Read more', 'powerpack-lite-for-elementor' );
+									}
+									if ( ! empty( $item['link']['is_external'] ) ) {
+										$btn_label .= ' ' . $this->get_new_tab_text();
+									}
+									$this->add_render_attribute( $link_key, 'aria-label', $btn_label );
+								}
 							}
 						?>
 						<li <?php echo wp_kses_post( $this->get_render_attribute_string( $item_key ) ); ?>>
@@ -1466,16 +1472,16 @@ class Info_List extends Powerpack_Widget {
 									<?php $this->render_infolist_icon( $item, $i ); ?>
 									<div class="pp-infolist-content-wrapper">
 										<?php
-										if ( $item['text'] ) {
+										if ( '' !== $item['text'] ) {
 											$title_tag = PP_Helper::validate_html_tag( $settings['title_html_tag'] );
 											?>
-											<<?php echo esc_html( $title_tag ); ?> <?php echo wp_kses_post( $this->get_render_attribute_string( $text_key ) ); ?>>
-											<?php if ( ! empty( $item['link']['url'] ) && 'title' === $item['link_type'] ) { ?>
-												<a <?php echo wp_kses_post( $this->get_render_attribute_string( $link_key ) ); ?>>
+											<<?php echo esc_html( $title_tag ); ?> <?php $this->print_render_attribute_string( $text_key ); ?>>
+											<?php if ( $has_link && 'title' === $item['link_type'] ) { ?>
+												<a <?php $this->print_render_attribute_string( $link_key ); ?>>
 											<?php } ?>
 												<?php echo wp_kses_post( $item['text'] ); ?>
 											<?php
-											if ( ! empty( $item['link']['url'] ) && 'title' === $item['link_type'] ) {
+											if ( $has_link && 'title' === $item['link_type'] ) {
 												echo wp_kses_post( $this->get_new_tab_notice( $item['link'] ) );
 												?>
 												</a>
@@ -1483,7 +1489,7 @@ class Info_List extends Powerpack_Widget {
 											</<?php echo esc_html( $title_tag ); ?>>
 										<?php } ?>
 										<?php
-										if ( $item['description'] ) {
+										if ( '' !== $item['description'] ) {
 											?>
 											<div <?php echo wp_kses_post( $this->get_render_attribute_string( $description_key ) ); ?>>
 												<?php echo $this->parse_text_editor( $item['description'] ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -1491,10 +1497,10 @@ class Info_List extends Powerpack_Widget {
 											<?php
 										}
 										?>
-										<?php if ( 'button' === $item['link_type'] && ! empty( $item['link']['url'] ) ) { ?>
-											<div <?php echo wp_kses_post( $this->get_render_attribute_string( $button_key ) ); ?>>
-												<a <?php echo wp_kses_post( $this->get_render_attribute_string( $link_key ) ); ?>>
-													<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'info-list-button' ) ); ?>>
+										<?php if ( $has_link && 'button' === $item['link_type'] ) { ?>
+											<div <?php $this->print_render_attribute_string( $button_key ); ?>>
+												<a <?php $this->print_render_attribute_string( $link_key ); ?>>
+													<span <?php $this->print_render_attribute_string( 'info-list-button' ); ?>>
 														<?php $this->render_infolist_button_icon( $item ); ?>
 
 														<?php if ( ! empty( $item['button_text'] ) ) { ?>
@@ -1503,14 +1509,14 @@ class Info_List extends Powerpack_Widget {
 															</span>
 														<?php } ?>
 														<?php echo wp_kses_post( $this->get_new_tab_notice( $item['link'] ) ); ?>
-													</div>
+													</span>
 												</a>
 											</div>
 										<?php } ?>
 									</div>
 								</div>
 							<?php
-							if ( ! empty( $item['link']['url'] ) && 'box' === $item['link_type'] ) {
+							if ( $has_link && 'box' === $item['link_type'] ) {
 								echo wp_kses_post( $this->get_new_tab_notice( $item['link'] ) );
 								?>
 								</a>
@@ -1527,15 +1533,13 @@ class Info_List extends Powerpack_Widget {
 	}
 
 	/**
-	 * Render info-box carousel icon output on the frontend.
+	 * Render info list button icon output on the frontend.
 	 *
 	 * Written in PHP and used to generate the final HTML.
 	 *
 	 * @access protected
 	 */
 	protected function render_infolist_button_icon( $item ) {
-		$settings = $this->get_settings_for_display();
-
 		$migration_allowed = Icons_Manager::is_migration_allowed();
 
 		// add old default
@@ -1543,7 +1547,7 @@ class Info_List extends Powerpack_Widget {
 			$item['button_icon'] = '';
 		}
 
-		$migrated = isset( $item['__fa4_migrated']['icon'] );
+		$migrated = isset( $item['__fa4_migrated']['selected_icon'] );
 		$is_new   = empty( $item['button_icon'] ) && $migration_allowed;
 
 		if ( ! empty( $item['button_icon'] ) || ( ! empty( $item['selected_icon']['value'] ) && $is_new ) ) {
@@ -1564,7 +1568,7 @@ class Info_List extends Powerpack_Widget {
 	}
 
 	/**
-	 * Render info-box carousel icon output on the frontend.
+	 * Render info list icon output on the frontend.
 	 *
 	 * Written in PHP and used to generate the final HTML.
 	 *
@@ -1580,10 +1584,11 @@ class Info_List extends Powerpack_Widget {
 		);
 
 		$migration_allowed = Icons_Manager::is_migration_allowed();
+		$item_index        = $i - 1;
 
 		// add old default
 		if ( ! isset( $item['list_icon'] ) && ! $migration_allowed ) {
-			$item['list_icon'] = isset( $fallback_defaults[ $index ] ) ? $fallback_defaults[ $index ] : 'fa fa-check';
+			$item['list_icon'] = isset( $fallback_defaults[ $item_index ] ) ? $fallback_defaults[ $item_index ] : 'fa fa-check';
 		}
 
 		$migrated = isset( $item['__fa4_migrated']['icon'] );
@@ -1602,11 +1607,13 @@ class Info_List extends Powerpack_Widget {
 			$this->add_render_attribute( $icon_wrap_key, 'class', 'pp-infolist-icon-wrapper' );
 			$this->add_render_attribute(
 				$icon_key,
-				'class',
 				array(
-					'pp-info-list-icon',
-					'pp-icon',
-					esc_attr( $icon_animation ),
+					'class'       => array(
+						'pp-info-list-icon',
+						'pp-icon',
+						$icon_animation,
+					),
+					'aria-hidden' => 'true',
 				)
 			);
 			?>
@@ -1629,15 +1636,12 @@ class Info_List extends Powerpack_Widget {
 						<?php
 					}
 				} elseif ( 'image' === $item['pp_icon_type'] ) {
-					$image_url = Group_Control_Image_Size::get_attachment_image_src( $item['list_image']['id'], 'thumbnail', $settings );
+					$image_url = ! empty( $item['list_image']['id'] ) ? Group_Control_Image_Size::get_attachment_image_src( $item['list_image']['id'], 'thumbnail', $settings ) : '';
+					$image_src = $image_url ? $image_url : ( ! empty( $item['list_image']['url'] ) ? $item['list_image']['url'] : '' );
 
-					if ( $image_url ) {
+					if ( $image_src ) {
 						?>
-						<span class="pp-info-list-image <?php echo esc_attr( $icon_animation ); ?>"><img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( Control_Media::get_image_alt( $item['list_image'] ) ); ?>"></span>
-						<?php
-					} else {
-						?>
-						<img src="<?php echo esc_url( $item['list_image']['url'] ); ?>" alt="<?php echo esc_attr( Control_Media::get_image_alt( $item['list_image'] ) ); ?>">
+						<span class="pp-info-list-image <?php echo esc_attr( $icon_animation ); ?>"><img src="<?php echo esc_url( $image_src ); ?>" alt="<?php echo esc_attr( Control_Media::get_image_alt( $item['list_image'] ) ); ?>"></span>
 						<?php
 					}
 				} elseif ( 'text' === $item['pp_icon_type'] ) {
@@ -1697,7 +1701,7 @@ class Info_List extends Powerpack_Widget {
 						view.addInlineEditingAttributes( description_key );
 					#>
 					<# if ( item.text || item.description ) { #>
-						<li class="pp-info-list-item elementor-repeater-item-{{ item._id }}" role="listitem">
+						<li class="pp-info-list-item elementor-repeater-item-{{ item._id }}">
 							<# if ( hasLink && item.link_type == 'box' ) { #>
 								<a href="{{ elementor.helpers.sanitizeUrl( item.link.url ) }}">
 							<# } #>
@@ -1764,8 +1768,8 @@ class Info_List extends Powerpack_Widget {
 										<# } #>
 										<# if ( hasLink && item.link_type == 'button' ) { #>
 											<div class="pp-info-list-button-wrapper pp-info-list-button-icon-{{ item.button_icon_position }}">
-												<a href="{{ elementor.helpers.sanitizeUrl( item.link.url ) }}">
-													<div class="pp-info-list-button elementor-button elementor-size-{{ settings.button_size }} elementor-animation-{{ settings.button_animation }}">
+												<a href="{{ elementor.helpers.sanitizeUrl( item.link.url ) }}"<# if ( ! item.button_text ) { var btnLabel = ( item.text || '' ).replace( /<[^>]*>/g, '' ).trim() || '<?php echo esc_js( __( 'Read more', 'powerpack-lite-for-elementor' ) ); ?>'; if ( item.link.is_external ) { btnLabel += ' <?php echo esc_js( $this->get_new_tab_text() ); ?>'; } #> aria-label="{{ btnLabel }}"<# } #>>
+													<span class="pp-info-list-button elementor-button elementor-size-{{ settings.button_size }} elementor-animation-{{ settings.button_animation }}">
 														<#
 															buttonIconHTML[ index ] = elementor.helpers.renderIcon( view, item.selected_icon, { 'aria-hidden': true }, 'i', 'object' );
 															buttonMigrated[ index ] = elementor.helpers.isIconMigrated( item, 'selected_icon' );
@@ -1788,7 +1792,7 @@ class Info_List extends Powerpack_Widget {
 														<# if ( item.link.is_external ) { #>
 															<?php echo wp_kses_post( $this->get_new_tab_notice_html() ); ?>
 														<# } #>
-													</div>
+													</span>
 												</a>
 											</div>
 										<# } #>

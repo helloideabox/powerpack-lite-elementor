@@ -430,3 +430,10 @@
         @include pp-focus-ring;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pp-icon {
+        transition: none;
+    }
+}
